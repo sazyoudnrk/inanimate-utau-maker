@@ -589,10 +589,11 @@ function song(){if(job){job=0;halt();return;}if(node&&last.ev){halt();return;}co
  ctx();halt();const id=job=++songT,g=singG(seq.slice(0,300),JSON.parse(JSON.stringify(S)),$('mel').value,+$('tempo').value);$('play').textContent='準備中';
  const step=()=>{if(job!==id)return;const t=performance.now();let r;do r=g.next();while(!r.done&&performance.now()-t<40);if(r.done){job=0;out(r.value);}else{$('play').textContent='準備 '+Math.round(r.value*100)+'%';setTimeout(step);}};setTimeout(step,20);}
 function fit(c){const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}const q=c.getContext('2d');q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,w,h);return[q,w,h];}
-function scope(t){const[q,w,h]=fit($('scope'));q.fillStyle='rgba(31,31,31,.18)';for(let i=0;i<w;i+=12)q.fillRect(i,h/2,6,1);
+function scope(t){const[q,w,h]=fit($('scope'));q.fillStyle='rgba(31,31,31,.18)';q.fillRect(0,h/2,w,1);
  q.fillStyle='#1f1f1f';if(t==null)t=.3;const span=Math.round(SR*4/hz(S.g.midi)),x=last.x;let s=Math.max(0,Math.round(t*SR));if(t>last.x.length/SR-.05)s=Math.round(x.length*.55);
  for(let i=0;i<span&&s+i+1<x.length;i++)if(x[s+i]<=0&&x[s+i+1]>0){s+=i;break;}
- const L=ART?150:64,W=w-L-10,px=3;let py=null;for(let i=0;i<W/px;i++){const v=x[Math.min(x.length-1,s+Math.floor(i*px/W*span))]||0,y=Math.round((h/2-v*h*.85)/px)*px;const a=py==null?y:Math.min(py,y),b=py==null?y:Math.max(py,y);q.fillRect(L+i*px,Math.max(0,a),px-.5,Math.max(px-.5,b-a));py=y;}
+ const L=ART?150:64,W=w-L-10,n=Math.round(W*2),Y=v=>Math.min(h-3,Math.max(3,h/2-v*h*.85));
+ q.strokeStyle='#1f1f1f';q.lineWidth=2;q.lineJoin='round';q.beginPath();for(let i=0;i<=n;i++){const p=s+i/n*span,k=Math.floor(p),A=x[k]||0,B=x[k+1]||0;q.lineTo(L+i/2,Y(A+(B-A)*(p-k)));}q.stroke();
  $('info').textContent=NOTE(S.g.midi)+'  '+Math.round(hz(S.g.midi))+'Hz';}
 /* UI */
 function slider(d,get,set,def){const[k,n,h,a,b,s,f]=d;const i=el('input',{type:'range',min:a,max:b,step:s});i.setAttribute('aria-label',n);const v=el('button',{type:'button',title:'初期値に戻す'}),l=el('div',{className:'sl'},el('span',{},n,...(h?[el('small',{},h)]:[])),i,v);
