@@ -188,6 +188,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="mk"><h2>このメーカーの利用規約</h2>
       <p>このメーカーで作った音源を配布するときは、<b>「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須</b>です。</p>
       <p>readmeと利用規約に自動で入ります。その記載を消したり、書き換えたりしないでください。形を変えて配布する場合も同じです。</p>
+      <p>音源を使った<b>曲や動画などの作品には、記載は不要</b>です。</p>
       <label class="ck"><input type="checkbox" id="agree">確認しました。記載を残して配布します</label></div>
     <button id="exp" style="margin-top:12px">音源ZIPを書き出す</button>
     <progress id="prog" max="1" value="0" hidden></progress><p class="note" id="xmsg" role="status"></p>
@@ -196,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="chips"><button id="savej">設定を保存</button><button id="loadj">設定を読み込む</button><button id="allreset">全部初期値に戻す</button></div>
     <input type="file" id="jf" accept=".json,application/json" hidden>
   </section>
-  <footer><p>波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。</p><p>制作：<a href="https://x.com/sazyou_dnrk">砂上電力</a>　UTAU公式とは関係のない個人制作です。</p><p><b>利用規約</b>　作った音源を配布するときは、「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須です。</p></footer>
+  <footer><p>波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。</p><p>制作：<a href="https://x.com/sazyou_dnrk">砂上電力</a>　UTAU公式とは関係のない個人制作です。</p><p><b>利用規約</b>　作った音源を配布するときは、「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須です。音源を使った曲や動画には不要です。</p></footer>
 </main>
 <script id="engine">
 'use strict';
@@ -776,7 +777,7 @@ const RL={ja:'日本語 単独音',en:'英語 C+V',zh:'中国語 CVV(整音拡�
  HOW={en:['・英語:OpenUtauで音素化の方法(Phonemizer)を「EN C+V」にすると、英単語をそのまま歌詞に入れられます。',' エイリアスはArpabet(aa, k, th など)、「ay-」などは二重母音の後半です。'],zh:['・中国語:OpenUtauで音素化の方法(Phonemizer)を「ZH CVV」にすると、漢字かピンインで歌えます。',' エイリアスはピンイン(ni, hao など。v はウムラウト付きの u)、「_ang」などは語尾の音です。'],ja:['・日本語:UTAU、OpenUtauで、ひらがなの歌詞を入れて使えます。']};
 /* 制作ツールの表記：readmeと利用規約の両方に必ず入る。入力欄の内容とは別に、書き出しのときに足す */
 const MAKER='UTAU無生物音源メーカー',MAKERBY='砂上電力(@sazyou_dnrk)',MAKERURL='https://sazyoudnrk.github.io/inanimate-utau-maker/';
-const CREDIT=['','■制作ツール■','この音源は「'+MAKER+'」(制作:'+MAKERBY+')で作られました。',MAKERURL,'※音源を配布する際は、この記載が必須です。消したり書き換えたりしないでください。',''];
+const CREDIT=['','■制作ツール■','この音源は「'+MAKER+'」(制作:'+MAKERBY+')で作られました。',MAKERURL,'※音源を配布する際は、この記載が必須です。消したり書き換えたりしないでください。','※音源を使った曲や動画などの作品には、制作ツールの記載は不要です。',''];
 const o1=s=>s.replace(/[\r\n]+/g,' ').trim();
 const contact=x=>{const id=xid(x.contact),L=[...(o1(x.author)?['作者:'+o1(x.author)]:[]),...(id?['twitter:'+id]:[]),...(o1(x.mail)?['mail:'+o1(x.mail)]:[]),...(o1(x.web)?['配布先:'+o1(x.web)]:[])];return L.length?['','□連絡先',...L]:[];};
 const voiceInfo=(st,B)=>['収録音階:'+NOTE(st.g.midi),...B.l.map((k,i)=>(i?'　　　　 ':'音リスト:')+`${RL[k]}(${LSET[k].length}音)`),'音源の種類:無生物音源(波形から合成した声)'];
