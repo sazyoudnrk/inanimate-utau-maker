@@ -178,6 +178,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <label class="f">作り方<select id="x-tmode"><option value="pick">選んで作る</option><option value="own">自分で全部書く</option></select></label>
     <div id="tpick"></div>
     <label class="f"><span id="tlab"></span><textarea id="x-terms" rows="4"></textarea></label>
+    <label class="f">英語・中国語の訳<select id="x-tr"><option value="on">日本語の後ろに自動で付ける</option><option value="off">付けない</option></select></label>
+    <p class="note" id="trnote"></p>
     <details class="gr"><summary>利用規約.txtの中身を見る</summary><pre id="tmpre" class="pre"></pre></details>
     <label class="f">別のアイコン画像を使う（任意・選ばなければ「キャラ」の切り抜きを使用）<input id="x-icon" type="file" accept="image/*"></label>
     <label class="f">収録する言葉<select id="x-lang"><option value="ja">日本語（単独音）</option><option value="en">英語（C+V）</option><option value="zh">中国語（CVV）</option><option value="both">日本語＋英語</option><option value="jazh">日本語＋中国語</option><option value="all">日本語＋英語＋中国語</option></select></label>
@@ -584,7 +586,7 @@ const NOTE=m=>['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][m%12]+(Math
 'use strict';
 const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e;};
 const KEY='utau-voice-maker-v1';
-const X0={name:'デンシゴエ',author:'',web:'',terms:'',yomi:'',contact:'',note:'',mail:'',ver:'',tmode:'pick',names:'kana',lang:'ja'};
+const X0={name:'デンシゴエ',author:'',web:'',terms:'',yomi:'',contact:'',note:'',mail:'',ver:'',tmode:'pick',tr:'on',names:'kana',lang:'ja'};
 const I0={x:.5,y:.3,s:.6,show:1,move:1};
 /* 曲ごとの最初の歌詞。歌詞の無い曲・メロディは、今の歌詞のまま歌う */
 const LY={scale:'どれみふぁそらしど',sakura:'さくら さくら やよいのそらーは みわたすかぎーり',songbie:'chang tingー wai, gu dao bian, fang caoー bi lianー tian. wan fengー fu liu di sheng can, xi yangー shan wai shan',daisy:"Daisy, Daisy, give me your answer do. I'm half crazy, all for the love of you"};
@@ -784,6 +786,47 @@ const o1=s=>s.replace(/[\r\n]+/g,' ').trim();
 const contact=x=>{const id=xid(x.contact),L=[...(o1(x.author)?['作者:'+o1(x.author)]:[]),...(id?['twitter:'+id]:[]),...(o1(x.mail)?['mail:'+o1(x.mail)]:[]),...(o1(x.web)?['配布先:'+o1(x.web)]:[])];return L.length?['','□連絡先',...L]:[];};
 const voiceInfo=(st,B)=>['収録音階:'+NOTE(st.g.midi),...B.l.map((k,i)=>(i?'　　　　 ':'音リスト:')+`${RL[k]}(${LSET[k].length}音)`),'音源の種類:無生物音源(波形から合成した声)'];
 const fullName=(x,B)=>`${o1(x.name)}${o1(x.yomi)?`(${o1(x.yomi)})`:''}${B.sf.replace('_',' ')}`;
+/* 規約の英訳・中国語訳：TQ の選択肢と同じ並び {値:[英語…],[中国語…]} */
+const TRQ={
+ use:{all:[['You may use this voicebank for original songs, covers of existing songs, voices for original characters and similar purposes, as long as the use is lawful and does not offend public order and morals.'],['在不违反法律及公序良俗的范围内，可用于原创歌曲、翻唱、原创角色的配音等用途。']],
+  song:[['You may use this voicebank for original songs and covers of existing songs, as long as the use is lawful and does not offend public order and morals. Please do not use it as the voice of a different character.'],['在不违反法律及公序良俗的范围内，可用于原创歌曲和翻唱。请勿将其用作其他角色的声音。']]},
+ cred:{wish:[['When you use this voicebank, please credit the name of the voicebank (character) if possible. The credit may be placed outside the work itself, such as in the description. If this is difficult, you may leave it out.'],['使用本音源时，请尽量注明音源（角色）的名称。可以写在作品以外的地方，例如简介栏。如有困难，也可以不注明。']],
+  must:[['When you use this voicebank, you must credit the name of the voicebank (character). The credit may be placed outside the work itself, such as in the description.'],['使用本音源时，必须注明音源（角色）的名称。可以写在作品以外的地方，例如简介栏。']],
+  no:[['You do not need to credit the name of the voicebank (character) when you use it.'],['使用本音源时，无需注明音源（角色）的名称。']]},
+ pol:{ban:[['Political expression: strictly prohibited.'],['政治性表达：全面禁止。']],face:[['Political expression: you may deal with political themes in your work, but you may not treat this voicebank or its character as a symbol or spokesperson of a particular ideology or position.'],['政治性表达：可以在作品中涉及相关题材，但禁止将本音源或角色当作特定主义、主张的象征或代言人。']],none:[[],[]]},
+ rel:{part:[['Religious expression: use for missionary work or recruitment is prohibited. Any use related to new religious movements is strictly prohibited. Use related to ancient religions such as mythology, and to the scriptures and songs of world religions, is allowed.'],['宗教性表达：禁止用于传教或劝诱入教。与新兴宗教相关的使用全面禁止。与神话等古代宗教，以及世界性宗教的经典、原典、歌曲相关的使用是允许的。']],ban:[['Religious expression: strictly prohibited.'],['宗教性表达：全面禁止。']],none:[[],[]]},
+ hate:{ban:[['Use for defaming particular individuals or groups, or for purposes that offend public order and morals, is prohibited. (If you wish to make satirical works, please do so at your own risk.)'],['禁止用于诽谤、中伤特定的个人或团体，以及违反公序良俗的用途。（如想制作讽刺类作品，请自行承担责任。）']],strict:[['Use for defaming particular individuals or groups, or for purposes that offend public order and morals, is prohibited. This includes satirical works.'],['禁止用于诽谤、中伤特定的个人或团体，以及违反公序良俗的用途。以讽刺为目的的作品也包括在内。']]},
+ r18:{warn:[['When you post works that may be age-restricted, please place a warning before the content and take steps to keep it out of search results.'],['发布可能涉及年龄限制的作品时，请先设置提示页或警告，并采取避免被搜索到的措施。']],ban:[['Use in age-restricted works is prohibited.'],['禁止用于有年龄限制的作品。']],none:[[],[]]},
+ ai:{none:[[],[]],wish:[['Please refrain, if possible, from using this voicebank for AI training.'],['请尽量不要将本音源用于AI训练。']],ban:[['Use of this voicebank for AI training is prohibited.'],['禁止将本音源用于AI训练。']]},
+ biz:{ind:[['For profit-making, commercial or corporate use, please contact us in advance.','Within the scope of personal activities such as doujin works, you may use it freely under these terms, even if money changes hands. Reporting is optional, but we would be happy to hear from you.'],['以营利为目的的使用、商业使用以及企业使用，请事先联系商议。','在同人等个人活动的范围内，即使涉及金钱往来，只要遵守本条款即可自由使用。是否告知由您决定，但如能告知我们会很高兴。']],
+  free:[['Commercial use is allowed for both individuals and companies, as long as these terms are followed.'],['无论个人还是企业，只要遵守本条款，均可自由用于商业用途。']],ask:[['For any use that involves money, whether by an individual or a company, please contact us in advance.'],['凡涉及金钱往来的使用，无论个人还是企业，请事先联系商议。']],ban:[['Commercial use is prohibited for both individuals and companies.'],['无论个人还是企业，均禁止商业使用。']]},
+ red:{few:[['Only when the voicebank cannot be downloaded from the official distribution page for some reason, you may share it, as this voicebank, with a small number of specific people.'],['仅在因某种原因无法从官方发布处下载时，允许以本音源的名义向特定的少数人分发。']],ban:[['Redistribution of the voicebank and the files included with it is prohibited.'],['禁止再分发音源及其附带文件。']],free:[['You may freely redistribute the voicebank and the files included with it. When you do so, please include the readme and these terms of use.'],['可自由再分发音源及其附带文件。分发时请一并附上readme和本使用条款。']]},
+ oto:{rep:[['You may redistribute versions with corrected voice configuration (oto.ini), frequency tables or noise, on condition that you report it to us. Reporting afterwards is fine.'],['修正了原音设定文件（oto.ini）、频率表或噪音的版本，在向我们告知的前提下允许再分发，事后告知也可以。']],free:[['You may freely redistribute versions with corrected voice configuration (oto.ini), frequency tables or noise.'],['修正了原音设定文件（oto.ini）、频率表或噪音的版本，可自由再分发。']],ban:[['Redistribution of versions with corrected voice configuration (oto.ini), frequency tables or noise is prohibited.'],['禁止再分发修正了原音设定文件（oto.ini）、频率表或噪音的版本。']]},
+ mod:{ban:[['Redistribution of versions whose audio has been altered with filters is not allowed (for example, added echo, pitch adjustment or changes to the voice quality).'],['不允许再分发经滤镜等处理而改变了声音的版本（例如添加回声、调整音高、改变音色等）。']],rep:[['You may redistribute versions whose audio has been processed and altered, on condition that you report it to us. Reporting afterwards is fine.'],['对声音进行加工、改变后的版本，在向我们告知的前提下允许再分发，事后告知也可以。']],free:[['You may freely redistribute versions whose audio has been processed and altered.'],['对声音进行加工、改变后的版本，可自由再分发。']]},
+ stop:{ban:[['If we announce that distribution has ended, redistribution is prohibited under any circumstances. You may continue to use a copy you have already downloaded.'],['如果我们宣布停止发布本音源，则在任何情况下都禁止再分发。已下载的音源在停止发布后仍可继续使用。']],none:[[],[]]},
+ fan:{ok:[['Fan works are very welcome. If you let us know, we will come and see them.','Acts that cause trouble to others, or that significantly harm the value of the character, are prohibited.','If you have the character interact with another character, please check the terms of that character.'],['非常欢迎二次创作。如果告知我们，我们会去欣赏。','禁止给他人造成困扰的行为，以及严重损害角色价值的行为。','如需与其他角色互动，请确认对方角色的使用条款。']],ask:[['Please contact us before making fan works of the character.'],['进行角色的二次创作前，请事先联系商议。']],ban:[['Fan works of the character are prohibited.'],['禁止对角色进行二次创作。']],none:[[],[]]},
+ alt:{part:[['You may change the clothes or hairstyle of the character, but you may not publish the altered version as a separate character (for example, giving a new name to the character in different clothes).'],['允许改变角色的服装和发型，但禁止将改变后的形象作为另一个角色公开（例如给换了服装的角色另取名字后公开）。']],free:[['You may freely change the appearance of the character, such as clothes and hairstyle.'],['可自由改变角色的服装、发型等外观。']],ban:[['Changing the appearance of the character is prohibited.'],['禁止改变角色的外观。']]},
+ ill:{ok:[['You may freely use the included illustrations in videos that use this voicebank and on websites related to it.','The copyright is not waived.'],['附带的插图可自由用于使用本音源的视频，以及与本音源相关的网站等。','著作权并未放弃。']],ban:[['Please do not use the included illustrations for anything other than this voicebank.'],['请勿将附带的插图用于本音源以外的用途。']]}};
+const TRL={en:{i:0,bar:'==================== English ====================',b:'- ',title:n=>n+' Terms of Use',note:'This is a translation for reference. If it differs from the Japanese text above, the Japanese text takes precedence.',
+  own:'The terms of use are written in Japanese above. If anything is unclear, please contact the author.',utau:'This voicebank was made for UTAU, the free singing voice synthesizer distributed by Ameya/Ayame (飴屋/菖蒲).',ou:'This voicebank was made for OpenUtau, a singing voice synthesizer that supports UTAU voicebanks.',oth:'You may use it with other software, but we cannot guarantee that it will work properly.',ask:'If you have questions about anything not written here, please contact us at the address below.',
+  h:{use:'[Terms of Use]',ng:'[Prohibited Uses and Requests]',red:'[Redistribution]',biz:'[Commercial Use]',fan:'[Fan Works]',ill:'[Illustrations]',dis:'[Disclaimer]',add:'[Other]',con:'[Contact]',info:'[About This Voicebank]',tool:'[Tool Used]'},
+  own1:(m,c,a)=>`All copyrights to this voicebank${c&&a?', its character and its illustrations':c?' and its character':a?' and its illustrations':''} belong to ${m}.`,com:'When you publish works that use this voicebank, please check the rules of each community or platform.',dis:'We accept no responsibility for any damage arising from the use of this voicebank.',add:'There are additional terms in the "その他" (Other) section of the Japanese text above. Please check them as well.',
+  c:['Author: ','X (Twitter): ','Email: ','Download: '],inf:['Recorded pitch: ','Sound list: ','Type: synthesized voice (made from waveforms, with no human voice provider)'],rl:{ja:'Japanese CV',en:'English C+V',zh:'Mandarin Chinese CVV'},n:n=>` (${n} sounds)`,au:'the author',
+  tool:['This voicebank was made with "'+MAKER+'" (Inanimate UTAU Maker), created by '+MAKERBY+'.','* This notice is required when you distribute the voicebank. Please do not remove or alter it.','* You do not need to credit the tool in songs, videos or other works that use the voicebank.']},
+ zh:{i:1,bar:'==================== 简体中文 ====================',b:'・',title:n=>n+' 使用条款',note:'本译文仅供参考。如与上方的日文内容不一致，以日文为准。',
+  own:'使用条款以上方的日文为准。如有不明之处，请联系作者。',utau:'本音源是为饴屋/菖蒲发布的免费歌声合成软件UTAU制作的。',ou:'本音源是为支持UTAU音源的歌声合成软件OpenUtau制作的。',oth:'也可以在其他软件中使用，但不保证能够正常运行。',ask:'如对未写明的内容有疑问，请通过下方的联系方式与我们联系。',
+  h:{use:'【使用条款】',ng:'【禁止事项与请求】',red:'【关于再分发】',biz:'【关于商业使用】',fan:'【关于二次创作】',ill:'【关于插图】',dis:'【免责声明】',add:'【其他】',con:'【联系方式】',info:'【关于音源】',tool:'【制作工具】'},
+  own1:(m,c,a)=>`本音源${c?'、角色':''}${a?'、立绘':''}的著作权均归${m}所有。`,com:'公开使用本音源的作品时，请确认各社区或平台的规定。',dis:'对于因使用本音源而产生的任何损失，我们概不负责，敬请谅解。',add:'上方日文的「その他」（其他）一栏中有补充条款，请一并确认。',
+  c:['作者：','X（Twitter）：','邮箱：','发布页：'],inf:['收录音高：','音列表：','音源类型：无生物音源（由波形合成的声音，没有真人声源）'],rl:{ja:'日语 单独音',en:'英语 C+V',zh:'中文 CVV（整音扩张）'},n:n=>`（${n}音）`,au:'作者',
+  tool:['本音源由「'+MAKER+'」（制作：'+MAKERBY+'）制作。','※分发音源时必须保留此说明，请勿删除或改写。','※在使用音源制作的歌曲、视频等作品中，无需注明制作工具。']}};
+function termsTr(st,B,lg){const L=TRL[lg],x=st.x,art=!!ART,ch=st.t.fan!=='none',id=xid(x.contact),T=k=>(TRQ[k][st.t[k]]||[[],[]])[L.i],out=['','',L.bar,'',L.title(fullName(x,B)),'',L.note],sec=(h,a)=>{if(a.length)out.push('',L.h[h],...a.map(v=>L.b+v));};
+ const con=[[x.author,0],[id,1],[x.mail,2],[x.web,3]].filter(([v])=>o1(v)).map(([v,i])=>L.c[i]+o1(v));
+ if(x.tmode==='own')out.push('',L.own);
+ else{out.push('',B.l.includes('ja')?L.utau:L.ou,L.oth,...(con.length?[L.ask]:[]));
+  sec('use',[L.own1(o1(x.author)||L.au,ch,art),...T('use'),...T('cred'),L.com]);sec('ng',['pol','rel','hate','r18','ai'].flatMap(T));sec('red',['red','oto','mod','stop'].flatMap(T));sec('biz',T('biz'));
+  if(ch)sec('fan',[...T('fan'),...(st.t.fan==='ban'?[]:T('alt'))]);if(art)sec('ill',T('ill'));sec('dis',[L.dis]);if(x.terms.trim())sec('add',[L.add]);}
+ if(con.length)out.push('',L.h.con,...con);
+ out.push('',L.h.info,L.inf[0]+NOTE(st.g.midi),L.inf[1]+B.l.map(k=>L.rl[k]+L.n(LSET[k].length)).join(lg==='zh'?'、':', '),L.inf[2],'',L.h.tool,L.tool[0],MAKERURL,L.tool[1],L.tool[2],'');return out;}
 function terms(st,B){const x=st.x,T=k=>{const q=TQ.find(q=>q[0]===k);return(q[2][st.t[k]]||[]).slice(1);},art=!!ART,ch=st.t.fan!=='none',me=o1(x.author)||'作者',add=x.terms.trim(),D=new Date(),out=[`${fullName(x,B)} 利用規約`,''];
  if(x.tmode==='own')out.push(add||'利用条件は、下記の連絡先へお問い合わせください。');
  else{const sec=(t,L)=>{if(L.length)out.push('',t,...L);};
@@ -797,11 +840,12 @@ function terms(st,B){const x=st.x,T=k=>{const q=TQ.find(q=>q[0]===k);return(q[2]
   sec('□免責事項',['・本音源を使用して生じたいかなる損害に対しても、当方は一切の責任を負いません。ご容赦ください。']);
   if(add)sec('□その他',[add]);}
  out.push(...contact(x),'','■音源について■',...voiceInfo(st,B),...(o1(x.ver)?['',`${fullName(x,B)} ${o1(x.ver)}　${D.getFullYear()}/${String(D.getMonth()+1).padStart(2,'0')}/${String(D.getDate()).padStart(2,'0')}`]:[]),...CREDIT);
+ if(x.tr!=='off')out.push(...termsTr(st,B,'en'),...termsTr(st,B,'zh'));
  return crlf(out.join('\n'));}
-function tUI(){const pick=S.x.tmode!=='own';$('tpick').hidden=!pick;$('tlab').textContent=pick?'規約に足す文（任意）':'利用規約の本文';
+function tUI(){const pick=S.x.tmode!=='own';$('trnote').textContent=S.x.tr==='off'?'':pick?'選んだ項目は訳が決まっています。「規約に足す文」は訳されず、「日本語の追加条項も確認してください」という案内が入ります。':'自分で書いた本文は訳されません。案内と、このメーカーの表記だけが付きます。';$('tpick').hidden=!pick;$('tlab').textContent=pick?'規約に足す文（任意）':'利用規約の本文';
  $('tpick').replaceChildren(...TQ.filter(q=>(q[0]!=='alt'||!['none','ban'].includes(S.t.fan))&&(q[0]!=='ill'||ART)).map(([id,n,O])=>{const e=el('select',{},...Object.keys(O).map(k=>el('option',{value:k,textContent:O[k][0]})));e.value=S.t[id];e.onchange=()=>{S.t[id]=e.value;if(id==='fan')tUI();rmP();save();};return el('label',{className:'f'},n,e);}));}
 function readme(st,B){const x=st.x;
- return crlf([`${fullName(x,B)}をダウンロードしていただきありがとうございます！`,`利用前に同梱の${termF(st)}をお読みください。`,'',
+ return crlf([`${fullName(x,B)}をダウンロードしていただきありがとうございます！`,`利用前に同梱の${termF(st)}をお読みください。`,...(x.tr!=='off'?[`Terms of Use in English / 中文: see ${termF(st)}`]:[]),'',
   '□説明',...voiceInfo(st,B),...(o1(x.ver)?['バージョン:'+o1(x.ver)]:[]),...(x.note.trim()?['',x.note.trim()]:[]),'',
   '□使い方','フォルダごとUTAUの voice フォルダ(OpenUtauは Singers フォルダ)に入れてください。',...B.l.flatMap(k=>HOW[k]),...contact(x),...CREDIT].join('\n'));}
 const rmP=()=>{const J=(f,n)=>banksOf(S).map(B=>f(S,B).replace(/\r/g,'')).join(`\n──────── 中国語フォルダの${n} ────────\n\n`);$('rmpre').textContent=J(readme,'readme');$('tmpre').textContent=J(terms,'利用規約');};
@@ -818,7 +862,7 @@ $('exp').onclick=async()=>{if(!S.agree){$('xmsg').textContent='上の「この�
    fs.push([dir+'character.txt',sjis([`name=${nm}`,...(ic?['image=icon.bmp']:[]),...(st.x.author?[`author=${one(st.x.author)}`]:[]),...(st.x.web?[`web=${one(st.x.web)}`]:[])].join('\r\n')+'\r\n')]);
    if(ic)fs.push([dir+'icon.bmp',ic]);
    if(art||only!=='ja'){const p=art&&'portrait.'+art.ext;if(art)fs.push([dir+p,new Uint8Array(await art.b.arrayBuffer())]);fs.push([dir+'character.yaml',new TextEncoder().encode(['name: '+JSON.stringify(nm),...(ic?['image: icon.bmp']:[]),...(art?['portrait: '+p,'portrait_opacity: 0.67']:[]),...(only==='en'?['default_phonemizer: OpenUtau.Plugin.Builtin.EnglishCpVPhonemizer']:only==='zh'?['default_phonemizer: OpenUtau.Plugin.Builtin.ChineseCVVMonophonePhonemizer']:[]),...(st.x.author?['author: '+JSON.stringify(one(st.x.author))]:[]),...(st.x.web?['web: '+JSON.stringify(one(st.x.web))]:[]),'text_file_encoding: shift_jis',''].join('\n'))]);}
-   fs.push([dir+'readme.txt',sjis(readme(st,B))]);fs.push([dir+termF(st),sjis(terms(st,B))]);}
+   fs.push([dir+'readme.txt',sjis(readme(st,B))]);fs.push([dir+termF(st),new TextEncoder().encode('\ufeff'+terms(st,B))]);}
   dl(zip(fs),safe(st.x.name)+'.zip','application/zip');$('xmsg').textContent=`${total}音を書き出しました。展開したフォルダ${banks.length>1?'（2つ）':''}をUTAUの voice フォルダに入れてください。`;
  }catch(e){$('xmsg').textContent=e.message||'書き出しに失敗しました。';}
  b.disabled=false;b.textContent='音源ZIPを書き出す';$('prog').hidden=true;};
@@ -828,13 +872,13 @@ $('jf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 $('allreset').onclick=()=>{if(confirm('全体・母音・子音・1音の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？')){const x=S.x,t=S.t,ag=S.agree,l=S.lyric,ml=S.mel,ic=S.ic,hw=S.hw;S=fresh();S.x=x;S.t=t;S.agree=ag;S.ic=ic;S.hw=hw;S.lyric=l;S.mel=ml;init();save();}};
 const LANG={ja:['ja'],en:['en'],zh:['zh'],both:['ja','en'],jazh:['ja','zh'],all:['ja','en','zh']},LSET={ja:MORA,en:EN,zh:ZH};
 const lnote=()=>{const l=LANG[S.x.lang];$('lnote').textContent=`全部で${l.reduce((a,k)=>a+LSET[k].length,0)}音。`+(l.includes('en')?'英語はOpenUtauで「EN C+V」を選ぶと、英単語をそのまま歌えます。':'')+(l.includes('zh')?'中国語は「ZH CVV」を選ぶと、漢字かピンインで歌えます。音が多いので、書き出しに時間がかかり、ZIPも大きめです。':'')+(l.length>2?'英語と中国語で同じ名前の音があるため、中国語は別フォルダの音源に分けます。':'');};
-for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;lnote();if(k==='tmode')tUI();rmP();save();};
+for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;lnote();if(k==='tmode'||k==='tr')tUI();rmP();save();};
 $('mel').replaceChildren(...Object.entries(MEL).map(([k,v])=>el('option',{value:k,textContent:v[0]})));
 $('abc').onchange=()=>{S.abc=$('abc').value;save();};
 $('mel').onchange=()=>{S.mel=$('mel').value;if(LY[S.mel]&&!own(S.lyric)){S.abc='auto';setLy(LY[S.mel]);}else{fullT();save();}};
 $('full').onclick=()=>{const v=S.lyric.trim();if(own(v)&&!confirm('今の歌詞を、この曲の歌詞に置き換えます。よろしいですか？'))return;S.abc='auto';setLy(LY[S.mel]);};
 $('play').onclick=song;$('lyric').oninput=e=>{S.lyric=e.target.value;fullT();save();};$('lyric').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.target.blur();if(node)halt();job=0;song();}};
-function init(){if(!LANG[S.x.lang])S.x.lang='ja';if(S.x.tmode!=='own')S.x.tmode='pick';if(!['kana','roma'].includes(S.x.names))S.x.names='kana';for(const k in X0)$('x-'+k).value=S.x[k];$('agree').checked=!!S.agree;lnote();$('mel').value=S.mel;$('lyric').value=S.lyric;fullT();uiAll();show(tab);last={x:render(BY['あ'],S,{end:.7}).x};drawArt();}
+function init(){if(!LANG[S.x.lang])S.x.lang='ja';if(S.x.tmode!=='own')S.x.tmode='pick';if(S.x.tr!=='off')S.x.tr='on';if(!['kana','roma'].includes(S.x.names))S.x.names='kana';for(const k in X0)$('x-'+k).value=S.x[k];$('agree').checked=!!S.agree;lnote();$('mel').value=S.mel;$('lyric').value=S.lyric;fullT();uiAll();show(tab);last={x:render(BY['あ'],S,{end:.7}).x};drawArt();}
 try{const j=localStorage.getItem(KEY);if(j)S=adopt(JSON.parse(j));}catch(e){}
 init();idb('readonly',s=>s.get('art')).then(r=>r&&setArt(new Blob([r.a],{type:r.t}),false)).then(()=>{if(tab==='chr')uiChr();}).catch(()=>{});addEventListener('resize',()=>{drawHand();scope(.3);cropView();if(tab==='vow')chart();});
 </script>
