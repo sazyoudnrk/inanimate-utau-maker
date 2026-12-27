@@ -108,6 +108,7 @@ progress{width:100%;height:10px;accent-color:var(--blue)}
   <div class="how">
     <label>メロディ<select id="mel"></select></label>
     <label>速さ<select id="tempo"><option value="80">ゆっくり</option><option value="120" selected>ふつう</option><option value="170">はやい</option></select></label>
+    <button class="act" id="full" hidden></button>
     <label><input type="checkbox" id="auto" checked>調整したら鳴らす</label>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -170,7 +171,7 @@ progress{width:100%;height:10px;accent-color:var(--blue)}
     <div class="chips"><button id="savej">設定を保存</button><button id="loadj">設定を読み込む</button><button id="allreset">全部初期値に戻す</button></div>
     <input type="file" id="jf" accept=".json,application/json" hidden>
   </section>
-  <footer><p>波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。</p><p>制作：<a href="https://x.com/sazyou_dnrk">砂上電力</a>　UTAU公式とは関係のない個人制作です。</p></footer>
+  <footer><p>波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。</p><p>制作：<a href="https://x.com/sazyou_dnrk">砂上電力</a>　UTAU公式とは関係のない個人制作です。</p><p>サンプル曲：君の席（砂上電力）</p></footer>
 </main>
 <script id="engine">
 'use strict';
@@ -361,7 +362,11 @@ function render(m,st,opt={}){
  return{x,p,f0,end,fade,av:avb,fq:t=>f0*(1+wd*wRel(T0+t))};
 }
 /* ---------- 歌詞 ---------- */
+/* サンプル曲「君の席」（砂上電力） 歌詞,長さ(480=1拍),音程 / R=休み */
+const KIMI='つ,480,59;め,240,59;た,480,59;い,240,59;こ,480,61;こ,480,61;ろ,240,62;に,240,64;わ,1440,57;R,1440;あ,240,59;R,240;た,240,59;か,480,59;い,240,59;ちゃ,720,61;お,240,61;い,240,59;れ,240,61;よ,1440,62;R,1440;ゆ,480,59;が,240,66;む,720,64;み,480,59;な,240,66;も,480,64;に,240,57;わ,1200,57;R,240;あ,1200,62;あ,240,62;ぐ,480,59;にゃ,240,66;り,720,64;へ,480,59;ん,240,66;な,480,64;か,240,69;お,1200,64;R,1440;R,240;な,480,59;き,240,59;た,480,59;い,240,59;こ,480,61;こ,480,61;ろ,240,62;な,240,64;ら,1440,57;R,1440;や,480,59;さ,240,59;し,720,59;さ,480,61;で,480,61;つ,240,59;つ,240,61;も,1440,62;R,1440;お,480,59;か,240,66;し,480,64;も,240,59;ふ,480,59;う,240,66;せ,480,64;ん,240,57;も,1200,57;R,240;あ,1200,62;あ,240,62;ぜ,480,59;ん,240,66;ぶ,720,64;き,480,59;み,240,66;の,480,64;も,240,69;の,1200,64;R,1680;ほ,960,64;じ,480,66;ちゃ,1440,62;りょ,960,61;く,480,61;ちゃ,480,62;R,960;と,1440,64;と,1440,62;と,1440,69;と,1200,64;R,240;あ,960,64;あ,480,66;る,1440,62;ぐ,960,61;れ,480,61;い,960,62;と,480,66;と,1200,59;R,4560;さ,240,59;い,240,59;しょ,240,66;の,480,64;R,240;て,120,59;い,360,59;しゃ,240,66;え,480,64;き,240,57;わ,1440,59;R,1440;お,480,59;な,240,66;じ,720,64;ふ,240,59;た,240,59;り,240,69;お,240,66;の,240,64;せ,240,64;て,480,66;R,2400;か,480,59;ら,240,66;の,480,64;R,240;わ,480,59;た,240,66;し,480,64;に,240,57;わ,1440,59;R,1440;や,480,59;さ,240,66;し,720,64;こ,240,59;こ,240,59;ろ,240,69;お,240,66;く,240,64;れ,240,64;る,1440,64;う,720,66;R,720;さ,240,59;い,240,59;ご,240,66;の,480,64;R,240;れ,120,59;R,240;しゃ,360,66;に,480,64;い,240,57;わ,1440,59;R,1440;か,480,59;な,240,66;し,720,64;ぼ,240,59;く,240,59;だ,240,69;け,240,66;の,240,64;せ,240,64;て,480,66;R,2400;か,480,59;ら,240,66;の,480,64;R,240;ぼ,240,59;く,240,59;の,240,66;せ,480,64;き,240,57;わ,1440,59;R,1440;ぼ,240,59;く,240,59;じゃ,240,66;な,480,64;い,240,64;き,240,59;み,240,59;に,240,69;あ,240,66;げ,240,64;る,240,64;う,480,66'.split(';').map(x=>{const[l,d,n]=x.split(',');return{l,b:d/480,n:l==='R'?null:n-61};});
+const KIMI_LY=KIMI.map(x=>x.l==='R'?(x.b>=1?' ':''):x.l).join('').trim();
 const MEL={
+ kimi:['君の席（砂上電力）',KIMI.map(x=>[x.n,x.b]),170],
  talk:['しゃべる',null],flat:['同じ高さ',[[0,1]]],
  scale:['ドレミファソラシド',[[0,1],[2,1],[4,1],[5,1],[7,1],[9,1],[11,1],[12,2]]],
  sakura:['さくらさくら',(()=>{const a=[[5,1],[5,1],[7,2]],b=[[5,1],[7,1],[8,1],[7,1],[5,1],[7,.5],[5,.5],[1,2]],c=[[0,1],[-4,1],[0,1],[1,1],[0,1],[0,.5],[-4,.5],[-5,2]];return[...a,...a,...b,...c,...b,...c,...a,...a,[0,1],[1,1],[7,.5],[5,.5],[1,1],[0,4]];})()],
@@ -379,22 +384,24 @@ function parse(s){
   i++;}
  return{seq:out,bad};
 }
-function sing(seq,st,mel,bpm){
- const ev=[];let t=.15,k=0;const M=MEL[mel][1],cnt=seq.filter(q=>q.k).length;
+function sing(...a){const g=singG(...a);let r;do r=g.next();while(!r.done);return r.value;}
+/* 1音ごとに進み具合を返す */
+function* singG(seq,st,mel,bpm){
+ const ev=[];let t=.15,k=0;const M=MEL[mel][1],own=MEL[mel][2];if(own)bpm*=own/120;const cnt=seq.filter(q=>q.k).length;
  for(const q of seq){
   if(q==='q'){const l=ev[ev.length-1];if(l&&!l.cut){if(M)l.cut=l.t+l.d*.5;else{l.cut=l.t+l.d;t+=.1;}}continue;}
-  if(q==='r'){const l=ev[ev.length-1];if(l&&!l.cut)l.cut=l.t+l.d;t+=M?30/bpm:.2;continue;}
-  let n,d;if(M){[n,d]=M[k%M.length];d*=60/bpm;}else{d=.16*120/bpm;n=k===0?-1:2.5-4.5*k/Math.max(4,cnt);}
+  if(q==='r'){if(own)continue;const l=ev[ev.length-1];if(l&&!l.cut)l.cut=l.t+l.d;t+=M?30/bpm:.2;continue;}
+  let n,d;if(M){while(M[k%M.length][0]===null){const l=ev[ev.length-1];if(l&&!l.cut)l.cut=l.t+l.d;t+=M[k%M.length][1]*60/bpm;k++;}[n,d]=M[k%M.length];d*=60/bpm;}else{d=.16*120/bpm;n=k===0?-1:2.5-4.5*k/Math.max(4,cnt);}
   ev.push({m:q,t,d,f0:hz(st.g.midi+n)});t+=d;k++;}
  const x=new Float32Array(Math.ceil((t+.6)*SR));
  ev.forEach(e=>{e.p=plan(e.m,st);});
- ev.forEach((e,i)=>{const p=e.p,nx=ev[i+1];let stop=e.cut||e.t+e.d,fade=.05;
+ for(let i=0;i<ev.length;i++){const e=ev[i],p=e.p,nx=ev[i+1];yield i/ev.length;let stop=e.cut||e.t+e.d,fade=.05;
   if(nx&&!e.cut){stop=nx.t-(nx.p.V-nx.p.start)+nx.p.ovl;fade=Math.min(.05,nx.p.ovl);}
   stop=Math.max(stop,e.t+.04);const o0=e.t-p.V;
   const r=render(e.m,st,{plan:p,f0:e.f0,end:p.V+stop-e.t,fade,tail:.01,t0:Math.round(o0*SR)/SR});
   const off=Math.round(o0*SR),a=Math.round(p.start*SR),ov=Math.max(1,Math.round(Math.min(p.ovl,.03)*SR)),j=i>0&&!ev[i-1].cut;
   for(let s=j?a:0;s<r.x.length;s++){const q=off+s;if(q>=0&&q<x.length)x[q]+=r.x[s]*(j?Math.min(1,(s-a)/ov):1);}
-  e.p=p;});
+  }
  let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));if(pk>.96)for(let i=0;i<x.length;i++)x[i]*=.96/pk;
  return{x,ev};
 }
@@ -428,14 +435,14 @@ const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=Object.assign(d
 const KEY='utau-voice-maker-v1';
 const X0={name:'デンシゴエ',author:'',web:'',terms:'',names:'kana'};
 const I0={x:.5,y:.3,s:.6,show:1,move:1};
-const LY0='さくらさくらやよいのそらーはみわたすかぎーり';
+const LY0=KIMI_LY.split(' ').slice(0,3).join(' '),LYOLD=['でんしのこえでうたいます','さくらさくらやよいのそらーはみわたすかぎーり'];
 const fresh=()=>({g:{...G0},v:{},c:{},o:{},x:{...X0},ic:{...I0},hw:[...HW0],lyric:LY0});
 let S=fresh();
 function adopt(j){const n=fresh();if(!j||typeof j!=='object')return n;const num=(d,s)=>{for(const k in d)if(typeof(s||{})[k]==='number'&&isFinite(s[k])){const L=lim[k];d[k]=L?Math.min(L[1],Math.max(L[0],s[k])):s[k];}return d;};
  num(n.g,j.g);const sub=(o,s,base,ok)=>{for(const k in s||{})if(ok[k]){o[k]=num({...base},s[k]);}};
  const lim2=lim;lim={};const cl=o=>{for(const k in o)for(const q in o[k])o[k][q]=Math.min(4,Math.max(0,o[k][q]));};
  sub(n.v,j.v,V0,VOW);sub(n.c,j.c,C0,CON);sub(n.o,j.o,O0,BY);[n.v,n.c,n.o].forEach(cl);lim=lim2;
- for(const k in X0)if(typeof(j.x||{})[k]==='string')n.x[k]=j.x[k];for(const k in I0)if(typeof(j.ic||{})[k]==='number'&&isFinite(j.ic[k]))n.ic[k]=Math.min(1,Math.max(k==='s'?.05:0,j.ic[k]));if(Array.isArray(j.hw)&&j.hw.length===HN&&j.hw.every(v=>typeof v==='number'&&isFinite(v)))n.hw=j.hw.map(v=>Math.min(1,Math.max(-1,v)));if(typeof j.lyric==='string'&&j.lyric!=='でんしのこえでうたいます')n.lyric=j.lyric;return n;}
+ for(const k in X0)if(typeof(j.x||{})[k]==='string')n.x[k]=j.x[k];for(const k in I0)if(typeof(j.ic||{})[k]==='number'&&isFinite(j.ic[k]))n.ic[k]=Math.min(1,Math.max(k==='s'?.05:0,j.ic[k]));if(Array.isArray(j.hw)&&j.hw.length===HN&&j.hw.every(v=>typeof v==='number'&&isFinite(v)))n.hw=j.hw.map(v=>Math.min(1,Math.max(-1,v)));if(typeof j.lyric==='string'&&!LYOLD.includes(j.lyric))n.lyric=j.lyric;return n;}
 const pc=v=>Math.round(v*100)+'%';
 const GD={
  g0:[['duty','矩形の幅','細いほど鼻声',.05,.5,.01,pc]],
@@ -488,16 +495,18 @@ let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localSto
 let AC,node,last={x:new Float32Array(1),ev:null},t0=0,raf;
 function ctx(){if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}AC=new(window.AudioContext||webkitAudioContext)();}if(AC.state!=='running')AC.resume();return AC;}
 function halt(){pose(0);if(node){node.onended=null;try{node.stop();}catch(e){}node=null;}cancelAnimationFrame(raf);$('play').textContent='歌わせる';}
-function out(r,label){halt();const a=ctx(),b=a.createBuffer(1,r.x.length,SR);b.getChannelData(0).set(r.x);const n=a.createBufferSource();n.buffer=b;n.connect(a.destination);t0=a.currentTime+.03;n.start(t0);node=n;last=r;if(label)$('now').textContent=label;if(r.ev)$('play').textContent='止める';
+function out(r,label){job=0;halt();const a=ctx(),b=a.createBuffer(1,r.x.length,SR);b.getChannelData(0).set(r.x);const n=a.createBufferSource();n.buffer=b;n.connect(a.destination);t0=a.currentTime+.03;n.start(t0);node=n;last=r;if(label)$('now').textContent=label;if(r.ev)$('play').textContent='止める';
  n.onended=()=>{node=null;pose(0);$('play').textContent='歌わせる';cancelAnimationFrame(raf);scope(r.ev?null:.7);};loop();}
 function loop(){const t=AC.currentTime-t0;if(last.ev){let c=null;for(const e of last.ev)if(t>=e.t-.06)c=e;if(c)$('now').textContent=c.m.k;}if(ART&&S.ic.move){const i=Math.max(0,Math.round(t*SR));let e=0,q=0;for(let k=i;k<i+1400&&k<last.x.length;k+=4){e+=last.x[k]*last.x[k];q++;}pose(q?Math.min(1,Math.sqrt(e/q)*7):0);}scope(t);raf=requestAnimationFrame(loop);}
 function one(k){const m=BY[k],p=plan(m,S),r=render(m,S,{plan:p,end:p.V+.45,fade:.08});out({x:r.x},k);}
 function tick(){if($('auto').checked)one(tab==='vow'?VK[cv]:tab==='con'?first(cc):tab==='one'?co:'あ');}
 const first=c=>MORA.find(m=>m.c===c).k;
-let songT=0;
-function song(){if(node&&last.ev){halt();return;}const{seq,bad}=parse($('lyric').value);$('msg').textContent=bad.length?`読めない文字を飛ばしました：${bad.slice(0,8).join(' ')}（かなで入れてください）`:'';
+const fullT=()=>{$('full').textContent=$('lyric').value.trim()===KIMI_LY?'歌い出しだけにする':'歌詞を最後まで入れる';};
+let songT=0,job=0;
+function song(){if(job){job=0;halt();return;}if(node&&last.ev){halt();return;}const{seq,bad}=parse($('lyric').value);$('msg').textContent=bad.length?`読めない文字を飛ばしました：${bad.slice(0,8).join(' ')}（かなで入れてください）`:'';
  if(!seq.some(q=>q.k)){$('msg').textContent='歌詞をひらがなかカタカナで入れてください。';return;}
- ctx();$('play').textContent='準備中';clearTimeout(songT);songT=setTimeout(()=>out(sing(seq.slice(0,200),S,$('mel').value,+$('tempo').value)),20);}
+ ctx();halt();const id=job=++songT,g=singG(seq.slice(0,300),JSON.parse(JSON.stringify(S)),$('mel').value,+$('tempo').value);$('play').textContent='準備中';
+ const step=()=>{if(job!==id)return;const t=performance.now();let r;do r=g.next();while(!r.done&&performance.now()-t<40);if(r.done){job=0;out(r.value);}else{$('play').textContent='準備 '+Math.round(r.value*100)+'%';setTimeout(step);}};setTimeout(step,20);}
 function fit(c){const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}const q=c.getContext('2d');q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,w,h);return[q,w,h];}
 function scope(t){const[q,w,h]=fit($('scope'));q.fillStyle='rgba(29,42,24,.13)';for(let i=0;i<w;i+=12)q.fillRect(i,h/2,6,1);
  q.fillStyle='#1d2a18';if(t==null)t=.3;const span=Math.round(SR*4/hz(S.g.midi)),x=last.x;let s=Math.max(0,Math.round(t*SR));if(t>last.x.length/SR-.05)s=Math.round(x.length*.55);
@@ -605,9 +614,10 @@ $('loadj').onclick=()=>$('jf').click();
 $('jf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j.g)throw 0;if(!j.hw)j.hw=S.hw;S=adopt(j);init();save();let m='設定を読み込みました。';if(typeof j.img==='string'){try{const p=/^data:(image\/(?:png|jpeg));base64,(.+)$/.exec(j.img),b=new Blob([Uint8Array.from(atob(p[2]),c=>c.charCodeAt(0))],{type:p[1]});await setArt(b,false);await keep(b);}catch(e){m+='キャラ画像だけ読み込めませんでした。';}}$('xmsg').textContent=m;}catch(_){$('xmsg').textContent='このアプリの設定ファイルではないようです。';}};
 $('allreset').onclick=()=>{if(confirm('全体・母音・子音・1音の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？')){const x=S.x,l=S.lyric,ic=S.ic,hw=S.hw;S=fresh();S.x=x;S.ic=ic;S.hw=hw;S.lyric=l;init();save();}};
 for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;save();};
-$('mel').replaceChildren(...Object.entries(MEL).map(([k,v])=>el('option',{value:k,textContent:v[0]})));$('mel').value='sakura';
-$('play').onclick=song;$('lyric').oninput=e=>{S.lyric=e.target.value;save();};$('lyric').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.target.blur();if(node)halt();song();}};
-function init(){for(const k in X0)$('x-'+k).value=S.x[k];$('lyric').value=S.lyric;uiAll();show(tab);last={x:render(BY['あ'],S,{end:.7}).x};drawArt();}
+$('mel').replaceChildren(...Object.entries(MEL).map(([k,v])=>el('option',{value:k,textContent:v[0]})));const full=()=>$('full').hidden=$('mel').value!=='kimi';$('mel').onchange=full;$('mel').value='kimi';full();
+$('full').onclick=()=>{const v=$('lyric').value.trim(),b=v===KIMI_LY?LY0:KIMI_LY;if(v&&v!==LY0&&v!==KIMI_LY&&!confirm('今の歌詞を「君の席」の歌詞に置き換えます。よろしいですか？'))return;$('lyric').value=S.lyric=b;save();fullT();};fullT();
+$('play').onclick=song;$('lyric').oninput=e=>{S.lyric=e.target.value;fullT();save();};$('lyric').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.target.blur();if(node)halt();job=0;song();}};
+function init(){for(const k in X0)$('x-'+k).value=S.x[k];$('lyric').value=S.lyric;fullT();uiAll();show(tab);last={x:render(BY['あ'],S,{end:.7}).x};drawArt();}
 try{const j=localStorage.getItem(KEY);if(j)S=adopt(JSON.parse(j));}catch(e){}
 init();idb('readonly',s=>s.get('art')).then(r=>r&&setArt(new Blob([r.a],{type:r.t}),false)).then(()=>{if(tab==='chr')uiChr();}).catch(()=>{});addEventListener('resize',()=>{drawHand();scope(.3);cropView();if(tab==='vow')chart();});
 </script>
