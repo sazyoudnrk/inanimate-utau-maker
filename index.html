@@ -364,6 +364,7 @@ function render(m,st,opt={}){
 const MEL={
  talk:['しゃべる',null],flat:['同じ高さ',[[0,1]]],
  scale:['ドレミファソラシド',[[0,1],[2,1],[4,1],[5,1],[7,1],[9,1],[11,1],[12,2]]],
+ sakura:['さくらさくら',(()=>{const a=[[5,1],[5,1],[7,2]],b=[[5,1],[7,1],[8,1],[7,1],[5,1],[7,.5],[5,.5],[1,2]],c=[[0,1],[-4,1],[0,1],[1,1],[0,1],[0,.5],[-4,.5],[-5,2]];return[...a,...a,...b,...c,...b,...c,...a,...a,[0,1],[1,1],[7,.5],[5,.5],[1,1],[0,4]];})()],
  star:['きらきら星',[[0,1],[0,1],[7,1],[7,1],[9,1],[9,1],[7,2],[5,1],[5,1],[4,1],[4,1],[2,1],[2,1],[0,2]]],
  frog:['かえるの合唱',[[0,1],[2,1],[4,1],[5,1],[4,1],[2,1],[0,2],[4,1],[5,1],[7,1],[9,1],[7,1],[5,1],[4,2]]]};
 function parse(s){
@@ -427,13 +428,14 @@ const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=Object.assign(d
 const KEY='utau-voice-maker-v1';
 const X0={name:'デンシゴエ',author:'',web:'',terms:'',names:'kana'};
 const I0={x:.5,y:.3,s:.6,show:1,move:1};
-const fresh=()=>({g:{...G0},v:{},c:{},o:{},x:{...X0},ic:{...I0},hw:[...HW0],lyric:'でんしのこえでうたいます'});
+const LY0='さくらさくらやよいのそらーはみわたすかぎーり';
+const fresh=()=>({g:{...G0},v:{},c:{},o:{},x:{...X0},ic:{...I0},hw:[...HW0],lyric:LY0});
 let S=fresh();
 function adopt(j){const n=fresh();if(!j||typeof j!=='object')return n;const num=(d,s)=>{for(const k in d)if(typeof(s||{})[k]==='number'&&isFinite(s[k])){const L=lim[k];d[k]=L?Math.min(L[1],Math.max(L[0],s[k])):s[k];}return d;};
  num(n.g,j.g);const sub=(o,s,base,ok)=>{for(const k in s||{})if(ok[k]){o[k]=num({...base},s[k]);}};
  const lim2=lim;lim={};const cl=o=>{for(const k in o)for(const q in o[k])o[k][q]=Math.min(4,Math.max(0,o[k][q]));};
  sub(n.v,j.v,V0,VOW);sub(n.c,j.c,C0,CON);sub(n.o,j.o,O0,BY);[n.v,n.c,n.o].forEach(cl);lim=lim2;
- for(const k in X0)if(typeof(j.x||{})[k]==='string')n.x[k]=j.x[k];for(const k in I0)if(typeof(j.ic||{})[k]==='number'&&isFinite(j.ic[k]))n.ic[k]=Math.min(1,Math.max(k==='s'?.05:0,j.ic[k]));if(Array.isArray(j.hw)&&j.hw.length===HN&&j.hw.every(v=>typeof v==='number'&&isFinite(v)))n.hw=j.hw.map(v=>Math.min(1,Math.max(-1,v)));if(typeof j.lyric==='string')n.lyric=j.lyric;return n;}
+ for(const k in X0)if(typeof(j.x||{})[k]==='string')n.x[k]=j.x[k];for(const k in I0)if(typeof(j.ic||{})[k]==='number'&&isFinite(j.ic[k]))n.ic[k]=Math.min(1,Math.max(k==='s'?.05:0,j.ic[k]));if(Array.isArray(j.hw)&&j.hw.length===HN&&j.hw.every(v=>typeof v==='number'&&isFinite(v)))n.hw=j.hw.map(v=>Math.min(1,Math.max(-1,v)));if(typeof j.lyric==='string'&&j.lyric!=='でんしのこえでうたいます')n.lyric=j.lyric;return n;}
 const pc=v=>Math.round(v*100)+'%';
 const GD={
  g0:[['duty','矩形の幅','細いほど鼻声',.05,.5,.01,pc]],
@@ -603,7 +605,7 @@ $('loadj').onclick=()=>$('jf').click();
 $('jf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j.g)throw 0;if(!j.hw)j.hw=S.hw;S=adopt(j);init();save();let m='設定を読み込みました。';if(typeof j.img==='string'){try{const p=/^data:(image\/(?:png|jpeg));base64,(.+)$/.exec(j.img),b=new Blob([Uint8Array.from(atob(p[2]),c=>c.charCodeAt(0))],{type:p[1]});await setArt(b,false);await keep(b);}catch(e){m+='キャラ画像だけ読み込めませんでした。';}}$('xmsg').textContent=m;}catch(_){$('xmsg').textContent='このアプリの設定ファイルではないようです。';}};
 $('allreset').onclick=()=>{if(confirm('全体・母音・子音・1音の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？')){const x=S.x,l=S.lyric,ic=S.ic,hw=S.hw;S=fresh();S.x=x;S.ic=ic;S.hw=hw;S.lyric=l;init();save();}};
 for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;save();};
-$('mel').replaceChildren(...Object.entries(MEL).map(([k,v])=>el('option',{value:k,textContent:v[0]})));$('mel').value='frog';
+$('mel').replaceChildren(...Object.entries(MEL).map(([k,v])=>el('option',{value:k,textContent:v[0]})));$('mel').value='sakura';
 $('play').onclick=song;$('lyric').oninput=e=>{S.lyric=e.target.value;save();};$('lyric').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.target.blur();if(node)halt();song();}};
 function init(){for(const k in X0)$('x-'+k).value=S.x[k];$('lyric').value=S.lyric;uiAll();show(tab);last={x:render(BY['あ'],S,{end:.7}).x};drawArt();}
 try{const j=localStorage.getItem(KEY);if(j)S=adopt(JSON.parse(j));}catch(e){}
