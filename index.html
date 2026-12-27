@@ -35,6 +35,7 @@ button{cursor:pointer;touch-action:manipulation}
 #stage{height:250px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding-top:12px}
 #stage img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:50% 100%;will-change:transform}
 #crop{display:block;width:100%;height:340px;background:var(--key);border:1px solid var(--line);border-radius:0;touch-action:none;cursor:move}
+.mk{margin-top:16px;padding:12px;border:2px solid var(--ink);font-size:13.5px}.mk p{margin:0 0 8px}.mk .ck{margin-top:4px;font-weight:700}
 .ck{display:flex;align-items:center;gap:8px;min-height:42px;font-size:14px}
 footer{padding:18px 2px 0;font-size:12.5px;color:var(--sub)}
 footer p{margin:0 0 6px}
@@ -87,7 +88,7 @@ button:disabled{opacity:.45;cursor:default}
 .grid{display:grid;gap:4px;margin:10px 0 14px}
 .grid button{height:40px;padding:0;border:1px solid transparent;border-radius:0;background:var(--btn);font-size:15px;min-width:0}
 .grid .ed{box-shadow:inset 0 -4px 0 var(--red)}
-#rmpre{margin:0 0 12px;padding:10px;background:var(--case);font:12.5px/1.7 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.pre{margin:0 0 12px;padding:10px;background:var(--case);font:12.5px/1.7 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .f{display:block;margin:0 0 10px;font-size:13px;font-weight:600}
 .f input,.f textarea,.f select{display:block;width:100%;margin-top:3px;font-size:16px;font-weight:400;padding:9px 10px;border:1px solid var(--line);border-radius:0;background:var(--key)}
@@ -168,15 +169,26 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <label class="f">読み方（任意・例：サイン）<input id="x-yomi" maxlength="40"></label>
     <label class="f">作者（任意）<input id="x-author" maxlength="60"></label>
     <label class="f">X（Twitter）のID（任意）<input id="x-contact" maxlength="100" placeholder="@なし・ありどちらでも" autocapitalize="off"></label>
+    <label class="f">メールアドレス（任意・readmeと規約に載ります）<input id="x-mail" maxlength="100" inputmode="email" autocapitalize="off"></label>
+    <label class="f">バージョン（任意・例：v1.0）<input id="x-ver" maxlength="20"></label>
     <label class="f">配布先・サイトのURL（任意）<input id="x-web" maxlength="200" inputmode="url" autocapitalize="off"></label>
     <label class="f">説明に足す文（任意）<textarea id="x-note" rows="2" placeholder="キャラの紹介や、おすすめの音域など"></textarea></label>
-    <label class="f">利用規約（任意・「利用規約.txt」として同梱）<textarea id="x-terms" rows="4"></textarea></label>
+    <h2>音源の利用規約</h2>
+    <p class="note">「利用規約.txt」として同梱します。法律の専門家が作ったものではないので、中身を読んでから配布してください。</p>
+    <label class="f">作り方<select id="x-tmode"><option value="pick">選んで作る</option><option value="own">自分で全部書く</option></select></label>
+    <div id="tpick"></div>
+    <label class="f"><span id="tlab"></span><textarea id="x-terms" rows="4"></textarea></label>
+    <details class="gr"><summary>利用規約.txtの中身を見る</summary><pre id="tmpre" class="pre"></pre></details>
     <label class="f">別のアイコン画像を使う（任意・選ばなければ「キャラ」の切り抜きを使用）<input id="x-icon" type="file" accept="image/*"></label>
     <label class="f">収録する言葉<select id="x-lang"><option value="ja">日本語（単独音）</option><option value="en">英語（C+V）</option><option value="zh">中国語（CVV）</option><option value="both">日本語＋英語</option><option value="jazh">日本語＋中国語</option><option value="all">日本語＋英語＋中国語</option></select></label>
     <p class="note" id="lnote"></p>
     <label class="f">日本語のWAVファイル名<select id="x-names"><option value="kana">かな（あ.wav）</option><option value="roma">ローマ字（a.wav、歌詞はかなのまま使える）</option></select></label>
     <div id="lens"></div>
-    <details class="gr"><summary>readme.txtの中身を見る</summary><pre id="rmpre"></pre></details>
+    <details class="gr"><summary>readme.txtの中身を見る</summary><pre id="rmpre" class="pre"></pre></details>
+    <div class="mk"><h2>このメーカーの利用規約</h2>
+      <p>このメーカーで作った音源を配布するときは、<b>「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須</b>です。</p>
+      <p>readmeと利用規約に自動で入ります。その記載を消したり、書き換えたりしないでください。形を変えて配布する場合も同じです。</p>
+      <label class="ck"><input type="checkbox" id="agree">確認しました。記載を残して配布します</label></div>
     <button id="exp" style="margin-top:12px">音源ZIPを書き出す</button>
     <progress id="prog" max="1" value="0" hidden></progress><p class="note" id="xmsg" role="status"></p>
     <h2>設定ファイル</h2>
@@ -184,7 +196,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="chips"><button id="savej">設定を保存</button><button id="loadj">設定を読み込む</button><button id="allreset">全部初期値に戻す</button></div>
     <input type="file" id="jf" accept=".json,application/json" hidden>
   </section>
-  <footer><p>波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。</p><p>制作：<a href="https://x.com/sazyou_dnrk">砂上電力</a>　UTAU公式とは関係のない個人制作です。</p></footer>
+  <footer><p>波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。</p><p>制作：<a href="https://x.com/sazyou_dnrk">砂上電力</a>　UTAU公式とは関係のない個人制作です。</p><p><b>利用規約</b>　作った音源を配布するときは、「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須です。</p></footer>
 </main>
 <script id="engine">
 'use strict';
@@ -569,19 +581,37 @@ const NOTE=m=>['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][m%12]+(Math
 'use strict';
 const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e;};
 const KEY='utau-voice-maker-v1';
-const X0={name:'デンシゴエ',author:'',web:'',terms:'',yomi:'',contact:'',note:'',names:'kana',lang:'ja'};
+const X0={name:'デンシゴエ',author:'',web:'',terms:'',yomi:'',contact:'',note:'',mail:'',ver:'',tmode:'pick',names:'kana',lang:'ja'};
 const I0={x:.5,y:.3,s:.6,show:1,move:1};
 /* 曲ごとの最初の歌詞。歌詞の無い曲・メロディは、今の歌詞のまま歌う */
 const LY={scale:'どれみふぁそらしど',daisy:"Daisy, Daisy, give me your answer do. I'm half crazy, all for the love of you"};
 const MEL0='scale',LYOLD=/^(つめたいこころにわ|さくらさくらやよいの|Twinkle twinkle little star, how|どれみふぁみれどみふぁ|でんしのこえでうたいます)/; // 前の版で入れていた歌詞
 const own=v=>{v=v.trim();return !!v&&!Object.values(LY).includes(v)&&!LYOLD.test(v);}; // 自分で書いた歌詞か
-const fresh=()=>({g:{...G0},v:{},c:{},o:{},x:{...X0},ic:{...I0},hw:[...HW0],abc:'auto',mel:MEL0,lyric:LY[MEL0]});
+/* 規約の項目：[id, 見出し, 選択肢{値:[表示,規約の文…]}]。先頭が初期値 */
+const TQ=[
+ ['use','使ってよい範囲',{all:['曲・カバー・キャラボイスなど全般','・法律と公序良俗の範囲内であれば、オリジナル楽曲、既存曲のカバー、オリジナルキャラクターのキャラボイス等での利用が可能です。'],song:['曲・カバーだけ','・法律と公序良俗の範囲内であれば、オリジナル楽曲、既存曲のカバーでの利用が可能です。別のキャラクターの声としての利用はご遠慮ください。']}],
+ ['cred','音源名の記載',{wish:['できればお願いする','・本音源を利用する際、できれば音源(キャラクター)の名前の記載をお願いします。(記載先は説明文など、作品内でなくても構いません。難しければ記載しなくても問題はありません。)'],must:['必ず書いてもらう','・本音源を利用する際は、音源(キャラクター)の名前を必ず記載してください。(記載先は説明文など、作品内でなくても構いません。)'],no:['書かなくてよい','・本音源を利用する際、音源(キャラクター)の名前の記載は不要です。']}],
+ ['pol','政治的な表現',{ban:['全面禁止','・政治的表現：全面禁止。'],face:['主張の代弁者のような扱いだけ禁止','・政治的表現：作品で扱うことは構いませんが、本音源・キャラクターを特定の主義主張の象徴や代弁者のように扱うことは禁止します。'],none:['規約に書かない']}],
+ ['rel','宗教的な表現',{part:['布教・勧誘は禁止、神話や宗教曲は可','・宗教的表現：布教・勧誘目的の使用は禁止。新興宗教関連は全面禁止。神話等の古代宗教関連や世界宗教の経典原典関連や歌曲関連は可。'],ban:['全面禁止','・宗教的表現：全面禁止。'],none:['規約に書かない']}],
+ ['hate','誹謗中傷',{ban:['禁止（風刺は自己責任）','・特定の個人、または団体への誹謗中傷や公序良俗に反する用途への使用を禁止します。(風刺的な作品を作りたい方は自己責任でよろしくおねがいします。)'],strict:['禁止（風刺も含む）','・特定の個人、または団体への誹謗中傷や、公序良俗に反する用途への使用を禁止します。風刺を目的とするものも含みます。']}],
+ ['r18','年齢制限のある作品',{warn:['ワンクッションと検索避けをすれば可','・年齢制限がつきそうなものを投稿する際には、ワンクッションを入れた上で検索避け等をお願いします。'],ban:['禁止','・年齢制限がつくような作品での使用は禁止です。'],none:['規約に書かない']}],
+ ['ai','AIの学習',{none:['規約に書かない'],wish:['できればやめてほしい','・本音源をAIの学習に使用することは、できればご遠慮ください。'],ban:['禁止','・本音源をAIの学習に使用することを禁止します。']}],
+ ['biz','商用利用',{ind:['個人は自由、企業は要相談','・営利目的・商用・企業でのご利用は要相談です。','・同人など個人の活動の範囲内ならば、金銭のやり取りの発生するものであっても、本規約に則る限り自由です。その場合任意ですが、報告していただけたら嬉しいです。'],free:['個人も企業も自由','・個人・企業を問わず、本規約に則る限り、商用利用も自由です。'],ask:['すべて要相談','・金銭のやり取りが発生するご利用は、個人・企業を問わず要相談です。'],ban:['禁止','・商用利用は、個人・企業を問わず禁止です。']}],
+ ['red','音源の再配布',{few:['公式から落とせないときだけ少数に可','・なんらかの事情で公式配布場所からDLできない場合のみ、特定且つ少数に対する配布に限り、その音源としての配布を許可します。'],ban:['禁止','・音源・同梱物の再配布を禁止します。'],free:['自由','・音源・同梱物の再配布は自由です。その際は、同梱のreadmeと利用規約も一緒に配布してください。']}],
+ ['oto','原音設定などを直したものの配布',{rep:['報告すれば可（事後でもよい）','・原音設定ファイルや周波数表、ノイズを修正したものは、事後でも報告していただくことを条件に再配布を許可します。'],free:['自由','・原音設定ファイルや周波数表、ノイズを修正したものの再配布は自由です。'],ban:['禁止','・原音設定ファイルや周波数表、ノイズを修正したものの再配布を禁止します。']}],
+ ['mod','声を加工したものの配布',{ban:['禁止','・音声にフィルタを通して改変したものは再配布を許可しません。(例えば、エコーやピッチ調整、声質を改変したもの)'],rep:['報告すれば可（事後でもよい）','・音声を加工して改変したものは、事後でも報告していただくことを条件に再配布を許可します。'],free:['自由','・音声を加工して改変したものの再配布は自由です。']}],
+ ['stop','配布を停止したとき',{ban:['再配布は禁止、利用は続けてよい','・音源の配布停止を宣言した場合、いかなる場合でも音源の再配布を禁止します。DLした音源は配布停止後も利用していただいて構いません。'],none:['規約に書かない']}],
+ ['fan','キャラの二次創作',{ok:['歓迎','・していただけたらとても嬉しいです。報告していただければ見に行きます。','・他人に迷惑をかけるような行為やキャラクターの価値を著しく下げるような行為は禁止です。','・別のキャラクターとの交流をさせる場合、相手方の規約をご確認ください。'],ask:['事前に相談','・キャラクターの二次創作は、事前にご相談ください。'],ban:['禁止','・キャラクターの二次創作は禁止です。'],none:['キャラがいないので書かない']}],
+ ['alt','キャラの見た目の改変',{part:['服や髪型は可、別キャラとしての公開は禁止','・服装や髪型の改変は許可しますが、改変したものを別個体として公開することは禁止します。(例えば、違う服装にしたキャラクターに新たな名前をつけて公開する等)'],free:['自由','・服装や髪型などの改変は自由です。'],ban:['禁止','・キャラクターの見た目の改変は禁止です。']}],
+ ['ill','同梱イラスト',{ok:['音源に関わる動画やサイトなら自由','・同梱イラストは、本音源を使用した動画や本音源にかかわるサイト等であれば、好きに使っていただいて構いません。','　著作権は放棄していません。'],ban:['使わないでほしい','・同梱イラストの、本音源以外での使用はご遠慮ください。']}]];
+const T0=Object.fromEntries(TQ.map(q=>[q[0],Object.keys(q[2])[0]]));
+const fresh=()=>({g:{...G0},v:{},c:{},o:{},x:{...X0},t:{...T0},agree:0,ic:{...I0},hw:[...HW0],abc:'auto',mel:MEL0,lyric:LY[MEL0]});
 let S=fresh();
 function adopt(j){const n=fresh();if(!j||typeof j!=='object')return n;const num=(d,s)=>{for(const k in d)if(typeof(s||{})[k]==='number'&&isFinite(s[k])){const L=lim[k];d[k]=L?Math.min(L[1],Math.max(L[0],s[k])):s[k];}return d;};
  num(n.g,j.g);const sub=(o,s,base,ok)=>{for(const k in s||{})if(ok[k]){o[k]=num({...base},s[k]);}};
  const lim2=lim;lim={};const cl=o=>{for(const k in o)for(const q in o[k])o[k][q]=Math.min(4,Math.max(0,o[k][q]));};
  sub(n.v,j.v,V0,VOW);sub(n.c,j.c,C0,CON);sub(n.o,j.o,O0,{...BY,...BE,...ZID});[n.v,n.c,n.o].forEach(cl);lim=lim2;
- for(const k in X0)if(typeof(j.x||{})[k]==='string')n.x[k]=j.x[k];for(const k in I0)if(typeof(j.ic||{})[k]==='number'&&isFinite(j.ic[k]))n.ic[k]=Math.min(1,Math.max(k==='s'?.05:0,j.ic[k]));if(Array.isArray(j.hw)&&j.hw.length===HN&&j.hw.every(v=>typeof v==='number'&&isFinite(v)))n.hw=j.hw.map(v=>Math.min(1,Math.max(-1,v)));if(['auto','en','py'].includes(j.abc))n.abc=j.abc;if(MEL[j.mel])n.mel=j.mel;if(typeof j.lyric==='string'&&(MEL[j.mel]||own(j.lyric)))n.lyric=j.lyric;return n;}
+ for(const k in X0)if(typeof(j.x||{})[k]==='string')n.x[k]=j.x[k];if(n.x.terms.trim()&&!(j.x||{}).tmode)n.x.tmode='own';for(const q of TQ)if((q[2])[(j.t||{})[q[0]]])n.t[q[0]]=j.t[q[0]];if(j.agree===1)n.agree=1;for(const k in I0)if(typeof(j.ic||{})[k]==='number'&&isFinite(j.ic[k]))n.ic[k]=Math.min(1,Math.max(k==='s'?.05:0,j.ic[k]));if(Array.isArray(j.hw)&&j.hw.length===HN&&j.hw.every(v=>typeof v==='number'&&isFinite(v)))n.hw=j.hw.map(v=>Math.min(1,Math.max(-1,v)));if(['auto','en','py'].includes(j.abc))n.abc=j.abc;if(MEL[j.mel])n.mel=j.mel;if(typeof j.lyric==='string'&&(MEL[j.mel]||own(j.lyric)))n.lyric=j.lyric;return n;}
 const pc=v=>Math.round(v*100)+'%';
 const GD={
  g0:[['duty','矩形の幅','細いほど鼻声',.05,.5,.01,pc]],
@@ -690,7 +720,7 @@ function uiO(){chips('gsel',['清音','濁音','拗音','外来音','英語','�
 function mark(){document.querySelectorAll('#grid button').forEach(b=>b.classList.toggle('ed',!!S.o[b.dataset.k]));}
 const TB=[['all','全体'],['vow','母音'],['con','子音'],['one','1音'],['chr','キャラ'],['exp','書き出し']];
 function show(k){tab=k;$('tabs').replaceChildren(...TB.map(([i,n])=>{const b=el('button',{type:'button',textContent:n,onclick:()=>show(i)});b.setAttribute('role','tab');b.setAttribute('aria-selected',i===k);return b;}));TB.forEach(([i])=>$('p-'+i).hidden=i!==k);
- if(k==='all')drawHand();if(k==='vow')uiV();if(k==='con')uiC();if(k==='one')uiO();if(k==='chr')uiChr();if(k==='exp')rmP();}
+ if(k==='all')drawHand();if(k==='vow')uiV();if(k==='con')uiC();if(k==='one')uiO();if(k==='chr')uiChr();if(k==='exp'){tUI();rmP();}}
 /* 母音チャート：横=F2(右が前) 縦=F1(下が開く) */
 const lg=(v,a,b)=>Math.log(v/a)/Math.log(b/a),X=(f,w)=>24+lg(f,500,3600)*(w-48),Y=(f,h)=>22+lg(f,180,1200)*(h-44);
 const iX=(x,w)=>500*Math.pow(7.2,(x-24)/(w-48)),iY=(y,h)=>180*Math.pow(1200/180,(y-22)/(h-44));
@@ -744,13 +774,37 @@ const termF=st=>st.x.names==='roma'?'terms.txt':'利用規約.txt';
 const xid=v=>{v=v.trim().replace(/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i,'').replace(/[/?#].*$/,'').replace(/^[@＠]+/,'');return v?'@'+v:'';};
 const RL={ja:'日本語 単独音',en:'英語 C+V',zh:'中国語 CVV(整音拡張)'},
  HOW={en:['・英語:OpenUtauで音素化の方法(Phonemizer)を「EN C+V」にすると、英単語をそのまま歌詞に入れられます。',' エイリアスはArpabet(aa, k, th など)、「ay-」などは二重母音の後半です。'],zh:['・中国語:OpenUtauで音素化の方法(Phonemizer)を「ZH CVV」にすると、漢字かピンインで歌えます。',' エイリアスはピンイン(ni, hao など。v はウムラウト付きの u)、「_ang」などは語尾の音です。'],ja:['・日本語:UTAU、OpenUtauで、ひらがなの歌詞を入れて使えます。']};
-function readme(st,B){const x=st.x,o=s=>s.replace(/[\r\n]+/g,' ').trim(),id=xid(x.contact),ls=B.l.map(k=>`${RL[k]}(${LSET[k].length}音)`);
- return crlf([`${o(x.name)}${o(x.yomi)?`(${o(x.yomi)})`:''}${B.sf.replace('_',' ')}をダウンロードしていただきありがとうございます！`,...(x.terms.trim()?[`利用前に同梱の${termF(st)}をお読みください。`]:[]),'',
-  '□説明','収録音階:'+NOTE(st.g.midi),...ls.map((v,i)=>(i?'　　　　 ':'音リスト:')+v),'音源の種類:無生物音源(波形から合成した声)',...(x.note.trim()?['',x.note.trim()]:[]),'',
-  '□使い方','フォルダごとUTAUの voice フォルダ(OpenUtauは Singers フォルダ)に入れてください。',...B.l.flatMap(k=>HOW[k]),
-  ...(o(x.author)||id||o(x.web)?['','□連絡先',...(o(x.author)?['作者:'+o(x.author)]:[]),...(id?['twitter:'+id]:[]),...(o(x.web)?['配布先:'+o(x.web)]:[])]:[]),''].join('\n'));}
-const rmP=()=>{$('rmpre').textContent=banksOf(S).map(B=>readme(S,B)).join('\n──────── 中国語フォルダの readme ────────\n\n');};
-$('exp').onclick=async()=>{if(mute()){$('xmsg').textContent='波形が全部0です。「全体」でどれか上げてください。';return;}
+/* 制作ツールの表記：readmeと利用規約の両方に必ず入る。入力欄の内容とは別に、書き出しのときに足す */
+const MAKER='UTAU無生物音源メーカー',MAKERBY='砂上電力(@sazyou_dnrk)',MAKERURL='https://sazyoudnrk.github.io/inanimate-utau-maker/';
+const CREDIT=['','■制作ツール■','この音源は「'+MAKER+'」(制作:'+MAKERBY+')で作られました。',MAKERURL,'※音源を配布する際は、この記載が必須です。消したり書き換えたりしないでください。',''];
+const o1=s=>s.replace(/[\r\n]+/g,' ').trim();
+const contact=x=>{const id=xid(x.contact),L=[...(o1(x.author)?['作者:'+o1(x.author)]:[]),...(id?['twitter:'+id]:[]),...(o1(x.mail)?['mail:'+o1(x.mail)]:[]),...(o1(x.web)?['配布先:'+o1(x.web)]:[])];return L.length?['','□連絡先',...L]:[];};
+const voiceInfo=(st,B)=>['収録音階:'+NOTE(st.g.midi),...B.l.map((k,i)=>(i?'　　　　 ':'音リスト:')+`${RL[k]}(${LSET[k].length}音)`),'音源の種類:無生物音源(波形から合成した声)'];
+const fullName=(x,B)=>`${o1(x.name)}${o1(x.yomi)?`(${o1(x.yomi)})`:''}${B.sf.replace('_',' ')}`;
+function terms(st,B){const x=st.x,T=k=>{const q=TQ.find(q=>q[0]===k);return(q[2][st.t[k]]||[]).slice(1);},art=!!ART,ch=st.t.fan!=='none',me=o1(x.author)||'作者',add=x.terms.trim(),D=new Date(),out=[`${fullName(x,B)} 利用規約`,''];
+ if(x.tmode==='own')out.push(add||'利用条件は、下記の連絡先へお問い合わせください。');
+ else{const sec=(t,L)=>{if(L.length)out.push('',t,...L);};
+  out.push(B.l.includes('ja')?'本音源は、飴屋/菖蒲様によって配布されているフリー音声合成ソフトのUTAU向けに制作されました。':'本音源は、UTAU音源に対応した歌声合成ソフトのOpenUtau向けに制作されました。','その他のソフト等での利用も可能ですが、その場合不具合等の保証はできません。',...(contact(x).length?['書いていない部分について質問したい場合は、下記の連絡先へご連絡ください。']:[]));
+  sec('■利用規約■',[`・本音源${ch?'、キャラクター':''}${art?'、立ち絵':''}の著作権は全て${me}にあります。`,...T('use'),...T('cred'),'・音源を使用した作品を公開する際には、各コミュニティでの規約をご確認ください。']);
+  sec('□禁止事項・お願い',[...T('pol'),...T('rel'),...T('hate'),...T('r18'),...T('ai')]);
+  sec('□再配布について',[...T('red'),...T('oto'),...T('mod'),...T('stop')]);
+  sec('□商用利用について',T('biz'));
+  if(ch)sec('□二次創作について',[...T('fan'),...(st.t.fan==='ban'?[]:T('alt'))]);
+  if(art)sec('□イラストについて',T('ill'));
+  sec('□免責事項',['・本音源を使用して生じたいかなる損害に対しても、当方は一切の責任を負いません。ご容赦ください。']);
+  if(add)sec('□その他',[add]);}
+ out.push(...contact(x),'','■音源について■',...voiceInfo(st,B),...(o1(x.ver)?['',`${fullName(x,B)} ${o1(x.ver)}　${D.getFullYear()}/${String(D.getMonth()+1).padStart(2,'0')}/${String(D.getDate()).padStart(2,'0')}`]:[]),...CREDIT);
+ return crlf(out.join('\n'));}
+function tUI(){const pick=S.x.tmode!=='own';$('tpick').hidden=!pick;$('tlab').textContent=pick?'規約に足す文（任意）':'利用規約の本文';
+ $('tpick').replaceChildren(...TQ.filter(q=>(q[0]!=='alt'||!['none','ban'].includes(S.t.fan))&&(q[0]!=='ill'||ART)).map(([id,n,O])=>{const e=el('select',{},...Object.keys(O).map(k=>el('option',{value:k,textContent:O[k][0]})));e.value=S.t[id];e.onchange=()=>{S.t[id]=e.value;if(id==='fan')tUI();rmP();save();};return el('label',{className:'f'},n,e);}));}
+function readme(st,B){const x=st.x;
+ return crlf([`${fullName(x,B)}をダウンロードしていただきありがとうございます！`,`利用前に同梱の${termF(st)}をお読みください。`,'',
+  '□説明',...voiceInfo(st,B),...(o1(x.ver)?['バージョン:'+o1(x.ver)]:[]),...(x.note.trim()?['',x.note.trim()]:[]),'',
+  '□使い方','フォルダごとUTAUの voice フォルダ(OpenUtauは Singers フォルダ)に入れてください。',...B.l.flatMap(k=>HOW[k]),...contact(x),...CREDIT].join('\n'));}
+const rmP=()=>{const J=(f,n)=>banksOf(S).map(B=>f(S,B).replace(/\r/g,'')).join(`\n──────── 中国語フォルダの${n} ────────\n\n`);$('rmpre').textContent=J(readme,'readme');$('tmpre').textContent=J(terms,'利用規約');};
+$('agree').onchange=e=>{S.agree=+e.target.checked;$('xmsg').textContent='';save();};
+$('exp').onclick=async()=>{if(!S.agree){$('xmsg').textContent='上の「このメーカーの利用規約」を読んで、チェックを入れてください。';return;}
+ if(mute()){$('xmsg').textContent='波形が全部0です。「全体」でどれか上げてください。';return;}
  const b=$('exp'),st=JSON.parse(JSON.stringify(S)),fs=[],one=s=>s.replace(/[\r\n]+/g,' ');halt();b.disabled=true;$('prog').hidden=false;$('xmsg').textContent='';
  try{const f=$('x-icon').files[0];let ic=null;const art=ART;if(f||art)try{ic=await icon(f);}catch(e){throw Error('アイコン画像を読み込めませんでした。別の画像を選んでください。');}
   const all=LANG[st.x.lang],banks=banksOf(st),total=all.reduce((a,k)=>a+LSET[k].length,0);let done=0;
@@ -761,23 +815,23 @@ $('exp').onclick=async()=>{if(mute()){$('xmsg').textContent='波形が全部0で
    fs.push([dir+'character.txt',sjis([`name=${nm}`,...(ic?['image=icon.bmp']:[]),...(st.x.author?[`author=${one(st.x.author)}`]:[]),...(st.x.web?[`web=${one(st.x.web)}`]:[])].join('\r\n')+'\r\n')]);
    if(ic)fs.push([dir+'icon.bmp',ic]);
    if(art||only!=='ja'){const p=art&&'portrait.'+art.ext;if(art)fs.push([dir+p,new Uint8Array(await art.b.arrayBuffer())]);fs.push([dir+'character.yaml',new TextEncoder().encode(['name: '+JSON.stringify(nm),...(ic?['image: icon.bmp']:[]),...(art?['portrait: '+p,'portrait_opacity: 0.67']:[]),...(only==='en'?['default_phonemizer: OpenUtau.Plugin.Builtin.EnglishCpVPhonemizer']:only==='zh'?['default_phonemizer: OpenUtau.Plugin.Builtin.ChineseCVVMonophonePhonemizer']:[]),...(st.x.author?['author: '+JSON.stringify(one(st.x.author))]:[]),...(st.x.web?['web: '+JSON.stringify(one(st.x.web))]:[]),'text_file_encoding: shift_jis',''].join('\n'))]);}
-   fs.push([dir+'readme.txt',sjis(readme(st,B))]);if(st.x.terms.trim())fs.push([dir+termF(st),sjis(crlf(st.x.terms.trim()+'\n'))]);}
+   fs.push([dir+'readme.txt',sjis(readme(st,B))]);fs.push([dir+termF(st),sjis(terms(st,B))]);}
   dl(zip(fs),safe(st.x.name)+'.zip','application/zip');$('xmsg').textContent=`${total}音を書き出しました。展開したフォルダ${banks.length>1?'（2つ）':''}をUTAUの voice フォルダに入れてください。`;
  }catch(e){$('xmsg').textContent=e.message||'書き出しに失敗しました。';}
  b.disabled=false;b.textContent='音源ZIPを書き出す';$('prog').hidden=true;};
 $('savej').onclick=async()=>dl([JSON.stringify(ART?{...S,img:await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(ART.b);})}:S)],safe(S.x.name)+'_設定.json','application/json');
 $('loadj').onclick=()=>$('jf').click();
 $('jf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j.g)throw 0;if(!j.hw)j.hw=S.hw;S=adopt(j);init();save();let m='設定を読み込みました。';if(typeof j.img==='string'){try{const p=/^data:(image\/(?:png|jpeg));base64,(.+)$/.exec(j.img),b=new Blob([Uint8Array.from(atob(p[2]),c=>c.charCodeAt(0))],{type:p[1]});await setArt(b,false);await keep(b);}catch(e){m+='キャラ画像だけ読み込めませんでした。';}}$('xmsg').textContent=m;}catch(_){$('xmsg').textContent='このアプリの設定ファイルではないようです。';}};
-$('allreset').onclick=()=>{if(confirm('全体・母音・子音・1音の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？')){const x=S.x,l=S.lyric,ml=S.mel,ic=S.ic,hw=S.hw;S=fresh();S.x=x;S.ic=ic;S.hw=hw;S.lyric=l;S.mel=ml;init();save();}};
+$('allreset').onclick=()=>{if(confirm('全体・母音・子音・1音の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？')){const x=S.x,t=S.t,ag=S.agree,l=S.lyric,ml=S.mel,ic=S.ic,hw=S.hw;S=fresh();S.x=x;S.t=t;S.agree=ag;S.ic=ic;S.hw=hw;S.lyric=l;S.mel=ml;init();save();}};
 const LANG={ja:['ja'],en:['en'],zh:['zh'],both:['ja','en'],jazh:['ja','zh'],all:['ja','en','zh']},LSET={ja:MORA,en:EN,zh:ZH};
 const lnote=()=>{const l=LANG[S.x.lang];$('lnote').textContent=`全部で${l.reduce((a,k)=>a+LSET[k].length,0)}音。`+(l.includes('en')?'英語はOpenUtauで「EN C+V」を選ぶと、英単語をそのまま歌えます。':'')+(l.includes('zh')?'中国語は「ZH CVV」を選ぶと、漢字かピンインで歌えます。音が多いので、書き出しに時間がかかり、ZIPも大きめです。':'')+(l.length>2?'英語と中国語で同じ名前の音があるため、中国語は別フォルダの音源に分けます。':'');};
-for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;lnote();rmP();save();};
+for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;lnote();if(k==='tmode')tUI();rmP();save();};
 $('mel').replaceChildren(...Object.entries(MEL).map(([k,v])=>el('option',{value:k,textContent:v[0]})));
 $('abc').onchange=()=>{S.abc=$('abc').value;save();};
 $('mel').onchange=()=>{S.mel=$('mel').value;if(LY[S.mel]&&!own(S.lyric))setLy(LY[S.mel]);else{fullT();save();}};
 $('full').onclick=()=>{const v=S.lyric.trim();if(own(v)&&!confirm('今の歌詞を、この曲の歌詞に置き換えます。よろしいですか？'))return;setLy(LY[S.mel]);};
 $('play').onclick=song;$('lyric').oninput=e=>{S.lyric=e.target.value;fullT();save();};$('lyric').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.target.blur();if(node)halt();job=0;song();}};
-function init(){if(!LANG[S.x.lang])S.x.lang='ja';for(const k in X0)$('x-'+k).value=S.x[k];lnote();$('mel').value=S.mel;$('lyric').value=S.lyric;fullT();uiAll();show(tab);last={x:render(BY['あ'],S,{end:.7}).x};drawArt();}
+function init(){if(!LANG[S.x.lang])S.x.lang='ja';if(S.x.tmode!=='own')S.x.tmode='pick';if(!['kana','roma'].includes(S.x.names))S.x.names='kana';for(const k in X0)$('x-'+k).value=S.x[k];$('agree').checked=!!S.agree;lnote();$('mel').value=S.mel;$('lyric').value=S.lyric;fullT();uiAll();show(tab);last={x:render(BY['あ'],S,{end:.7}).x};drawArt();}
 try{const j=localStorage.getItem(KEY);if(j)S=adopt(JSON.parse(j));}catch(e){}
 init();idb('readonly',s=>s.get('art')).then(r=>r&&setArt(new Blob([r.a],{type:r.t}),false)).then(()=>{if(tab==='chr')uiChr();}).catch(()=>{});addEventListener('resize',()=>{drawHand();scope(.3);cropView();if(tab==='vow')chart();});
 </script>
