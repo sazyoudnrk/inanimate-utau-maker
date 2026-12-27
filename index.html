@@ -87,6 +87,7 @@ button:disabled{opacity:.45;cursor:default}
 .grid{display:grid;gap:4px;margin:10px 0 14px}
 .grid button{height:40px;padding:0;border:1px solid transparent;border-radius:0;background:var(--btn);font-size:15px;min-width:0}
 .grid .ed{box-shadow:inset 0 -4px 0 var(--red)}
+#rmpre{margin:0 0 12px;padding:10px;background:var(--case);font:12.5px/1.7 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .f{display:block;margin:0 0 10px;font-size:13px;font-weight:600}
 .f input,.f textarea,.f select{display:block;width:100%;margin-top:3px;font-size:16px;font-weight:400;padding:9px 10px;border:1px solid var(--line);border-radius:0;background:var(--key)}
@@ -164,14 +165,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </section>
   <section class="pane" id="p-exp" hidden>
     <label class="f">音源の名前<input id="x-name" maxlength="40"></label>
-    <label class="f">作者<input id="x-author" maxlength="60"></label>
-    <label class="f">サイトURL（任意）<input id="x-web" maxlength="200" inputmode="url"></label>
-    <label class="f">readmeに書く利用規約など（任意）<textarea id="x-terms" rows="4"></textarea></label>
+    <label class="f">読み方（任意・例：サイン）<input id="x-yomi" maxlength="40"></label>
+    <label class="f">作者（任意）<input id="x-author" maxlength="60"></label>
+    <label class="f">X（Twitter）のID（任意）<input id="x-contact" maxlength="100" placeholder="@なし・ありどちらでも" autocapitalize="off"></label>
+    <label class="f">配布先・サイトのURL（任意）<input id="x-web" maxlength="200" inputmode="url" autocapitalize="off"></label>
+    <label class="f">説明に足す文（任意）<textarea id="x-note" rows="2" placeholder="キャラの紹介や、おすすめの音域など"></textarea></label>
+    <label class="f">利用規約（任意・「利用規約.txt」として同梱）<textarea id="x-terms" rows="4"></textarea></label>
     <label class="f">別のアイコン画像を使う（任意・選ばなければ「キャラ」の切り抜きを使用）<input id="x-icon" type="file" accept="image/*"></label>
     <label class="f">収録する言葉<select id="x-lang"><option value="ja">日本語（単独音）</option><option value="en">英語（C+V）</option><option value="zh">中国語（CVV）</option><option value="both">日本語＋英語</option><option value="jazh">日本語＋中国語</option><option value="all">日本語＋英語＋中国語</option></select></label>
     <p class="note" id="lnote"></p>
     <label class="f">日本語のWAVファイル名<select id="x-names"><option value="kana">かな（あ.wav）</option><option value="roma">ローマ字（a.wav、歌詞はかなのまま使える）</option></select></label>
     <div id="lens"></div>
+    <details class="gr"><summary>readme.txtの中身を見る</summary><pre id="rmpre"></pre></details>
     <button id="exp" style="margin-top:12px">音源ZIPを書き出す</button>
     <progress id="prog" max="1" value="0" hidden></progress><p class="note" id="xmsg" role="status"></p>
     <h2>設定ファイル</h2>
@@ -564,7 +569,7 @@ const NOTE=m=>['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][m%12]+(Math
 'use strict';
 const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e;};
 const KEY='utau-voice-maker-v1';
-const X0={name:'デンシゴエ',author:'',web:'',terms:'',names:'kana',lang:'ja'};
+const X0={name:'デンシゴエ',author:'',web:'',terms:'',yomi:'',contact:'',note:'',names:'kana',lang:'ja'};
 const I0={x:.5,y:.3,s:.6,show:1,move:1};
 /* 曲ごとの最初の歌詞。歌詞の無い曲・メロディは、今の歌詞のまま歌う */
 const LY={scale:'どれみふぁそらしど',daisy:"Daisy, Daisy, give me your answer do. I'm half crazy, all for the love of you"};
@@ -685,7 +690,7 @@ function uiO(){chips('gsel',['清音','濁音','拗音','外来音','英語','�
 function mark(){document.querySelectorAll('#grid button').forEach(b=>b.classList.toggle('ed',!!S.o[b.dataset.k]));}
 const TB=[['all','全体'],['vow','母音'],['con','子音'],['one','1音'],['chr','キャラ'],['exp','書き出し']];
 function show(k){tab=k;$('tabs').replaceChildren(...TB.map(([i,n])=>{const b=el('button',{type:'button',textContent:n,onclick:()=>show(i)});b.setAttribute('role','tab');b.setAttribute('aria-selected',i===k);return b;}));TB.forEach(([i])=>$('p-'+i).hidden=i!==k);
- if(k==='all')drawHand();if(k==='vow')uiV();if(k==='con')uiC();if(k==='one')uiO();if(k==='chr')uiChr();}
+ if(k==='all')drawHand();if(k==='vow')uiV();if(k==='con')uiC();if(k==='one')uiO();if(k==='chr')uiChr();if(k==='exp')rmP();}
 /* 母音チャート：横=F2(右が前) 縦=F1(下が開く) */
 const lg=(v,a,b)=>Math.log(v/a)/Math.log(b/a),X=(f,w)=>24+lg(f,500,3600)*(w-48),Y=(f,h)=>22+lg(f,180,1200)*(h-44);
 const iX=(x,w)=>500*Math.pow(7.2,(x-24)/(w-48)),iY=(y,h)=>180*Math.pow(1200/180,(y-22)/(h-44));
@@ -733,11 +738,22 @@ async function icon(f){let d;const c=el('canvas',{width:100,height:100}),q=c.get
  if(f){const[im,u]=await toImg(f),s=Math.min(im.naturalWidth,im.naturalHeight);q.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,100,100);URL.revokeObjectURL(u);}else q.drawImage(ART.im,...cut(box(),100));
  d=q.getImageData(0,0,100,100).data;const b=new Uint8Array(54+30000),v=new DataView(b.buffer);b[0]=66;b[1]=77;v.setUint32(2,b.length,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,100,true);v.setInt32(22,100,true);v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,30000,true);
  for(let y=0;y<100;y++)for(let x=0;x<100;x++){const s=((99-y)*100+x)*4,o=54+(y*100+x)*3;b[o]=d[s+2];b[o+1]=d[s+1];b[o+2]=d[s];}return b;}
+/* readme：音リスト・収録音階・使い方は設定から自動で入れる */
+const crlf=s=>s.replace(/\r?\n/g,'\r\n'),banksOf=st=>{const l=LANG[st.x.lang];return l.length>2?[{l:['ja','en'],sf:''},{l:['zh'],sf:'_中国語'}]:[{l,sf:''}];};
+const termF=st=>st.x.names==='roma'?'terms.txt':'利用規約.txt';
+const xid=v=>{v=v.trim().replace(/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i,'').replace(/[/?#].*$/,'').replace(/^[@＠]+/,'');return v?'@'+v:'';};
+const RL={ja:'日本語 単独音',en:'英語 C+V',zh:'中国語 CVV(整音拡張)'},
+ HOW={en:['・英語:OpenUtauで音素化の方法(Phonemizer)を「EN C+V」にすると、英単語をそのまま歌詞に入れられます。',' エイリアスはArpabet(aa, k, th など)、「ay-」などは二重母音の後半です。'],zh:['・中国語:OpenUtauで音素化の方法(Phonemizer)を「ZH CVV」にすると、漢字かピンインで歌えます。',' エイリアスはピンイン(ni, hao など。v はウムラウト付きの u)、「_ang」などは語尾の音です。'],ja:['・日本語:UTAU、OpenUtauで、ひらがなの歌詞を入れて使えます。']};
+function readme(st,B){const x=st.x,o=s=>s.replace(/[\r\n]+/g,' ').trim(),id=xid(x.contact),ls=B.l.map(k=>`${RL[k]}(${LSET[k].length}音)`);
+ return crlf([`${o(x.name)}${o(x.yomi)?`(${o(x.yomi)})`:''}${B.sf.replace('_',' ')}をダウンロードしていただきありがとうございます！`,...(x.terms.trim()?[`利用前に同梱の${termF(st)}をお読みください。`]:[]),'',
+  '□説明','収録音階:'+NOTE(st.g.midi),...ls.map((v,i)=>(i?'　　　　 ':'音リスト:')+v),'音源の種類:無生物音源(波形から合成した声)',...(x.note.trim()?['',x.note.trim()]:[]),'',
+  '□使い方','フォルダごとUTAUの voice フォルダ(OpenUtauは Singers フォルダ)に入れてください。',...B.l.flatMap(k=>HOW[k]),
+  ...(o(x.author)||id||o(x.web)?['','□連絡先',...(o(x.author)?['作者:'+o(x.author)]:[]),...(id?['twitter:'+id]:[]),...(o(x.web)?['配布先:'+o(x.web)]:[])]:[]),''].join('\n'));}
+const rmP=()=>{$('rmpre').textContent=banksOf(S).map(B=>readme(S,B)).join('\n──────── 中国語フォルダの readme ────────\n\n');};
 $('exp').onclick=async()=>{if(mute()){$('xmsg').textContent='波形が全部0です。「全体」でどれか上げてください。';return;}
  const b=$('exp'),st=JSON.parse(JSON.stringify(S)),fs=[],one=s=>s.replace(/[\r\n]+/g,' ');halt();b.disabled=true;$('prog').hidden=false;$('xmsg').textContent='';
  try{const f=$('x-icon').files[0];let ic=null;const art=ART;if(f||art)try{ic=await icon(f);}catch(e){throw Error('アイコン画像を読み込めませんでした。別の画像を選んでください。');}
-  const all=LANG[st.x.lang],banks=all.length>2?[{l:['ja','en'],sf:''},{l:['zh'],sf:'_中国語'}]:[{l:all,sf:''}],total=all.reduce((a,k)=>a+LSET[k].length,0);let done=0;
-  const TI={ja:'日本語単独音',en:'英語C+V',zh:'中国語CVV'},HOW={en:['','【英語の使い方】','OpenUtauでこの音源を選び、音素化の方法（Phonemizer）を「EN C+V」にすると、英単語をそのまま歌詞に入れられます。','エイリアスはArpabet（aa, k, th など）です。「ay-」などは二重母音の後半です。'],zh:['','【中国語の使い方】','OpenUtauでこの音源を選び、音素化の方法（Phonemizer）を「ZH CVV」にすると、漢字かピンインで歌えます。','エイリアスはピンイン（ni, hao など。v はウムラウト付きの u）です。「_ang」などは語尾の音です。'],ja:[]};
+  const all=LANG[st.x.lang],banks=banksOf(st),total=all.reduce((a,k)=>a+LSET[k].length,0);let done=0;
   for(const B of banks){const nm=one(st.x.name)+B.sf,dir=safe(nm)+'/',ot=[],LS=B.l.flatMap(k=>LSET[k]),only=B.l.length===1&&B.l[0];
    for(const m of LS){const r=render(m,st),n=m.en||m.zh||st.x.names==='roma'?m.r:m.k;fs.push([dir+n+'.wav',wav(r.x)],[dir+n+'_wav.frq',frq(r)]);ot.push(oto(n+'.wav',m,r));for(const k of m.al||[])ot.push(oto(n+'.wav',{k},r));
     if(done++%3===0){$('prog').value=done/total;b.textContent=`作成中 ${done}/${total}`;await new Promise(r=>setTimeout(r));}}
@@ -745,7 +761,7 @@ $('exp').onclick=async()=>{if(mute()){$('xmsg').textContent='波形が全部0で
    fs.push([dir+'character.txt',sjis([`name=${nm}`,...(ic?['image=icon.bmp']:[]),...(st.x.author?[`author=${one(st.x.author)}`]:[]),...(st.x.web?[`web=${one(st.x.web)}`]:[])].join('\r\n')+'\r\n')]);
    if(ic)fs.push([dir+'icon.bmp',ic]);
    if(art||only!=='ja'){const p=art&&'portrait.'+art.ext;if(art)fs.push([dir+p,new Uint8Array(await art.b.arrayBuffer())]);fs.push([dir+'character.yaml',new TextEncoder().encode(['name: '+JSON.stringify(nm),...(ic?['image: icon.bmp']:[]),...(art?['portrait: '+p,'portrait_opacity: 0.67']:[]),...(only==='en'?['default_phonemizer: OpenUtau.Plugin.Builtin.EnglishCpVPhonemizer']:only==='zh'?['default_phonemizer: OpenUtau.Plugin.Builtin.ChineseCVVMonophonePhonemizer']:[]),...(st.x.author?['author: '+JSON.stringify(one(st.x.author))]:[]),...(st.x.web?['web: '+JSON.stringify(one(st.x.web))]:[]),'text_file_encoding: shift_jis',''].join('\n'))]);}
-   fs.push([dir+'readme.txt',sjis([nm,`UTAU ${B.l.map(k=>TI[k]).join('＋')}音源（波形合成）`,'',...(st.x.author?['作者：'+st.x.author]:[]),...(st.x.web?['サイト：'+st.x.web]:[]),`収録音程：${NOTE(st.g.midi)}`,`収録数：${LS.length}音`,...B.l.flatMap(k=>HOW[k]),'',st.x.terms].join('\n').replace(/\r?\n/g,'\r\n')+'\r\n')]);}
+   fs.push([dir+'readme.txt',sjis(readme(st,B))]);if(st.x.terms.trim())fs.push([dir+termF(st),sjis(crlf(st.x.terms.trim()+'\n'))]);}
   dl(zip(fs),safe(st.x.name)+'.zip','application/zip');$('xmsg').textContent=`${total}音を書き出しました。展開したフォルダ${banks.length>1?'（2つ）':''}をUTAUの voice フォルダに入れてください。`;
  }catch(e){$('xmsg').textContent=e.message||'書き出しに失敗しました。';}
  b.disabled=false;b.textContent='音源ZIPを書き出す';$('prog').hidden=true;};
@@ -755,7 +771,7 @@ $('jf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 $('allreset').onclick=()=>{if(confirm('全体・母音・子音・1音の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？')){const x=S.x,l=S.lyric,ml=S.mel,ic=S.ic,hw=S.hw;S=fresh();S.x=x;S.ic=ic;S.hw=hw;S.lyric=l;S.mel=ml;init();save();}};
 const LANG={ja:['ja'],en:['en'],zh:['zh'],both:['ja','en'],jazh:['ja','zh'],all:['ja','en','zh']},LSET={ja:MORA,en:EN,zh:ZH};
 const lnote=()=>{const l=LANG[S.x.lang];$('lnote').textContent=`全部で${l.reduce((a,k)=>a+LSET[k].length,0)}音。`+(l.includes('en')?'英語はOpenUtauで「EN C+V」を選ぶと、英単語をそのまま歌えます。':'')+(l.includes('zh')?'中国語は「ZH CVV」を選ぶと、漢字かピンインで歌えます。音が多いので、書き出しに時間がかかり、ZIPも大きめです。':'')+(l.length>2?'英語と中国語で同じ名前の音があるため、中国語は別フォルダの音源に分けます。':'');};
-for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;lnote();save();};
+for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;lnote();rmP();save();};
 $('mel').replaceChildren(...Object.entries(MEL).map(([k,v])=>el('option',{value:k,textContent:v[0]})));
 $('abc').onchange=()=>{S.abc=$('abc').value;save();};
 $('mel').onchange=()=>{S.mel=$('mel').value;if(LY[S.mel]&&!own(S.lyric))setLy(LY[S.mel]);else{fullT();save();}};
