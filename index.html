@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:creator" content="@sazyou_dnrk">
 <style>
-:root{--case:#e8e6e7;--panel:#fff;--key:#fff;--btn:#e3e1e2;--ink:#1f1f1f;--sub:#5e5e5e;--line:#c6c6c6;--lcd:#f7cd62;--lcdink:#1f1f1f;--main:#f4b232;--red:#e8463c;--redtx:#c4302a;--teal:#2f707e;color-scheme:light}
+:root{--case:#e8e6e7;--panel:#fff;--key:#fff;--btn:#e3e1e2;--ink:#1f1f1f;--sub:#5e5e5e;--line:#c6c6c6;--lcd:#a5dcee;--lcdink:#1f1f1f;--main:#5cc0e0;--red:#e8463c;--redtx:#c4302a;--teal:#2f707e;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;background:var(--case);color:var(--ink);font:15px/1.55 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
@@ -42,7 +42,7 @@ footer a{color:var(--teal)}
 .sing{display:flex;gap:8px;margin-top:8px}
 .sing input{flex:1;min-width:0;height:46px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:0;background:var(--key)}
 #play{height:46px;min-width:92px;border:0;border-radius:0;background:var(--main);color:var(--ink);font-weight:800}
-#play:active,#exp:active{background:#e7a321}
+#play:active,#exp:active{background:#3fabd0}
 #msg{font-size:13px;color:var(--redtx);margin:6px 0 0}
 #msg:empty{display:none}
 .how{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0;font-size:13px}
@@ -60,13 +60,13 @@ h2:first-child{margin-top:0}
 [aria-pressed=true]{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
 .sl{display:grid;grid-template-columns:8.6em 1fr 4.3em;align-items:center;gap:8px;min-height:42px;font-size:14px}
 .sl>span small{display:block;font-size:11px;color:var(--sub);line-height:1.25}
-.sl input{width:100%;height:32px;margin:0;accent-color:#e7a321}
+.sl input{width:100%;height:32px;margin:0;accent-color:#3fabd0}
 .sl button{border:0;background:none;text-align:right;height:38px;padding:0;font-size:13px;font-variant-numeric:tabular-nums;color:var(--sub)}
 .sl.on button{color:var(--redtx);font-weight:800}
 .waves{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .waves label{background:var(--key);border:1px solid var(--line);border-radius:0;padding:8px 8px 4px;text-align:center;font-size:13px;min-width:0}
 .waves svg{display:block;width:100%;height:30px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.waves input{width:100%;margin:4px 0;height:28px;accent-color:#e7a321}
+.waves input{width:100%;margin:4px 0;height:28px;accent-color:#3fabd0}
 .pg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .pg span{flex:0 0 100%;font-size:12.5px;color:var(--sub);font-weight:600}
 .pg button{min-height:40px;padding:4px 12px;border:1px solid transparent;border-radius:0;background:var(--btn);font-size:14px}
@@ -80,7 +80,7 @@ h2:first-child{margin-top:0}
 .luck{display:grid!important;grid-template-columns:1fr 1fr;margin-top:12px}.luck #undo{grid-column:1/-1}.luck button{padding:4px!important}.luck #luck1,.luck #luck2{background:var(--lcd)}
 button:disabled{opacity:.45;cursor:default}
 .hand{background:var(--key);border:1px solid var(--line);border-radius:0;padding:10px;margin-top:8px}
-.hand b{font-size:14px;white-space:nowrap}.hand input{width:55%;height:32px;accent-color:#e7a321}
+.hand b{font-size:14px;white-space:nowrap}.hand input{width:55%;height:32px;accent-color:#3fabd0}
 #hw{display:block;width:100%;height:130px;margin:6px 0 10px;border:1px dashed var(--line);border-radius:0;touch-action:none;cursor:crosshair}
 
 #chart{display:block;width:100%;height:270px;background:var(--key);border:1px solid var(--line);border-radius:0;touch-action:none;cursor:grab}
@@ -92,7 +92,7 @@ button:disabled{opacity:.45;cursor:default}
 .f input,.f textarea,.f select{display:block;width:100%;margin-top:3px;font-size:16px;font-weight:400;padding:9px 10px;border:1px solid var(--line);border-radius:0;background:var(--key)}
 #exp{width:100%;height:52px;border:0;border-radius:0;background:var(--main);color:var(--ink);font-weight:800;font-size:16px}
 #exp:disabled{background:var(--line);opacity:1}
-progress{width:100%;height:10px;accent-color:#e7a321}
+progress{width:100%;height:10px;accent-color:#3fabd0}
 input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px;margin:0}
 input[type=range]{-webkit-appearance:none;appearance:none;background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--main);border:2px solid var(--ink)}
@@ -635,7 +635,7 @@ function show(k){tab=k;$('tabs').replaceChildren(...TB.map(([i,n])=>{const b=el(
 const lg=(v,a,b)=>Math.log(v/a)/Math.log(b/a),X=(f,w)=>24+lg(f,500,3600)*(w-48),Y=(f,h)=>22+lg(f,180,1200)*(h-44);
 const iX=(x,w)=>500*Math.pow(7.2,(x-24)/(w-48)),iY=(y,h)=>180*Math.pow(1200/180,(y-22)/(h-44));
 function chart(){const c=$('chart'),[q,w,h]=fit(c),v0=k=>({...V0,...S.v[k]});q.font='11px sans-serif';q.fillStyle='#5e5e5e';q.textAlign='left';q.fillText('口を閉じる ↑',8,15);q.fillText('口を開ける ↓',8,h-8);q.textAlign='right';q.fillText('舌が前 →',w-8,h-8);
- const P=['i','e','a','o','u'];q.beginPath();P.forEach((k,i)=>{const o=v0(k),x=X(VOW[k][1]*o.f2,w),y=Y(VOW[k][0]*o.f1,h);i?q.lineTo(x,y):q.moveTo(x,y);});q.closePath();q.fillStyle='rgba(247,205,98,.35)';q.fill();q.strokeStyle='#a9a7a8';q.stroke();
+ const P=['i','e','a','o','u'];q.beginPath();P.forEach((k,i)=>{const o=v0(k),x=X(VOW[k][1]*o.f2,w),y=Y(VOW[k][0]*o.f1,h);i?q.lineTo(x,y):q.moveTo(x,y);});q.closePath();q.fillStyle='rgba(165,220,238,.4)';q.fill();q.strokeStyle='#a9a7a8';q.stroke();
  P.forEach(k=>{q.beginPath();q.arc(X(VOW[k][1],w),Y(VOW[k][0],h),6,0,7);q.fillStyle='#fff';q.fill();q.strokeStyle='#a9a7a8';q.stroke();});
  P.forEach(k=>{const o=v0(k),x=X(VOW[k][1]*o.f2,w),y=Y(VOW[k][0]*o.f1,h);q.beginPath();q.arc(x,y,17,0,7);q.fillStyle=k===cv?'#e8463c':'#1f1f1f';q.fill();q.fillStyle='#fff';q.font='bold 16px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(VK[k],x,y+1);q.textBaseline='alphabetic';});}
 let drag=null;const C=$('chart'),pt=e=>{const r=C.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,C.clientWidth,C.clientHeight];};
