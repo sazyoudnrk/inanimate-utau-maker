@@ -13,14 +13,20 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:creator" content="@sazyou_dnrk">
 <style>
-:root{--case:#e8e6e7;--panel:#fff;--key:#fff;--btn:#e3e1e2;--ink:#1f1f1f;--sub:#5e5e5e;--line:#c6c6c6;--lcd:#a5dcee;--lcdink:#1f1f1f;--main:#5cc0e0;--red:#e8463c;--redtx:#c4302a;--teal:#2f707e;color-scheme:light}
+:root{--case:#e8e6e7;--panel:#fff;--key:#fff;--btn:#e3e1e2;--ink:#1f1f1f;--sub:#5e5e5e;--line:#c6c6c6;--lcd:#a5dcee;--lcdink:#1f1f1f;--main:#5cc0e0;--mark:#1f55c4;--navy:#1b3f8f;--teal:#2f707e;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;background:var(--case);color:var(--ink);font:15px/1.55 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 main,.deckin{max-width:720px;margin:0 auto;padding:0 14px}
-header{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-h1 b{color:#f4b232}
 h1{font-size:19px;margin:0;font-weight:800}
+header{max-width:720px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px 6px;display:flex;align-items:center;gap:8px}
+.lg{margin-left:auto;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:0;background:var(--key);font-size:13px;font-weight:600;white-space:nowrap}
+#hello{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:18px;border:0;border-radius:0;background:var(--panel);color:var(--ink)}
+#hello::backdrop{background:rgba(31,31,31,.6)}
+#hello .lg{float:right;margin:-4px 0 6px 10px}#hello h2{margin:0 0 10px;font-size:18px}#hello p{margin:0 0 12px}#hello .note{margin:10px 0 0}
+#hellook{width:100%;min-height:52px;border:0;border-radius:0;background:var(--main);color:var(--ink);font-weight:800;font-size:16px}
+@media(max-width:374px){header{gap:6px}h1{font-size:16px}html[lang=en] .tabs button{font-size:12px;letter-spacing:-.02em}}
+h1 b{color:var(--navy)}
 header span{font-size:11px;white-space:nowrap;color:var(--sub)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
@@ -44,12 +50,12 @@ footer a{color:var(--teal)}
 .sing input{flex:1;min-width:0;height:46px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:0;background:var(--key)}
 #play{height:46px;min-width:92px;border:0;border-radius:0;background:var(--main);color:var(--ink);font-weight:800}
 #play:active,#exp:active{background:#3fabd0}
-#msg{font-size:13px;color:var(--redtx);margin:6px 0 0}
+#msg{font-size:13px;color:var(--navy);margin:6px 0 0}
 #msg:empty{display:none}
 .how{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 0;font-size:13px}
 .how label{display:flex;align-items:center;gap:6px;min-height:36px}
 .how select{height:36px;font-size:16px;border:1px solid var(--line);border-radius:0;background:var(--key)}
-.tabs{display:grid;grid-template-columns:repeat(6,auto);gap:3px}
+.tabs{display:grid;grid-template-columns:repeat(7,auto);gap:3px}
 .tabs button{border:1px solid var(--line);border-bottom:0;background:#c6c6c6;border-radius:0;height:44px;font-size:13.5px;font-weight:600;padding:0}
 .tabs button[aria-selected=true]{background:var(--panel);font-weight:800}
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:14px}
@@ -63,7 +69,7 @@ h2:first-child{margin-top:0}
 .sl>span small{display:block;font-size:11px;color:var(--sub);line-height:1.25}
 .sl input{width:100%;height:32px;margin:0;accent-color:#3fabd0}
 .sl button{border:0;background:none;text-align:right;height:38px;padding:0;font-size:13px;font-variant-numeric:tabular-nums;color:var(--sub)}
-.sl.on button{color:var(--redtx);font-weight:800}
+.sl.on button{color:var(--navy);font-weight:800}
 .waves{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .waves label{background:var(--key);border:1px solid var(--line);border-radius:0;padding:8px 8px 4px;text-align:center;font-size:13px;min-width:0}
 .waves svg{display:block;width:100%;height:30px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
@@ -76,7 +82,7 @@ h2:first-child{margin-top:0}
 .gr summary::-webkit-details-marker{display:none}
 .gr summary::after{content:'';width:8px;height:8px;margin:0 6px 0 auto;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .gr[open] summary::after{transform:rotate(-135deg)}
-.gr em{font-style:normal;font-size:12px;font-weight:600;color:var(--redtx)}
+.gr em{font-style:normal;font-size:12px;font-weight:600;color:var(--navy)}
 #g4{margin-bottom:16px}
 .luck{display:grid!important;grid-template-columns:1fr 1fr;margin-top:12px}.luck #undo{grid-column:1/-1}.luck button{padding:4px!important}.luck #luck1,.luck #luck2{background:var(--lcd)}
 button:disabled{opacity:.45;cursor:default}
@@ -87,7 +93,7 @@ button:disabled{opacity:.45;cursor:default}
 #chart{display:block;width:100%;height:270px;background:var(--key);border:1px solid var(--line);border-radius:0;touch-action:none;cursor:grab}
 .grid{display:grid;gap:4px;margin:10px 0 14px}
 .grid button{height:40px;padding:0;border:1px solid transparent;border-radius:0;background:var(--btn);font-size:15px;min-width:0}
-.grid .ed{box-shadow:inset 0 -4px 0 var(--red)}
+.grid .ed{box-shadow:inset 0 -4px 0 var(--mark)}.grid .ed[aria-pressed=true]{box-shadow:inset 0 -5px 0 var(--main)}
 .pre{margin:0 0 12px;padding:10px;background:var(--case);font:12.5px/1.7 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .f{display:block;margin:0 0 10px;font-size:13px;font-weight:600}
@@ -101,10 +107,28 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--main);border:2px solid var(--ink)}
 @media(max-width:380px){.sl{grid-template-columns:7.6em 1fr 3.8em}}
 @media(max-height:480px){.deck{position:static}}
+/* 物の声 */
+.oc{border:1px solid var(--line);padding:10px;margin:8px 0}.oc b{font-size:14px}.oc canvas{display:block;width:100%;height:64px;background:#f3f2f2;margin:8px 0 4px;touch-action:pan-y;cursor:pointer}
+.oc select{height:40px;font-size:16px;border:1px solid var(--line);border-radius:0;background:var(--key);max-width:100%}.ofile{display:inline-flex;align-items:center;position:relative;overflow:hidden;min-height:40px;padding:4px 13px;background:var(--btn);font-size:14px;cursor:pointer}.ofile input{position:absolute;inset:0;opacity:0;font-size:16px}.ofile:focus-within{outline:3px solid var(--teal)}
+.chips .orec{background:var(--navy);color:#fff}
+.oq{width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--key);font-weight:700;padding:0}
+.obig{display:block;width:100%;height:150px;background:#f3f2f2;margin:10px 0}#obc{height:200px;touch-action:pan-y;cursor:grab}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:8px}.og canvas{display:block;width:100%;height:84px;background:#f3f2f2}.ost{margin:12px 0 0}.ost b{font-size:14px}
+@media(max-width:480px){.tabs button{font-size:12.5px;letter-spacing:-.03em}html[lang=en] .tabs{grid-template-columns:repeat(4,1fr)}}
+#hp{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:var(--ink)}#hp[open]{display:flex;flex-direction:column}
+#hp header{max-width:none;width:100%;margin:0;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:var(--lcd)}#hp header b{font-size:16px}#hp button{min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:0;background:var(--key)}#hp footer button,#hp footer{font-size:15px;color:var(--ink)}#hp #hnx{background:var(--main);font-weight:700}
+#htr{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}#htr::-webkit-scrollbar{display:none}
+.sd{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:20px}.sd>div{max-width:600px;margin:0 auto}.sd h3{font-size:clamp(21px,6vw,28px);line-height:1.35;margin:0 0 14px}.sd p{font-size:16px;line-height:1.75;margin:0 0 12px}.sd canvas{display:block;width:100%;height:min(34vh,260px);background:#f3f2f2;margin:0 0 14px}.sd table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 14px}.sd td,.sd th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+#hp footer{max-width:none;width:100%;margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}#hpg{font-size:15px;color:var(--ink)}
+.cr{margin:0 0 8px;font-size:12.5px;color:var(--sub)}.cr summary{padding:12px 0;font-weight:700;cursor:pointer}.cr dt{font-weight:700;margin-top:8px}.cr dd{margin:0}
 </style>
 </head>
 <body>
-<header><h1>UTAU<b>無生物</b>音源メーカー</h1><span>日本語・英語・中国語</span></header>
+<header><h1>UTAU<b>無生物</b>音源メーカー</h1><span id="ver">v1.1</span><button type="button" class="lg" data-lang></button></header>
+<dialog id="hello" aria-labelledby="hellot"><button type="button" class="lg" data-lang></button><h2 id="hellot">はじめに</h2>
+<p><b>このサイトは、バイブコーディングで作られています。</b></p><p>バイブコーディングとは、作りたいものを言葉でAIに伝え、プログラムを書いてもらう作り方です。このサイトでは、AIのClaudeを使っています。</p><p>気づいていない不具合が残っているかもしれません。了承いただける場合だけ、お使いください。</p>
+<button type="button" id="hellook" autofocus>了承して使う</button><p class="note">了承できない場合は、このままページを閉じてください。</p></dialog>
+<dialog id="hp" aria-labelledby="hpt"><header><b id="hpt">声の仕組み</b><button type="button" id="hx">閉じる</button></header><div id="htr" tabindex="0" aria-label="説明のスライド。左右にめくれます"></div><footer><button type="button" id="hpv">前へ</button><span id="hpg" aria-live="polite"></span><button type="button" id="hnx">次へ</button></footer></dialog>
 <div class="deck"><div class="deckin">
   <div class="lcd"><canvas id="scope" aria-hidden="true"></canvas><canvas id="face" width="200" height="200" hidden aria-hidden="true"></canvas><div id="now">あ</div><div id="info"></div></div>
   <div class="sing"><input id="lyric" aria-label="歌詞（かな）" placeholder="かな・英語・ピンインで入力" autocomplete="off" enterkeyhint="go"><button id="play">歌わせる</button></div>
@@ -150,7 +174,35 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <section class="pane" id="p-one" hidden>
     <div class="chips" id="gsel"></div><p class="note" id="ennote" hidden>aa＝father、ae＝cat、ah＝cup、ax＝about、er＝bird、ih＝sit、iy＝seat、uh＝book、uw＝food、th＝think、dh＝this、zh＝vision、dx＝waterのt。「ay-」などは動く母音の後半です。母音・子音タブの調整も、近い音に反映されます。</p><p class="note" id="zhnote" hidden>ピンインの頭の文字で絞り込みます。v は ü、「_ang」などは語尾の音です。</p><div class="chips" id="zini" hidden></div><div class="grid" id="grid"></div>
     <div class="row"><h2 id="oname" style="margin:0"></h2><button class="act" id="oreset">この音を戻す</button></div>
-    <p class="note">全体・母音・子音の設定に重ねてかかります。赤い線の音は個別に調整済みです。</p><div id="os"></div>
+    <p class="note">全体・母音・子音の設定に重ねてかかります。青い線の音は個別に調整済みです。</p><div id="os"></div>
+  </section>
+  <section class="pane" id="p-obj" hidden>
+    <div class="row"><h2 style="margin:0">物の音を声のもとにする</h2><button type="button" class="act" data-q="0">声の仕組み</button></div>
+    <p class="note">グラスやモーターなど、物の音で歌う声を作ります。録音した音は、この端末の中だけで使います。</p>
+    <label class="ck"><input type="checkbox" id="oon">物の音を使う</label>
+    <div id="oset" hidden>
+      <div id="oc-src"></div>
+      <div class="chips" id="oway" role="group" aria-label="声の作り方"></div><p class="note" id="owt"></p>
+      <div id="osl"></div>
+      <details class="gr" id="oflow"><summary>録音が声になるまで</summary>
+        <p class="note">上から順に変わっていきます。左は波の形、右はどの高さの音が強いかです。</p><div class="chips" id="ovw" role="group" aria-label="見る母音"></div>
+        <div class="ost"><div class="row"><b>① 録音した音</b><button type="button" class="act" data-h="0">聞く</button></div><p class="note">青い線の場所を拡大したものです。</p><div class="og"><canvas id="ow0" aria-hidden="true"></canvas><canvas id="oq0" aria-hidden="true"></canvas></div></div>
+        <div class="ost"><div class="row"><b>② 声の高さにそろえる</b><button type="button" class="act" data-h="1">聞く</button></div><p class="note" id="ox1"></p><div class="og"><canvas id="ow1" aria-hidden="true"></canvas><canvas id="oq1" aria-hidden="true"></canvas></div></div>
+        <div class="ost"><div class="row"><b>③ 口の響きを通す</b><button type="button" class="act" data-h="2">聞く</button></div><p class="note" id="ox2"></p><div class="og"><canvas id="ow2" aria-hidden="true"></canvas><canvas id="oq2" aria-hidden="true"></canvas></div></div>
+        <div class="og note"><span>波の形（1000分の15秒）</span><span>音の強さ（0〜5000Hz）</span></div></details>
+    </div>
+    <h2>声の個性</h2><p class="note">物の音を使わない声にも効きます。どれも、最初は何もしない設定です。</p>
+    <details class="gr" id="od1"><summary>のどの指紋<em id="oe1"></em></summary><div class="row"><p class="note">どの母音でも動かない山と谷です。変えると別人になります。</p><button type="button" class="oq" data-q="3" aria-label="のどの指紋の説明を読む">？</button></div>
+      <div class="chips" id="ofm" role="group" aria-label="のどの指紋"></div><canvas id="ofc" class="obig" role="img" aria-label="指紋の山と谷"></canvas><div id="ofk"></div><p class="note" id="oft"></p></details>
+    <details class="gr" id="od2"><summary>脈打つ息<em id="oe2"></em></summary><div class="row"><p class="note">息の音を、声帯の動きに合わせて強めたり弱めたりします。息の量は「全体」の「息っぽさ」で変えられます。</p><button type="button" class="oq" data-q="4" aria-label="脈打つ息の説明を読む">？</button></div><div id="opu"></div></details>
+    <details class="gr" id="od3"><summary>強さと高さで変わる声<em id="oe3"></em></summary><div class="row"><p class="note">人なら録り直しになる、表情違いの声です。「書き出し」で、強さ別・高さ別の音も一緒に入れられます。</p><button type="button" class="oq" data-q="5" aria-label="強さと高さの説明を読む">？</button></div>
+      <div class="chips" id="ocl" role="group" aria-label="声の強さ"></div><div class="chips" style="margin-top:8px"><button type="button" id="oall">4つ続けて聞く</button></div><label class="ck"><input type="checkbox" id="oreg">歌うとき、高さで声を変える</label></details>
+    <details class="gr" id="od4"><summary>体の形<em id="oe4"></em></summary><div class="row"><p class="note">点を左右に動かすと、人にはない形の体になります。「足した山」は上下で強さも変わります。</p><button type="button" class="oq" data-q="6" aria-label="体の形の説明を読む">？</button></div>
+      <label class="ck"><input type="checkbox" id="obon">体の形を使う</label><div id="obw"><div class="chips" id="obp" role="group" aria-label="体の形の見本"></div><canvas id="obc" class="obig" role="img" aria-label="口の響きの図。下のスライダーでも動かせます"></canvas><p class="note" id="obt"></p><div id="obs"></div>
+      <div class="chips"><button type="button" id="obrnd">おまかせ</button><button type="button" id="obsave">この形を保存</button></div><div class="chips" id="obmy" role="group" aria-label="保存した形" style="margin-top:8px"></div><p class="note" id="obmsg" role="status"></p></div></details>
+    <details class="gr" id="od5"><summary>子音の出し方<em id="oe5"></em></summary><p class="note">「なじませる」は、出だしの「ザッ」を弱め、声と重ねながらつなぎます。</p><div class="chips" id="ocm" role="group" aria-label="子音の出し方"></div><div id="oc2" hidden><div id="ocs"></div><div id="oc-pop"></div><div id="oc-hiss"></div></div></details>
+    <details class="gr" id="od6"><summary>こもりを補う<em id="oe6"></em></summary><p class="note">足りない高い響き（3000Hz付近）を、声の波に合わせたノイズで足します。</p><div id="ofl"></div></details>
+    <div class="chips"><button type="button" id="ocmp">物の声と個性なしで歌わせる</button></div><p class="note" id="omsg" role="status"></p>
   </section>
   <section class="pane" id="p-chr" hidden>
     <h2>キャラグラフィック</h2>
@@ -184,6 +236,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <label class="f">別のアイコン画像を使う（任意・選ばなければ「キャラ」の切り抜きを使用）<input id="x-icon" type="file" accept="image/*"></label>
     <label class="f">収録する言葉<select id="x-lang"><option value="ja">日本語（単独音）</option><option value="en">英語（C+V）</option><option value="zh">中国語（CVV）</option><option value="both">日本語＋英語</option><option value="jazh">日本語＋中国語</option><option value="all">日本語＋英語＋中国語</option></select></label>
     <p class="note" id="lnote"></p>
+    <div class="f">一緒に入れる声<label class="ck"><input type="checkbox" id="oxc">強さ別の声（ふつう・やさしい・強い・がなり）</label><label class="ck"><input type="checkbox" id="oxp">高さ別の声（低い・高いを追加）</label></div><p class="note">強さ別は、OpenUtauで「声色（Voice Color）」として選べます。高さ別は、歌う高さで自動的に切り替わります。UTAUでは、強さ別は歌詞の後ろに「_power」などを付けて使います。</p><p class="note" id="oxn"></p>
     <label class="f">日本語のWAVファイル名<select id="x-names"><option value="kana">かな（あ.wav）</option><option value="roma">ローマ字（a.wav、歌詞はかなのまま使える）</option></select></label>
     <div id="lens"></div>
     <details class="gr"><summary>readme.txtの中身を見る</summary><pre id="rmpre" class="pre"></pre></details>
@@ -199,9 +252,48 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="chips"><button id="savej">設定を保存</button><button id="loadj">設定を読み込む</button><button id="allreset">全部初期値に戻す</button></div>
     <input type="file" id="jf" accept=".json,application/json" hidden>
   </section>
-  <footer><p>波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。</p><p>制作：<a href="https://x.com/sazyou_dnrk">砂上電力</a>　UTAU公式とは関係のない個人制作です。</p><p><b>利用規約</b>　作った音源を配布するときは、「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須です。音源を使った曲や動画には不要です。</p></footer>
+  <footer><p>波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。</p><p>制作：<a href="https://x.com/sazyou_dnrk">砂上電力</a>　UTAU公式とは関係のない個人制作です。</p><p><b>利用規約</b>　作った音源を配布するときは、「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須です。音源を使った曲や動画には不要です。</p><details class="cr"><summary>制作について・参考にした技術</summary><dl>
+<dt>企画・制作</dt><dd>砂上電力</dd><dt>コード</dt><dd>AI（Claude）を使ったバイブコーディング</dd>
+<dt>使っている技術</dt><dd>フォルマント合成、倍音加算合成、録音の刻み直し（物の声）</dd>
+<dt>対応している形式</dt><dd>UTAU（飴屋/菖蒲）のoto.ini、OpenUtauの「EN C+V」「ZH CVV」と声色の設定</dd>
+<dt>参考にした研究</dt>
+<dd>のどの奥の空洞と個人差：<a href="https://www.jstage.jst.go.jp/article/ast/26/1/26_1_16/_article">Kitamura, Honda, Takemoto (2005)</a> / <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4105655">Delvaux, Howard (2014)</a></dd>
+<dd>鼻の空洞と個人差：<a href="https://www.isca-archive.org/interspeech_2023/zhang23ea_interspeech.pdf">Zhang et al. (2023)</a></dd>
+<dd>声帯の動きに合わせて変わる息：<a href="https://dspace.mit.edu/bitstream/1721.1/47819/2/429466806-MIT.pdf">MIT</a></dd>
+<dd>息まじりの声の合成：<a href="https://www.fon.hum.uva.nl/david/ma_ssp/doc/Klatt-1990-JAS000820.pdf">Klatt, Klatt (1990)</a></dd>
+<dd>高い声と口の響き：<a href="https://www.phys.unsw.edu.au/jw/soprane.html">UNSW</a></dd>
+<dd>がなり声：<a href="https://dafx.de/paper-archive/2004/P_049.PDF">Loscos, Bonada (2004)</a></dd>
+<dd>フォルマントと体の大きさ：<a href="https://lup.lub.lu.se/record/485c0226-acff-4f42-a9aa-ffa57a259874">Lund University</a></dd>
+<dd>多くは要旨や抜粋を読んで参考にしたもので、全文を精読したものではありません。</dd></dl></details></footer>
 </main>
+<script>
+/* 日英の切り替え：画面の日本語を辞書で英語に置きかえる。書き出すファイルの中身は変えない */
+'use strict';
+const UIEN={"UTAU":"","無生物":"Inanimate","音源メーカー":" UTAU Maker","日本語・英語・中国語":"Japanese / English / Chinese","歌詞（かな）":"Lyrics","かな・英語・ピンインで入力":"Kana, English or pinyin","歌わせる":"Sing","止める":"Stop","準備中":"Loading","キャラクターの立ち絵":"Character art","メロディ":"Melody","速さ":"Speed","ゆっくり":"Slow","ふつう":"Normal","はやい":"Fast","英字の読み":"Read letters as","自動":"Auto","英語":"English","ピンイン":"Pinyin","調整したら再生":"Play after each change","はじめの音色":"Starting voice","おまかせ：人っぽい":"Random: human-like","おまかせ：なんでも":"Random: anything","前の声に戻す":"Back to previous voice","「全体」の設定だけが切り替わります。母音・子音・1音の調整と手描きの線は残ります。":"This only changes the settings on the Overall tab. Your vowel, consonant and single-sound edits and your drawn waveform are kept.","波形をまぜる":"Mix waveforms","手描き波形":"Drawn wave","手描き波形の量":"Drawn waveform amount","指で波形を描く欄":"Draw a waveform here with your finger","なめらかにする":"Smooth it","手描きだけにする":"Use only the drawn wave","声":"Voice","喉と口":"Throat and mouth","生っぽさ":"Liveliness","響き":"Resonance","子音と動き":"Consonants and movement","機械っぽさ":"Machine character","右の数値をタップすると初期値に戻ります。":"Tap the number on the right to reset it.","口の形":"Mouth shape","点をドラッグすると、その母音を使う全部の音が変わります。白い丸は初期位置です。":"Drag a dot to change every sound that uses that vowel. White circles mark the default positions.","母音の配置図。下のスライダーでも調整できます":"Vowel chart. You can also use the sliders below","この母音を初期値に戻す":"Reset this vowel","子音の種類":"Consonant type","この子音を初期値に戻す":"Reset this consonant","aa＝father、ae＝cat、ah＝cup、ax＝about、er＝bird、ih＝sit、iy＝seat、uh＝book、uw＝food、th＝think、dh＝this、zh＝vision、dx＝waterのt。「ay-」などは動く母音の後半です。母音・子音タブの調整も、近い音に反映されます。":"aa = father, ae = cat, ah = cup, ax = about, er = bird, ih = sit, iy = seat, uh = book, uw = food, th = think, dh = this, zh = vision, dx = the t in water. Names like \"ay-\" are the second half of a diphthong. Edits on the Vowels and Consonants tabs also affect similar sounds here.","ピンインの頭の文字で絞り込みます。v は ü、「_ang」などは語尾の音です。":"Filter by the first letters of the pinyin. v means ü, and names like \"_ang\" are syllable endings.","この音を戻す":"Reset this sound","全体・母音・子音の設定に重ねてかかります。青い線の音は個別に調整済みです。":"Applied on top of the Overall, Vowels and Consonants settings. A blue line marks sounds you have edited.","キャラグラフィック":"Character art","立ち絵を1枚入れると、画面に表示されて歌に合わせて動きます。音源ZIPにも入ります。背景が透明なPNGがおすすめです。":"Add one picture and it appears on screen and moves with the singing. It is also included in the voicebank ZIP. A PNG with a transparent background works best.","画像を選ぶ":"Choose image","別の画像にする":"Change image","画像を外す":"Remove image","アイコンにする範囲":"Icon area","四角をドラッグして顔に合わせてください。UTAUのアイコンと上の画面に使います。":"Drag the square over the face. It is used for the UTAU icon and the display above.","アイコンの切り抜き範囲":"Icon crop area","範囲の大きさ":"Area size","立ち絵を画面に表示する":"Show the character on screen","声に合わせて動かす":"Move with the voice","読み込み中":"Loading","表示はできましたが、このブラウザには保存できませんでした。開き直したら選び直してください。":"The image is shown, but this browser could not save it. Choose it again next time you open the page.","この画像は読み込めませんでした。PNGかJPEGで試してください。":"Could not load this image. Try a PNG or JPEG.","キャラ画像を外します。元の画像ファイルは消えません。":"Remove the character image? Your original file is not deleted.","音源の名前":"Voicebank name","読み方（任意・例：サイン）":"Reading of the name (optional)","作者（任意）":"Author (optional)","X（Twitter）のID（任意）":"X (Twitter) ID (optional)","@なし・ありどちらでも":"With or without @","メールアドレス（任意・readmeと規約に載ります）":"Email (optional, appears in the readme and terms)","バージョン（任意・例：v1.0）":"Version (optional, e.g. v1.0)","配布先・サイトのURL（任意）":"Download page or website URL (optional)","説明に足す文（任意）":"Extra description (optional)","キャラの紹介や、おすすめの音域など":"About the character, recommended range, etc.","音源の利用規約":"Terms of use for your voicebank","「利用規約.txt」として同梱します。法律の専門家が作ったものではないので、中身を読んでから配布してください。":"Included in the ZIP as 利用規約.txt (terms of use), or terms.txt if you choose romaji file names. It was not written by a legal professional, so read it before you distribute your voicebank.","作り方":"How to write them","選んで作る":"Build from choices","自分で全部書く":"Write it all myself","規約に足す文（任意）":"Extra terms (optional)","利用規約の本文":"Terms of use text","英語・中国語の訳":"English and Chinese translations","日本語の後ろに自動で付ける":"Add after the Japanese text","付けない":"Do not add","選んだ項目は訳が決まっています。「規約に足す文」は訳されず、「日本語の追加条項も確認してください」という案内が入ります。":"The terms are written in Japanese, and the choices above come with ready-made translations. \"Extra terms\" are not translated; a note asks readers to check the Japanese text for them.","自分で書いた本文は訳されません。案内と、このメーカーの表記だけが付きます。":"Text you write yourself is not translated. Only a short note and the credit for this maker are added.","利用規約.txtの中身を見る":"Preview the terms of use","readme.txtの中身を見る":"Preview readme.txt","別のアイコン画像を使う（任意・選ばなければ「キャラ」の切り抜きを使用）":"Use a different icon image (optional; otherwise the crop from the Art tab is used)","収録する言葉":"Languages to include","日本語（単独音）":"Japanese (CV)","英語（C+V）":"English (C+V)","中国語（CVV）":"Chinese (CVV)","日本語＋英語":"Japanese + English","日本語＋中国語":"Japanese + Chinese","日本語＋英語＋中国語":"Japanese + English + Chinese","日本語のWAVファイル名":"Japanese WAV file names","かな（あ.wav）":"Kana (あ.wav)","ローマ字（a.wav、歌詞はかなのまま使える）":"Romaji (a.wav; kana lyrics still work)","このメーカーの利用規約":"Terms of use for this maker","このメーカーで作った音源を配布するときは、":"If you distribute a voicebank made with this maker, ","「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須":"you must credit \"UTAU無生物音源メーカー\" and \"砂上電力(@sazyou_dnrk)\"","です。":".","readmeと利用規約に自動で入ります。その記載を消したり、書き換えたりしないでください。形を変えて配布する場合も同じです。":"The credit is added to the readme and terms automatically. Do not remove or change it, even if you distribute the voicebank in another form.","音源を使った":"Songs, videos and other works that use the voicebank ","曲や動画などの作品には、記載は不要":"do not need this credit","確認しました。記載を残して配布します":"I understand and will keep the credit when I distribute","音源ZIPを書き出す":"Export voicebank ZIP","設定ファイル":"Settings file","調整内容はこのブラウザに自動保存されます。別の端末に移すときはファイルにしてください。":"Your settings are saved in this browser automatically. Use a file to move them to another device.","設定を保存":"Save settings","設定を読み込む":"Load settings","全部初期値に戻す":"Reset everything","波形から、中の人のいない声を作るツールです。音の合成も書き出しも、すべてこの端末の中で行います。":"A tool for making voices from waveforms, with no voice provider. All synthesis and exporting happens on your device.","制作：":"Made by ","砂上電力":"砂上電力 (sazyou_dnrk)","UTAU公式とは関係のない個人制作です。":". A personal project, not affiliated with UTAU.","利用規約":"Terms","作った音源を配布するときは、「UTAU無生物音源メーカー」と「砂上電力(@sazyou_dnrk)」の明記が必須です。音源を使った曲や動画には不要です。":": When you distribute a voicebank made here, you must credit \"UTAU無生物音源メーカー\" and \"砂上電力(@sazyou_dnrk)\". Songs and videos that use it do not need the credit.","使ってよい範囲":"Permitted use","曲・カバー・キャラボイスなど全般":"Songs, covers, character voices and more","曲・カバーだけ":"Songs and covers only","音源名の記載":"Crediting the voicebank","できればお願いする":"Requested if possible","必ず書いてもらう":"Required","書かなくてよい":"Not needed","政治的な表現":"Political content","全面禁止":"Prohibited","主張の代弁者のような扱いだけ禁止":"Only use as a spokesperson is prohibited","規約に書かない":"Leave out of the terms","宗教的な表現":"Religious content","布教・勧誘は禁止、神話や宗教曲は可":"No recruiting; myths and religious songs are OK","誹謗中傷":"Defamation","禁止（風刺は自己責任）":"Prohibited (satire at own risk)","禁止（風刺も含む）":"Prohibited (including satire)","年齢制限のある作品":"Age-restricted works","ワンクッションと検索避けをすれば可":"OK with a warning and search blocking","禁止":"Prohibited","AIの学習":"AI training","できればやめてほしい":"Please avoid if possible","商用利用":"Commercial use","個人は自由、企業は要相談":"Free for individuals; companies must ask","個人も企業も自由":"Free for individuals and companies","すべて要相談":"Always ask first","音源の再配布":"Redistribution","公式から落とせないときだけ少数に可":"Only to a few people if the official download is unavailable","自由":"Free","原音設定などを直したものの配布":"Sharing corrected oto.ini etc.","報告すれば可（事後でもよい）":"OK if reported (afterwards is fine)","声を加工したものの配布":"Sharing processed audio","配布を停止したとき":"If distribution ends","再配布は禁止、利用は続けてよい":"No redistribution; continued use is OK","キャラの二次創作":"Fan works of the character","歓迎":"Welcome","事前に相談":"Ask first","キャラがいないので書かない":"No character, so leave it out","キャラの見た目の改変":"Changing the character design","服や髪型は可、別キャラとしての公開は禁止":"Clothes and hair OK; not as a separate character","同梱イラスト":"Included illustrations","音源に関わる動画やサイトなら自由":"Free for related videos and sites","使わないでほしい":"Please do not use","矩形の幅":"Pulse width","細いほど鼻声":"narrow = nasal","音の高さ":"Pitch","録音する音程":"recorded note","声の幼さ":"Youthfulness","体全体の大きさ":"overall body size","言葉の明瞭さ":"Clarity","0%で波形そのまま":"0% = raw wave","響きの鋭さ":"Sharpness","明るさ":"Brightness","息っぽさ":"Breathiness","喉の張り":"Throat tension","左は裏声、右は地声":"left falsetto, right chest","喉の長さ":"Throat length","長いほど太い":"longer = deeper","口の大きさ":"Mouth size","小さいほど可愛い":"smaller = cuter","ゆらぎ":"Wobble","音程と口の揺れ":"pitch and mouth","かすれ":"Rasp","がなり":"Growl","鼻声":"Nasal","金属の響き":"Metallic ring","金属の高さ":"Metal pitch","小さい鐘ほど高い":"small bell = high","子音の強さ":"Consonant level","子音の長さ":"Consonant length","つながりの遅さ":"Slow transitions","子音→母音":"consonant → vowel","カクカク度":"Choppiness","口の動きが段階的":"mouth moves in steps","ノイズの粗さ":"Noise grain","子音がゲーム機風に":"8-bit consonants","音の厚み":"Thickness","2つ重ねてずらす":"two detuned layers","歪み":"Distortion","ビット数":"Bit depth","少ないほどザラつく":"lower = grittier","解像度落とし":"Downsampling","1音の長さ":"Sound length","母音をのばす長さ":"how long vowels hold","口の開き":"Mouth opening","舌の位置":"Tongue position","右ほど前":"right = front","響きの高さ":"Resonance pitch","音量":"Volume","強さ":"Level","長さ":"Length","ノイズの高さ":"Noise pitch","子音の高さ":"Consonant pitch","初期値に戻す":"Reset","サイン":"Sine","三角":"Triangle","矩形":"Square","ノコギリ":"Saw","機械":"Machines","人っぽい":"Human-like","人外":"Non-human","ロボ":"Robot","ゲーム機":"Game console","笛":"Flute","おもちゃ":"Toy","巨大ロボ":"Giant robot","ささやき機械":"Whisper machine","少女":"Girl","幼い子":"Small child","少年":"Boy","お姉さん":"Young woman","おじさん":"Middle-aged man","老人":"Elderly","裏声":"Falsetto","怪物":"Monster","宇宙人":"Alien","ブリキ人形":"Tin doll","精霊":"Spirit","全体":"Overall","母音":"Vowels","子音":"Consonants","1音":"Sounds","キャラ":"Art","書き出し":"Export","清音":"Basic","濁音":"Voiced","拗音":"Kya, sha…","外来音":"Loanword","中国語":"Chinese","か行":"k","が行":"g","さすせそ":"s","し・しゃ":"sh","ざずぜぞ":"z","じ・じゃ":"j","たてと":"t","ち・ちゃ":"ch","つ・つぁ":"ts","だでど":"d","な行":"n","はへほ":"h","ひ・ひゃ":"hy","ふ・ふぁ":"f","ば行":"b","ぱ行":"p","ま行":"m","や行":"y","ら行":"r","わ・うぃ":"w","ヴ":"v","口を閉じる ↑":"closed mouth ↑","口を開ける ↓":"open mouth ↓","舌が前 →":"tongue forward →","← 舌が奥":"← tongue back","この曲の歌詞を入れる":"Use this song's lyrics","歌詞をかな・英語・ピンインで入れてください。":"Enter lyrics in kana, English or pinyin.","波形が全部0なので声が出ません。どれか1つ上げてください。":"All waveforms are at 0, so there is no sound. Raise at least one.","波形が全部0です。「全体」でどれか上げてください。":"All waveforms are at 0. Raise at least one on the Overall tab.","上の「このメーカーの利用規約」を読んで、チェックを入れてください。":"Read \"Terms of use for this maker\" above and tick the box.","アイコン画像を読み込めませんでした。別の画像を選んでください。":"Could not load the icon image. Choose another one.","書き出しに失敗しました。":"Export failed.","設定を読み込みました。":"Settings loaded.","設定を読み込みました。キャラ画像だけ読み込めませんでした。":"Settings loaded, but the character image could not be loaded.","このアプリの設定ファイルではないようです。":"This does not look like a settings file from this app.","全体・母音・子音・1音の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？":"Reset all Overall, Vowel, Consonant and Sound settings? Your drawn waveform and character image are kept.","今の歌詞を、この曲の歌詞に置き換えます。よろしいですか？":"Replace your lyrics with this song's lyrics?","英語はOpenUtauで「EN C+V」を選ぶと、英単語をそのまま歌えます。":"For English, choose \"EN C+V\" in OpenUtau to sing ordinary English words.","語尾":"Endings","中国語は「ZH CVV」を選ぶと、漢字かピンインで歌えます。":"For Chinese, choose \"ZH CVV\" to sing from hanzi or pinyin.","音が多いので、書き出しに時間がかかり、ZIPも大きめです。":"There are many sounds, so exporting takes longer and the ZIP is larger.","英語と中国語で同じ名前の音があるため、中国語は別フォルダの音源に分けます。":"English and Chinese share some sound names, so Chinese goes into a separate voicebank folder.","はじめに":"Before you start","このサイトは、バイブコーディングで作られています。":"This site was made with vibe coding.","バイブコーディングとは、作りたいものを言葉でAIに伝え、プログラムを書いてもらう作り方です。このサイトでは、AIのClaudeを使っています。":"Vibe coding means describing what you want in words and having an AI write the program. This site uses the AI Claude.","気づいていない不具合が残っているかもしれません。了承いただける場合だけ、お使いください。":"There may be bugs that have not been found yet. Please use the site only if you are OK with this.","了承して使う":"I understand, continue","了承できない場合は、このままページを閉じてください。":"If you do not agree, please close this page.","ドレミファソラシド":"Do re mi scale","さくらさくら（日本語）":"Sakura Sakura (Japanese)","Daisy Bell（英語）":"Daisy Bell (English)","送別（中国語）":"Songbie (Chinese)","しゃべる":"Speak","物の声":"Object","物の音を声のもとにする":"Use an object sound as the voice","声の仕組み":"How the voice works","グラスやモーターなど、物の音で歌う声を作ります。録音した音は、この端末の中だけで使います。":"Make a voice that sings with the sound of an object, such as a glass or a motor. Recordings are used only on this device.","物の音を使う":"Use an object sound","声の作り方":"How to make the voice","録音が声になるまで":"From recording to voice","上から順に変わっていきます。左は波の形、右はどの高さの音が強いかです。":"The sound changes from top to bottom. Left is the waveform; right shows which frequencies are strong.","見る母音":"Vowel to view","① 録音した音":"1. Recorded sound","② 声の高さにそろえる":"2. Match the voice pitch","③ 口の響きを通す":"3. Pass through the mouth","聞く":"Listen","青い線の場所を拡大したものです。":"A close-up of the spot marked by the blue line.","波の形（1000分の15秒）":"Waveform (15 ms)","音の強さ（0〜5000Hz）":"Strength (0–5000 Hz)","声の個性":"Voice character","物の音を使わない声にも効きます。どれも、最初は何もしない設定です。":"These also work without an object sound. All of them are off at first.","のどの指紋":"Throat fingerprint","どの母音でも動かない山と谷です。変えると別人になります。":"Peaks and dips that stay put for every vowel. Change them and it sounds like someone else.","のどの指紋の説明を読む":"Read about the throat fingerprint","指紋の山と谷":"Fingerprint peaks and dips","脈打つ息":"Pulsing breath","息の音を、声帯の動きに合わせて強めたり弱めたりします。息の量は「全体」の「息っぽさ」で変えられます。":"Makes the breath noise rise and fall with the vocal folds. Set the amount of breath with Breathiness on the Overall tab.","脈打つ息の説明を読む":"Read about pulsing breath","強さと高さで変わる声":"Strength and pitch","人なら録り直しになる、表情違いの声です。「書き出し」で、強さ別・高さ別の音も一緒に入れられます。":"Expressive versions that a human would have to record again. You can include them from the Export tab.","強さと高さの説明を読む":"Read about strength and pitch","声の強さ":"Voice strength","4つ続けて聞く":"Hear all four","歌うとき、高さで声を変える":"Change the voice with pitch when singing","体の形":"Body shape","点を左右に動かすと、人にはない形の体になります。「足した山」は上下で強さも変わります。":"Drag the dots sideways for a body no human has. Move the added peak up or down to change its strength.","体の形の説明を読む":"Read about body shape","体の形を使う":"Use a body shape","体の形の見本":"Sample body shapes","口の響きの図。下のスライダーでも動かせます":"Mouth resonance chart. You can also use the sliders below","おまかせ":"Random","この形を保存":"Save this shape","保存した形":"Saved shapes","子音の出し方":"Consonant style","「なじませる」は、出だしの「ザッ」を弱め、声と重ねながらつなぎます。":"Blended softens the burst at the start and overlaps it with the voice.","こもりを補う":"Add clarity","足りない高い響き（3000Hz付近）を、声の波に合わせたノイズで足します。":"Fills in missing high resonance (around 3000 Hz) with noise that follows the voice.","物の声と個性なしで歌わせる":"Sing without the Object tab settings","声のもと":"Voice source","のばす音の音色になります。鳴り続ける音が向いています。":"Becomes the tone of held notes. Sustained sounds work best.","はじける子音":"Popping consonants","「か・た・ぱ」などになります。たたく音が向いています。":"Used for k, t, p and similar. Knocks and taps work best.","こすれる子音":"Hissing consonants","「さ・し・は」などになります。シューという音が向いています。":"Used for s, sh, h and similar. Hissing sounds work best.","使う音":"Sound to use","自分の音":"My sound","録音する":"Record","ファイル":"File","音声か動画のファイル":"Audio or video file","この音を聞く":"Listen","録音の波形。押した場所から使います":"Recording waveform. Tap where the sound should start","青い線の場所から使います。波形を押すと変えられます。":"The sound is used from the blue line. Tap the waveform to move it.","グラス":"Glass","瓶を吹く":"Blowing a bottle","モーター":"Motor","ノック":"Knock","スプレー":"Spray","紙袋":"Paper bag","短い音ですが使えます。":"It is short, but usable.","声のもとに向いています。":"Good as a voice source.","息っぽい声になります。「こすれる子音」のほうが向いています。":"The voice will be breathy. It suits hissing consonants better.","長い音なので、出だしだけを使います。":"It is long, so only the start is used.","はじける子音に向いています。":"Good for popping consonants.","音程が強いので、子音には聞こえにくいかもしれません。":"It has a strong pitch, so it may not sound like a consonant.","短いので、くり返して使います。":"It is short, so it is repeated.","こすれる子音に向いています。":"Good for hissing consonants.","音が小さすぎるか、短すぎます。もう一度お願いします。":"The sound is too quiet or too short. Please try again.","この録音は、ブラウザに保存できませんでした。ページを閉じると消えます。":"This recording could not be saved in the browser. It will be lost when you close the page.","ここではマイクが使えません。スマホのボイスメモや動画で録って「ファイル」から選んでください。":"The microphone is not available here. Record with your phone, then choose the recording with File.","録音を読み取れませんでした。もう一度お願いします。":"Could not read the recording. Please try again.","録音中…押すと終わり":"Recording… tap to stop","物の音を鳴らしてください。4秒で自動的に止まります。":"Make the sound now. Recording stops after 4 seconds.","マイクが見つかりません。":"No microphone found.","このファイルは音として読めませんでした。別の形式で試してください。":"Could not read audio from this file. Try another format.","録音をしゃべらせる":"Make the recording talk","音色を写す":"Copy the tone","録音から音色だけを取り出し、きれいな声にします。言葉が聞き取りやすい作り方です。":"Takes only the tone from the recording for a cleaner voice. Words are easier to understand.","録音そのものを声の高さに合わせて刻み、口の響きを通します。物がしゃべっている感じが強くなります。":"Chops the recording itself to the voice pitch and passes it through the mouth. It sounds more like the object is talking.","物らしさ":"Object amount","なし":"None","人ののど":"Human throat","物の体":"Object body","指紋を作り直す":"New fingerprint","指紋の濃さ":"Depth","指紋はありません。もとの声と同じ響きです。":"No fingerprint. Same resonance as the original voice.","「声のもと」の音で特に強く響く高さを、のどの代わりに使っています。":"Uses the strongest resonances of the voice source in place of a throat.","上にふくらむ所が山、下にへこむ所が谷です。気に入るまで作り直せます。":"Bulges are peaks and hollows are dips. Make new ones until you like it.","息の脈":"Breath pulse","やさしい":"Soft","強い":"Strong","高さで変わる":"Pitch","自分で調整":"Custom","やさしい・ふつう・強い・がなりの順に鳴ります。":"Plays Soft, Normal, Strong, then Growl.","はっきり":"Crisp","なじませる":"Blended","物の音にする":"Object sound","子音の物らしさ":"Object amount","補う量":"Amount","3番目の山":"Peak 3","4番目の山":"Peak 4","5番目の山":"Peak 5","足した山の高さ":"Added peak pitch","足した山の強さ":"Added peak level","人間":"Human","巨人":"Giant","小人":"Tiny","2つの口":"Two mouths","空洞":"Hollow","鋭い":"Sharp","保存できるのは8つまでです。どれかを消してください。":"You can save up to 8. Delete one first.","一緒に入れる声":"Extra voices to include","強さ別の声（ふつう・やさしい・強い・がなり）":"By strength (Normal, Soft, Strong, Growl)","高さ別の声（低い・高いを追加）":"By pitch (adds low and high)","強さ別は、OpenUtauで「声色（Voice Color）」として選べます。高さ別は、歌う高さで自動的に切り替わります。UTAUでは、強さ別は歌詞の後ろに「_power」などを付けて使います。":"Strengths appear as voice colors in OpenUtau. Pitches switch automatically with the note. In UTAU, add \"_power\" and so on after the lyric to use a strength.","全体・母音・子音・1音・物の声の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？":"Reset all Overall, Vowel, Consonant, Sound and Object settings? Your drawn waveform and character image are kept.","制作について・参考にした技術":"Credits and references","企画・制作":"Planning and production","コード":"Code","AI（Claude）を使ったバイブコーディング":"Vibe coding with AI (Claude)","使っている技術":"Techniques used","フォルマント合成、倍音加算合成、録音の刻み直し（物の声）":"Formant synthesis, additive synthesis, and re-chopping recordings (Object voice)","対応している形式":"Supported formats","UTAU（飴屋/菖蒲）のoto.ini、OpenUtauの「EN C+V」「ZH CVV」と声色の設定":"UTAU (Ameya/Ayame) oto.ini; OpenUtau \"EN C+V\", \"ZH CVV\" and voice colors","参考にした研究":"Research consulted","のどの奥の空洞と個人差：":"Throat cavities and individual differences: ","鼻の空洞と個人差：":"Nasal cavities and individual differences: ","声帯の動きに合わせて変わる息：":"Breath that follows the vocal folds: ","息まじりの声の合成：":"Synthesis of breathy voices: ","高い声と口の響き：":"High voices and mouth resonance: ","がなり声：":"Growl: ","フォルマントと体の大きさ：":"Formants and body size: ","多くは要旨や抜粋を読んで参考にしたもので、全文を精読したものではありません。":"Mostly consulted through abstracts and excerpts, not read in full.","閉じる":"Close","前へ":"Back","次へ":"Next","おわり":"Done","説明のスライド。左右にめくれます":"Slides. Swipe left or right","声は2段階でできる":"A voice is made in two steps","まず、声帯が「ブー」という音を出します。低い音から高い音まで、たくさんの成分が入っています。":"First, the vocal folds make a buzz. It contains many components, from low to high.","それがのどと口を通ると、一部の高さだけが強く響いて「あ」になります。":"As it passes through the throat and mouth, only some frequencies ring strongly, and it becomes \"あ\" (ah).","声帯の音":"Vocal folds","のどと口を通した音":"After throat and mouth","「あ」":"あ (ah)","「い」":"い (ee)","響きの山がフォルマント":"Resonance peaks are formants","強く響く場所を「フォルマント」と呼びます。このソフトでは5つ使っています。":"The places that ring strongly are called formants. This tool uses five.","1番目と2番目の場所で「あ」「い」などの母音が決まります。3番目から上は、声の感じに関わります。":"The first and second decide the vowel. The third and above shape the feel of the voice.","実線：あ":"Solid: あ","点線：い":"Dashed: い","声帯の「ブー」を、物の音に取りかえます。グラスの音は成分が少ないので、声の高さと同じ速さで細かく刻んで、成分を増やします。":"The buzz of the vocal folds is replaced with an object sound. A glass has few components, so it is chopped at the speed of the voice pitch to add more.","「録音をしゃべらせる」は録音そのものを刻みます。「音色を写す」は、成分の割合だけを写し取ります。":"\"Make the recording talk\" chops the recording itself. \"Copy the tone\" copies only the balance of components.","物の音を声のもとにする ":"","グラスの音":"Glass","刻んだ後":"After chopping","しゃべらせる":"Talking","のどの指紋は、動かない":"The throat fingerprint stays put","のどの奥の形は、何を言っていてもほとんど変わらず、人によって違います。だから「その子らしさ」になります。":"The shape deep in the throat hardly changes whatever you say, and it differs from person to person. That makes a voice recognizable.","水色の所が指紋です。「あ」でも「い」でも、同じ場所が持ち上がったり、へこんだりします。":"The light blue areas are the fingerprint. The same places rise or dip for both \"あ\" and \"い\".","指紋なし":"Without","指紋あり":"With","息は、声と一緒に脈打つ":"Breath pulses with the voice","声には「サー」という息も混ざっています。人の息は一定ではなく、声帯が開くと増え、閉じると減ります。":"A voice also contains breath noise. It is not constant: it grows when the vocal folds open and shrinks when they close.","息の強弱を声帯に合わせると、別々に鳴っている感じが減り、声の一部になります。":"Matching the breath to the vocal folds makes it feel like part of the voice instead of a separate sound.","一定の息":"Constant breath","強い声は、音量だけが違うのではない":"A strong voice is not just louder","強く歌うと、高い成分の割合が増えます。やさしい声は高い成分が減ります。だから、音量だけ変えても表情は変わりません。":"Singing strongly raises the share of high components. A soft voice has fewer of them. That is why changing only the volume does not change the expression.","高い音を歌うときは、1番目の山も声の高さを追いかけます。":"On high notes, the first peak also follows the pitch.","やさしい声のもと":"Soft voice source","強い声のもと":"Strong voice source","人にはない体を作る":"Make a body no human has","人の体なら、大きいほど山は全部まとめて低くなります。ここでは3〜5番目だけを動かせます。":"In people, a bigger body lowers all the peaks together. Here you can move only peaks 3 to 5.","母音を決める1・2番目は動かないので、言葉は聞き取れるまま、ありえない体の声になります。":"Peaks 1 and 2, which decide the vowel, stay put, so words remain clear while the body becomes impossible.","足した山と「2つの口」":"The added peak and \"Two mouths\"","「＋」は、人にはない6つ目の山です。ふつうは、どの母音でも同じ場所に置かれます。":"The + is a sixth peak that people do not have. Normally it stays in the same place for every vowel.","「2つの口」では、2番目の山の1.6倍の高さを追いかけます。図は「お・い・あ」と言ったときの動きです。もう1つの口が、一緒にしゃべっているように動きます。":"With \"Two mouths\" it follows peak 2 at 1.6 times its frequency. The chart shows \"お, い, あ\" (oh, ee, ah). It moves like a second mouth talking along.","2番目":"Peak 2","足した山":"Added peak","足さない":"Not added","動かない＋":"Fixed +","まとめ：動くものと、動かないもの":"Summary: what moves and what does not","計算の順番は、声のもと → 5つの山 → 息と子音 → 指紋と足した山、です。最後の2つは子音にもかかるので、全部の音が同じ体から出たように聞こえるはずです。":"The order is: voice source → five peaks → breath and consonants → fingerprint and added peak. The last two also affect consonants, so every sound should seem to come from the same body.","何":"What","母音で":"With vowels","伝わるもの":"What it conveys","1〜3番目の山":"Peaks 1–3","4・5番目の山":"Peaks 4–5","動く":"Moves","動かない":"Stays","何を言っているか":"What is being said","声の感じ、体の大きさ":"Feel of the voice, body size","誰の声か":"Whose voice it is","人ではない響き":"Non-human resonance","人ではない動き":"Non-human movement","全部のせて聞く":"Hear everything together"};
+let LG='ja';
+const ENP=[[/^音程(?:あり（約(\d+)Hz）|なしの雑音)。(.*)$/s,m=>(m[1]?'Has a pitch (about '+m[1]+' Hz). ':'Noise without a pitch. ')+tr(m[2])],[/^見本：(.+)$/,m=>'Sample: '+tr(m[1])],[/^自分の形(\d+)(を消す|を消しました。|として保存しました。|として残しました。ここでは、ページを閉じると消えます。)?$/,m=>{const n='My shape '+m[1];return!m[2]?n:m[2]==='を消す'?'Delete '+n:m[2]==='を消しました。'?n+' deleted.':m[2]==='として保存しました。'?'Saved as '+n+'.':'Kept as '+n+'. Here it will be lost when you close the page.';}],[/^「(.)」の響きです。.*?(いまの＋は.*)?$/s,m=>'Resonance of "'+m[1]+'". Grey 1 and 2 decide the vowel and cannot be moved. You can move the black 3, 4, 5 and the blue + (added peak).'+(m[2]?' The + is now following peak 2.':'')],[/^録音を1秒に(\d+)回の速さで刻むので、声の高さが生まれます。$/,m=>'The recording is chopped '+m[1]+' times a second, which creates the pitch of the voice.'],[/^取り出した1周期分の波を、1秒に(\d+)回くり返します。$/,m=>'One extracted cycle is repeated '+m[1]+' times a second.'],[/^水色の帯の高さだけを強めると「(.)」になります。.*$/,m=>'Boosting only the light blue bands makes "'+m[1]+'". Move the bands and it becomes another vowel.'],[/^(\d+)枚目$/,m=>'Slide '+m[1]],[/^(.+)の図$/,m=>tr(m[1])+' (diagram)'],[/^ZIPの大きさは約(\d+)MBです。(.*)$/s,m=>'The ZIP will be about '+m[1]+' MB.'+(m[2]?' That is large, so exporting may stop partway on a phone.':'')],
+ [/^自動（(.+)）$/,m=>'Auto ('+tr(m[1])+')'],[/^準備 (\d+%)$/,m=>'Loading '+m[1]],[/^作成中 (.+)$/,m=>'Making '+m[1]],[/^([\d.]+)秒$/,m=>m[1]+' s'],[/^(\d+)つ調整中$/,m=>m[1]+' edited'],
+ [/^読めない文字を飛ばしました：(.*)（漢字はかなかピンインで入れてください）$/s,m=>'Skipped characters that could not be read: '+m[1]+' (write kanji as kana or pinyin)'],
+ [/^「(.+)」だけの調整$/,m=>'Edit only "'+m[1]+'"'],[/^対象：(.*)$/s,m=>'Applies to: '+m[1]],[/^(.+)波の量$/,m=>tr(m[1])+' wave amount'],[/^(.+) (\S+) 初期値に戻す$/,m=>tr(m[1])+' '+tr(m[2])+', reset'],
+ [/^全部で(\d+)音。(.*)$/s,m=>m[1]+' sounds in total. '+m[2].split(/(?<=。)/).map(tr).join(' ')],
+ [/^(\d+)音を書き出しました。展開したフォルダ(（2つ）)?をUTAUの voice フォルダに入れてください。$/,m=>'Exported '+m[1]+' sounds. Unzip the file and put the '+(m[2]?'two folders':'folder')+' into the voice folder of UTAU.']];
+function tr(s){if(LG!=='en')return s;const k=s.trim();if(!k)return s;if(Object.hasOwn(UIEN,k))return UIEN[k];for(const[r,f]of ENP){const m=r.exec(k);if(m)return f(m);}return s;}
+const TSKIP='#now,#info,#grid,#rmpre,#tmpre,#ver,[data-lang],script,style,textarea',TAT=['aria-label','title','placeholder','alt'],TMEM=new WeakMap();
+const trText=n=>{const p=n.parentElement;if(!p||p.closest(TSKIP))return;const r=TMEM.get(n),src=r&&r.out===n.data?r.src:n.data,out=tr(src);TMEM.set(n,{src,out});if(out!==n.data)n.data=out;};
+const trAttr=e=>{if(e.closest('[data-lang]'))return;const r=TMEM.get(e)||{};for(const a of TAT){const v=e.getAttribute(a);if(v===null)continue;const src=r[a]&&r[a].out===v?r[a].src:v,out=tr(src);r[a]={src,out};if(out!==v)e.setAttribute(a,out);}TMEM.set(e,r);};
+const trTree=n=>{if(n.nodeType===3){trText(n);return;}if(n.nodeType!==1)return;trAttr(n);const w=document.createTreeWalker(n,5);while(w.nextNode())w.currentNode.nodeType===3?trText(w.currentNode):trAttr(w.currentNode);};
+new MutationObserver(L=>{if(LG!=='en')return;for(const m of L)if(m.type==='childList')m.addedNodes.forEach(trTree);else if(m.type==='characterData')trText(m.target);else trAttr(m.target);}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TAT});
+const memo=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;};
+function setLang(l){LG=l;document.documentElement.lang=l;document.title=l==='en'?'Inanimate UTAU Maker':'UTAU無生物音源メーカー';trTree(document.body);
+ document.querySelectorAll('[data-lang]').forEach(b=>{b.textContent=l==='en'?'日本語':'English';b.lang=l==='en'?'ja':'en';});if(typeof show==='function'){if(tab==='vow')chart();if(tab==='obj')obUI.flow();drawHelp();}}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{const l=LG==='en'?'ja':'en';memo('utau-maker-lang',l);setLang(l);});
+/* 最初の確認：了承するまで閉じない。一度了承したブラウザには出さない */
+{const h=document.getElementById('hello');let ok=memo('utau-maker-vibe-ok')==='1';h.addEventListener('cancel',e=>e.preventDefault());h.addEventListener('close',()=>{if(!ok)h.showModal();});
+ document.getElementById('hellook').onclick=()=>{ok=true;memo('utau-maker-vibe-ok','1');h.close();};
+ window.startLang=()=>{const l=memo('utau-maker-lang');setLang(l==='ja'||l==='en'?l:/^ja\b/i.test(navigator.language||'ja')?'ja':'en');if(!ok)h.showModal();};}
+</script>
 <script id="engine">
+
 'use strict';
 const SR=44100,BLK=64;
 /* ---------- 音の一覧 ---------- */
@@ -267,6 +359,15 @@ function at(tr,t){ // 折れ線を補間
  for(let i=1;i<tr.length;i++)if(t<tr[i][0]){const a=tr[i-1],b=tr[i];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}
  return tr[tr.length-1][1];
 }
+/* 子音を声になじませる：破裂を弱め、息の音を母音の中まで伸ばし、声は早めにゆっくり立ち上げる */
+function soften(c,noise,ah,av,V){
+ const k={stop:.4,vstop:.55,aff:.6,fric:.72,vfric:.75}[c.t];if(!k)return;
+ for(const n of noise){n.g*=k;n.r+=c.t==='fric'||c.t==='aff'?.03:.014;n.a=Math.max(n.a,.003);}
+ if(c.t==='vstop'||c.t==='vfric')return;
+ const u=c.t==='stop'?.022:.028,t0=c.t==='stop'?noise[0].t:V-.05;
+ av.length=1;av.push([V-u,0],[V-u*.2,.35],[V+.035,1]);
+ ah.length=1;ah.push([t0,0],[t0+.012,.17],[V,.17],[V+.06,0]);
+}
 /* ---------- 1音の設計図 ---------- */
 function plan(m,st){
  const g=st.g,vo={...V0,...st.v[m.v]},co={...C0,...st.c[m.c]},o={...O0,...st.o[m.k]};
@@ -310,6 +411,7 @@ function plan(m,st){
   const h=.05*L;V=t0+h+.02;tr=.075*TR;av.push([t0,0],[t0+.025,Math.min(1,.7*Math.sqrt(CG))],[V+.02,1]);
   for(let i=0;i<3;i++)F[i].push([t0,loc[i]],[t0+h,loc[i]],[t0+h+tr,VF[i]]);tr=h+tr+t0-V;ovl=h*.6;
  }
+ if(g.blend&&c)soften(c,noise,ah,av,V);
  return{F,av,nz,ah,noise,V,start:c?start-.004:start,ovl:Math.max(.008,ovl),fix:V+Math.max(.01,tr)+.03,gain:vo.gain*o.gain,VF};
 }
 /* ---------- 英語（C+V形式・Arpabet） ---------- */
@@ -445,6 +547,49 @@ function amps(out,src,N,f0,F,B,g,z){
   if(g.sine){let s=n===1?.55:0;for(let k=0;k<3;k++){const w=1-Math.abs(f-F[k])/f0;if(w>0)s+=w*FL[k]*g.clarity;}a+=g.sine*s*.8*Math.pow(1+Math.pow(f/500,2),-z);}
   out[n]=a;}
 }
+/* 1つの山(+dB)か谷(-dB)を足す。frは時間で動いてもよい */
+function peak(x,fr,Q,dB){const A=Math.pow(10,dB/40);let b0,b1,b2,a1,a2,x1=0,x2=0,y1=0,y2=0;
+ for(let i=0;i<x.length;i++){if(i%BLK===0){const w=2*Math.PI*Math.min(fr(i/SR),18000)/SR,al=Math.sin(w)/(2*Q),c=Math.cos(w),n=1+al/A;b0=(1+al*A)/n;b1=-2*c/n;b2=(1-al*A)/n;a1=b1;a2=(1-al/A)/n;}
+  const v=x[i],y=b0*v+b1*x1+b2*x2-a1*y1-a2*y2;x2=x1;x1=v;y2=y1;y1=y;x[i]=y;}}
+const peakG=(f,f0,Q,dB)=>{const A=Math.pow(10,dB/40),r=f/f0-f0/f,B=1/Q;return Math.sqrt((r*r+A*A*B*B)/(r*r+B*B/(A*A)));};
+/* 息の強弱：声帯が開いている間に大きな山、閉じる瞬間に小さな山。平均は1のまま */
+const breathP=(c,d)=>{const q=c-Math.floor(c),b=(m,w)=>{const z=(q-m)/w;return Math.exp(-z*z);};return 1-d+d*3.28*(b(.62,.15)+.45*b(.06,.05)+.12*b(1.06,.05));};
+/* のどの指紋：母音が変わっても動かない山と谷。[Hz,鋭さ,dB] */
+function fingerOf(seed,k){const r=rng(seed*7919+13);for(let i=0;i<5;i++)r();const u=(a,b)=>a+(b-a)*r();
+ return[[u(210,310),2.6,u(1,6)*k],[u(650,900),3.2,u(-4,5)*k],[u(1250,1750),4,u(-6,3)*k],[u(2600,3700),3.4,u(5,12)*k],[u(4000,5300),3,-u(9,18)*k],[u(5600,7400),3,u(2,9)*k]];}
+/* 物の体：録音の中で特に強く響いている高さを、のどの代わりに使う */
+function bodyOf(o,k){const x=o.x,s=o.a.start,n=Math.max(1024,Math.min(8192,Math.round(o.a.len*SR),x.length-s)),v=[];for(let f=150;f<8000;f*=1.014)v.push([f,mag(x,s,f,n)]);
+ const S=v.map((q,i)=>{let a=0,c=0;for(let j=Math.max(0,i-14);j<Math.min(v.length,i+15);j++){a+=v[j][1];c++;}return q[1]/(a/c+1e-9);}),P=[];const o2=v.map((_,i)=>i).sort((a,b)=>v[b][1]*S[b]-v[a][1]*S[a]);
+ for(const i of o2){if(P.length>3)break;if(P.every(q=>Math.abs(Math.log2(q[0]/v[i][0]))>.35))P.push([v[i][0],9,(14-2.5*P.length)*k]);}return P;}
+/* 高さごとの声：低・中・高の3段階で、明るさと体の大きさを少し変える */
+function regOf(g,f0){const d=12*Math.log2(f0/hz(g.midi)),z=d<-2.5?-1:d>2.5?1:0;return z?{...g,bright:g.bright+.22*z,formant:g.formant*(1+.035*z),press:Math.max(-1,Math.min(1,g.press+(z>0?-.12:.1))),breath:g.breath+(z>0?.015:0)}:g;}
+/* 強さごとの声 */
+const COLOR={ふつう:{},やさしい:{bright:-.55,press:-.5,breath:-.03,fill:.3,cons:.75},強い:{bright:.4,press:.55,sharp:1.15,cons:1.1},がなり:{bright:.3,press:.4,growl:.75,rasp:.3,cons:1.1}};
+function colorOf(g,n){const c=COLOR[n]||{};return{...g,bright:g.bright+(c.bright||0),press:Math.max(-1,Math.min(1,g.press+(c.press||0))),breath:g.breath+(c.breath||0),sharp:g.sharp*(c.sharp||1),growl:Math.max(g.growl,c.growl||0),rasp:Math.max(g.rasp,c.rasp||0),consGain:g.consGain*(c.cons||1),breath:Math.max(0,g.breath+(c.breath||0)),fill:(g.fill||0)*(c.fill??1)};}
+const BODY={人間:{up:[1,1,1],ex:{f:2000,g:0}},巨人:{up:[.74,.68,.64],ex:{f:2000,g:0}},小人:{up:[1.22,1.36,1.42],ex:{f:2000,g:0}},'2つの口':{up:[1,1,1],ex:{f:3300,g:18,q:7,follow:1.6}},空洞:{up:[1.4,1.5,1.55],ex:{f:1050,g:9,q:3}},鋭い:{up:[1.13,.87,.75],ex:{f:3500,g:4,q:3}}};
+/* 録音そのものをしゃべらせる：①録音を声の高さに合わせて刻む ②口の響きを通す ③もとの声と混ぜる */
+function talk(x,T,g,o){
+ const{N,V,f0,cyc,ft}=o,R=T.x,s=new Float32Array(N),L=R.length,LA=Math.floor(L*.3),X=Math.min(1500,Math.floor((L-LA)/3)),P=L-LA-X;
+ let rate=1;if(T.f0){const q=T.f0/f0;rate=q>=.75?Math.round(q)/q:1/(q*Math.max(1,Math.round(1/q)));}
+ const at1=j=>{const k=Math.floor(j),a=R[k]||0,b=R[k+1]||0;return a+(b-a)*(j-k);};
+ for(let i=0;i<N;i++){const t=i/SR;let j=Math.abs(t-V+.02)*SR*rate,v;
+  if(j<L-X)v=at1(j);else{j=LA+(j-L+X)%P;const e0=j-LA;v=at1(j);if(e0<X){const u=e0/X;v=v*Math.sqrt(u)+at1(Math.min(L-2,L-X+e0))*Math.sqrt(1-u);}}
+  const c=cyc(t),q=c-Math.floor(c);
+  if(!T.f0||T.f0<f0*.75){const z=c/5,m=Math.floor(z),u=z-m,G=k=>{const l=Math.max(1,L-SR/f0*1.1);return at1((Math.max(0,k*5/f0*SR*.5+L*8)*1)%l+q*SR/f0);};v=.3*v+.95*(G(m)*Math.sqrt(1-u)+G(m+1)*Math.sqrt(u));} // 雑音は同じ切れ端を数回くり返すと、音程が生まれる
+  s[i]=v*(.1+Math.min(1,q/.05)*Math.exp(-4.5*q));}
+ if(o.tap)o.tap.src=s;
+ const y=new Float32Array(N);
+ for(let k=0;k<5;k++){const a=new Float32Array(N),b=new Float32Array(N),fr=t=>ft(t)[k],w=o.Bw[k]*1.5;bp(s,a,fr,w,1,0,N);bp(a,b,fr,w,1,0,N);
+  let g0=0;for(let i=0;i<N;i+=BLK){const F=ft(i/SR),G=env(F[k],F,o.Bw,g,at(o.nz,i/SR))*400/F[k],d=(i?G-g0:0)/BLK;let u=i?g0:G;g0=G;for(let j=i;j<Math.min(N,i+BLK);j++){y[j]+=b[j]*u;u+=d;}}}
+ // 音量のでこぼこを半分だけならし、消えていく感じは残す
+ let e=0;const W=1-Math.exp(-1/(.03*SR));let pk=0;const ev=new Float32Array(N);for(let i=0;i<N;i++){e+=W*(y[i]*y[i]-e);ev[i]=Math.sqrt(e);pk=Math.max(pk,ev[i]);}
+ for(let i=0;i<N;i++){y[i]*=Math.pow((ev[i]+pk*.03)/pk,-.7)*o.avb[i/BLK|0];}
+ const a=Math.max(0,Math.round(V?(V+.02)*SR:0)),b=Math.min(N,Math.max(a+900,Math.round((o.end-o.fade)*SR))),k=LV/(rms(y,a,b)||1),m=g.talk;
+ for(let i=0;i<N;i++)x[i]=x[i]*(1-m)+y[i]*k*m;
+}
+/* 声全体のうち、2400〜4200Hzが占める割合（振幅） */
+const F3K=.16;
+function fill3k(x,a,b){const y=new Float32Array(b),h=new Float32Array(b);bp(x,y,3200,1800,1,a,b);bp(y,h,3200,1800,1,a,b);return rms(h,a,b)/(rms(x,a,b)||1);}
 /* ---------- 合成 ---------- */
 function bp(x,out,fr,bw,gain,i0,i1){ // 帯域ノイズ（SVF）
  let a=0,b=0,k=0,g1=0,a1=0;
@@ -454,7 +599,7 @@ function bp(x,out,fr,bw,gain,i0,i1){ // 帯域ノイズ（SVF）
 function rms(x,a,b){let s=0;for(let i=a;i<b;i++)s+=x[i]*x[i];return Math.sqrt(s/Math.max(1,b-a));}
 const LV=.125;
 function render(m,st,opt={}){
- const g=st.g,p=opt.plan||PL(m)(m,st),f0=opt.f0||hz(g.midi),fade=opt.fade||.04;
+ const f0=opt.f0||hz(st.g.midi),g=st.g.reg?regOf(st.g,f0):st.g,p=opt.plan||PL(m)(m,st),fade=opt.fade||.04;
  const end=opt.end||p.end||p.V+g.len,N=Math.round((end+(opt.tail??.03))*SR),x=new Float32Array(N);
  const H=Math.min(140,Math.floor(17000/f0)),src=harm(g,H),fs=g.formant;
  let seed=7;for(const ch of m.zh?m.id:m.k)seed=seed*31+ch.charCodeAt(0)|0;
@@ -465,6 +610,8 @@ function render(m,st,opt={}){
  const Bw=[80*(1+.8*bz)*(1-.25*pz)*(1+.7*g.nasal),100,140,220,300].map(b=>b/g.sharp);
  const step=g.step/1000,ft=t=>{const q=step>0?Math.floor(t/step)*step+step*.5:t,r=[at(p.F[0],q)*fs,at(p.F[1],q)*fs,at(p.F[2],q)*fs,3600*fs,4600*fs];
   if(split){const a=1/g.throat,b=1/g.mouth;r[0]*=a;r[1]*=b;r[2]*=Math.pow(a,.3)*Math.pow(b,.7);r[3]*=Math.pow(a,.6);r[4]*=Math.pow(a,.6);r[1]=Math.max(r[1],r[0]+180);r[2]=Math.max(r[2],r[1]+250);r[3]=Math.max(r[3],r[2]+300);r[4]=Math.max(r[4],r[3]+400);}
+  if(st.body){const B=st.body.up;for(let k=0;k<3;k++)r[k+2]*=B[k];r[2]=Math.max(r[2],r[1]+160);r[3]=Math.max(r[3],r[2]+160);r[4]=Math.max(r[4],r[3]+160);}
+  if(g.reg)r[0]=Math.max(r[0],f0*1.04); // 高い音では、口の響きが声の高さを追いかける
   if(wd){r[0]*=1+.03*g.wob*Math.sin(17*(T0+t));r[1]*=1+.02*g.wob*Math.sin(11*(T0+t)+2);}return r;};
  // 母音の定常部を基準に音量をそろえる
  const am=new Float64Array(H+1);const te=m.tail?0:end;amps(am,src,H,f0,ft(te),Bw,g,at(p.nz,te));if(tn)for(let n=1;n<=H;n++)am[n]*=tn[n];
@@ -481,18 +628,31 @@ function render(m,st,opt={}){
     if(mv){const q=PH[b]*r*n,q2=(PH[b+1]-PH[b])*r*n*2*Math.PI/BLK;ph=2*Math.PI*(q%1)+(th?th[n]:0);C=Math.cos(q2);Z=Math.sin(q2);}
     let s=Math.sin(ph),c=Math.cos(ph);
     for(let i=i0;i<i1;i++){x[i]+=a*s;a+=d;const s2=s*C+c*Z;c=c*C-s*Z;s=s2;}}}}
+ if(st.talk&&g.talk>0)talk(x,st.talk,g,{N,V:p.V??0,end,fade,f0,cyc,ft,Bw,avb,nz:p.nz,tap:opt.tap});
  // ノイズ
  if(g.rasp||g.growl||wd)for(let i=0;i<N;i++){const t=i/SR,c=cyc(t),k=Math.floor(c),u=(1-Math.cos(Math.PI*(c-k)))/2,q=hash(k)*(1-u)+hash(k+1)*u;
   let v=1-g.rasp*.55*q;if(g.growl)v*=1-g.growl*(.62*(.5+.5*Math.cos(Math.PI*c))+.25*q);if(wd)v*=1+.16*g.wob*wRel(T0*1.7+t);x[i]*=v;}
  const r=rng(seed),wn=new Float32Array(N),hold=Math.round(g.nhold);
  for(let i=0,q=0;i<N;i++){if(i%hold===0)q=r()*2-1;wn[i]=q;}
+ const OC=st.ob?g.objC||0:0,HS=OC&&st.ob.hiss,PO=OC&&st.ob.pop;
+ if(HS){const k=.577/(rms(HS,0,HS.length)||1),L=HS.length,X=Math.min(900,L>>2),P=L-X,o=Math.floor(r()*P);for(let i=0;i<N;i++){const j=(i+o)%P,u=j<X?j/X:1;wn[i]=wn[i]*(1-OC)+OC*k*(HS[j]*u+(u<1?HS[P+j]*(1-u):0));}}
+ if(g.blend&&g.metal){const y=new Float32Array(N);bp(wn,y,g.mhz,160,1,0,N);bp(wn,y,Math.min(9000,g.mhz*2.76),380,.7,0,N);const k=.5*Math.min(1,g.metal*2.2)*.577/(rms(y,0,N)||1);for(let i=0;i<N;i++)wn[i]=wn[i]*(1-.35*Math.min(1,g.metal*2.2))+y[i]*k;}
  const sN=Math.sqrt(fs);
  for(const s of p.noise){const i0=Math.round(s.t*SR),i1=Math.min(N,Math.round((s.t+s.d+s.r)*SR));if(i1<=i0||s.g<=0)continue;const y=new Float32Array(N);
   for(const q of s.bands)bp(wn,y,q[0]*sN,q[1]*sN,q[2],i0,i1);
   const q=rms(y,i0,i1);if(!q)continue;const k=s.g*LV/q;
-  for(let i=i0;i<i1;i++){const t=i/SR-s.t;x[i]+=y[i]*k*Math.min(1,t/s.a,Math.max(0,(s.d+s.r-t)/s.r));}}
+  const sh=s.d<.035,raw=HS&&!sh?OC*.45:0,mu=(sh&&PO?1-.6*OC:1)*(1-raw),kr=raw?s.g*LV/(rms(wn,i0,i1)||1)*raw:0;
+  for(let i=i0;i<i1;i++){const t=i/SR-s.t;x[i]+=(y[i]*k*mu+wn[i]*kr)*Math.min(1,t/s.a,Math.max(0,(s.d+s.r-t)/s.r));}
+  if(sh&&PO){const n=Math.min(PO.length,N-i0),z=new Float32Array(n+1),q0=rms(PO,0,Math.min(PO.length,900))||1;for(const q of s.bands)bp(PO,z,q[0]*sN,q[1]*sN*1.5,q[2],0,n);const qz=rms(z,0,Math.min(n,900))||1,G=s.g*LV*1.5*OC;
+   for(let i=0;i<n;i++)x[i0+i]+=G*(.6*PO[i]/q0+.4*z[i]/qz)*Math.min(1,(n-i)/600);}}
  const br=g.breath+.13*bz;if(p.ah.length>1||br>0||g.rasp){const y=new Float32Array(N);[[0,1],[1,1],[2,.8]].forEach(([i,w])=>bp(wn,y,t=>ft(t)[i],Math.max(120,Bw[i]*1.6),w,0,N));bp(wn,y,3700*fs,900,.5,0,N);
-  const k=LV/(rms(y,0,N)||1);for(let i=0;i<N;i++){const t=i/SR,b=i/BLK|0;let q=br;if(g.rasp)q+=g.rasp*.5*Math.pow(.5+.5*Math.cos(2*Math.PI*cyc(t)),2);x[i]+=y[i]*k*(at(p.ah,t)+q*avb[b]);}}
+  const k=LV/(rms(y,0,N)||1);for(let i=0;i<N;i++){const t=i/SR,b=i/BLK|0;let q=br*(g.pulse?breathP(cyc(t),g.pulse):1);if(g.rasp)q+=g.rasp*.5*Math.pow(.5+.5*Math.cos(2*Math.PI*cyc(t)),2);x[i]+=y[i]*k*(at(p.ah,t)*(g.pulse&&avb[b]>.2?breathP(cyc(t),g.pulse*avb[b]):1)+q*avb[b]);}}
+ // こもりを補う：3000Hz付近が足りない分だけ、声の波に合わせて脈打つノイズで埋める
+ if(g.fill>0){const i0=Math.round((p.V+.05)*SR),i1=Math.min(N,Math.max(i0+2000,Math.round((end-fade)*SR)));if(i1-i0>1000){const c=fill3k(x,i0,i1),T=Math.min(F3K,.045+1.4*c),lack=Math.sqrt(Math.max(0,T*T-c*c)),y=new Float32Array(N);
+  bp(wn,y,2700*sN,900,1,0,N);bp(wn,y,3700*sN,1300,.8,0,N);const k=rms(x,i0,i1)*lack*g.fill/(fill3k(y,i0,i1)*rms(y,i0,i1)||1);
+  for(let i=0;i<N;i++){const t=i/SR,b=i/BLK|0,c=cyc(t);x[i]+=y[i]*k*avb[b]*(.35+1.3*Math.pow(.5+.5*Math.cos(2*Math.PI*c),2));}}}
+ {const Q=[...(st.finger||[]).map(q=>[()=>q[0],q[1],q[2]])],X=st.body&&st.body.ex;if(X&&X.g)Q.push([X.follow?t=>ft(t)[1]*X.follow:()=>X.f,X.q||6,X.g]);
+  if(Q.length){const a=Math.max(0,Math.round((p.V??0)*SR)),b=Math.min(N,Math.max(a+900,Math.round((end-fade)*SR))),e0=rms(x,a,b);for(const q of Q)peak(x,...q);const e1=rms(x,a,b);if(e0>0&&e1>0){const k=e0/e1;for(let i=0;i<N;i++)x[i]*=k;}}}
  // 機械っぽさ
  if(g.drive>0){const k=1+g.drive*14,n=Math.pow(k,-.55);for(let i=0;i<N;i++)x[i]=Math.tanh(x[i]*k)*n*1.15;}
  const nw=g.rasp||g.growl||wd||g.press||g.metal||g.nasal||g.hand>0;let lk=1;if(g.rasp||g.growl||(g.drive>0&&nw)){if(p.cons||m.tail){lk=refK(st);for(let i=0;i<N;i++)x[i]*=lk;}else{const e=rms(x,Math.round(Math.min(p.V+.04,end-.05)*SR),Math.round((end-fade*.5)*SR));if(e>0){const k=Math.min(3,LV*(g.drive>0?1.25:1)/e);lk=k;for(let i=0;i<N;i++)x[i]*=k;}}}
@@ -581,6 +741,58 @@ function zip(files){const te=new TextEncoder(),parts=[],cd=[];let off=0,cl=0;con
   e.setUint32(42,off,true);parts.push(new Uint8Array(h.buffer),nm,u);cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+u.length;cl+=46+nm.length;}
  const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cl,true);z.setUint32(16,off,true);return[...parts,...cd,new Uint8Array(z.buffer)];}
 const NOTE=m=>['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][m%12]+(Math.floor(m/12)-1);
+
+/* ===== 物の音 → 声の材料 ===== */
+const rmsA=(x,a,b)=>{let s=0;a=Math.max(0,a|0);b=Math.min(x.length,b|0);for(let i=a;i<b;i++)s+=x[i]*x[i];return Math.sqrt(s/Math.max(1,b-a));};
+function onset(x){const w=220;let pk=0;const e=[];for(let i=0;i+w<=x.length;i+=w){const r=rmsA(x,i,i+w);e.push(r);pk=Math.max(pk,r);}const k=e.findIndex(v=>v>pk*.25);return Math.max(0,k*w-110);}
+function mag(x,s,f,n){let c=0,d=0;const w=2*Math.PI*f/SR,C=Math.cos(w),S=Math.sin(w);let a=1,b=0;for(let i=0;i<n;i++){const v=(x[s+i]||0)*(.5-.5*Math.cos(2*Math.PI*i/n));c+=v*a;d+=v*b;const t=a*C-b*S;b=b*C+a*S;a=t;}return 2*Math.hypot(c,d)/n;}
+/* 録音から、音程・響きの山・倍音の並びを取り出す。start=使い始める場所 */
+function analyse(x,start){
+ const s0=start??onset(x),pk=rmsA(x,s0,s0+1500)||1e-9;let end=s0;while(end+1100<x.length&&rmsA(x,end,end+1100)>pk*.06)end+=1100;
+ const len=(end-s0)/SR,s=Math.min(s0+Math.round(Math.min(.03,len*.2)*SR),Math.max(0,x.length-1024)),n=Math.max(1024,Math.min(8192,end-s,x.length-s));
+ // 周期の強さ（自己相関）
+ let e0=0;const M=Math.min(3000,n>>1);let best=0,lag=0;const ac=[];
+ for(let l=30;l<Math.min(740,n-M);l++){let c=0,a=0,b=0;for(let i=0;i<M;i+=2){const p=x[s+i]||0,q=x[s+i+l]||0;c+=p*q;a+=p*p;b+=q*q;}ac[l]=c/Math.sqrt(a*b+1e-20);if(ac[l]>best){best=ac[l];}}
+ for(let l=31;l<739;l++)if(ac[l]>best*.93&&ac[l]>=ac[l-1]&&ac[l]>=(ac[l+1]??-1)){lag=l;break;}
+ // 一番強い山
+ let pf=0,pm=0,sum=0,cnt=0;for(let f=80;f<9000;f*=1.012){const m=mag(x,s,f,n);sum+=m*m;cnt++;if(m>pm){pm=m;pf=f;}}
+ const peaky=pm*pm/(sum/cnt+1e-20);
+ let harmonic=best>.8&&lag>0,f0=harmonic?SR/lag:pf;const tonal=harmonic||(peaky>22&&best>.45);
+ // 1つの高い山だけが鳴る音（グラスなど）は、その山を声の基本の高さとして扱う
+ if(harmonic){const k=Math.round(pf/f0);if(k>1){let lo=0;for(let i=1;i<k;i++)lo+=mag(x,s,i*f0,n)**2;if(lo<pm*pm*.08){harmonic=false;f0=pf;}}}
+ // 倍音ごとに、その近くの強さをまとめる
+ const H=new Float64Array(64);for(let k=1;k<64;k++){const c=k*f0;if(c>12000)break;let p=0;for(let j=-2;j<=2;j++)p+=mag(x,s,c+j*f0*.2,n)**2;H[k]=Math.sqrt(p);}
+ return{start:s0,len,tonal,harmonic,f0,pf,H,noise:Math.max(0,1-best)};
+}
+/* 倍音の並び → 手描き波形と同じ128点の波 */
+function waveOf(a){const w=new Float64Array(HN);let m=0;for(let k=1;k<64;k++)if(a.H[k])for(let i=0;i<HN;i++)w[i]+=a.H[k]*Math.sin(2*Math.PI*k*i/HN);for(const v of w)m=Math.max(m,Math.abs(v));return Array.from(w,v=>v/(m||1));}
+const grain=(x,s,d)=>{const n=Math.min(x.length-s,Math.round(d*SR)),y=new Float32Array(Math.max(1,n));for(let i=0;i<n;i++)y[i]=x[s+i];return y;};
+const objSt=(st,src,pop,hiss,mv,mc)=>{const g={...st.g,objC:mc};
+ if(src){g.hand=mv;g.saw=(st.g.saw)*(1-.85*mv);if(!src.a.harmonic&&src.a.tonal){g.metal=.45*mv;g.mhz=Math.min(3000,Math.max(300,src.a.pf));}if(!src.a.tonal)g.breath=st.g.breath+.18*mv;}
+ return{...st,g,hw:src?waveOf(src.a):st.hw,ob:{pop:pop&&grain(pop.x,pop.a.start,.14),hiss:hiss&&grain(hiss.x,hiss.a.start,Math.max(.12,Math.min(1.2,hiss.a.len)))}};};
+/* 見本の音（計算で作ったもの） */
+const RN=rng(5);const mkS=(d,f)=>Float32Array.from({length:Math.round(d*SR)},(_,i)=>f(i/SR,i));
+const lp=(x,f,h)=>{const a=1-Math.exp(-2*Math.PI*f/SR);let s=0;return x.map(v=>{s+=a*(v-s);return h?v-s:s;});};
+const SMP={
+ グラス:()=>mkS(1.6,t=>t<.05?0:(t-=.05,[[1180,1,3],[2790,.6,5],[4930,.35,8],[7350,.18,13]].reduce((s,[f,a,d])=>s+a*Math.sin(2*Math.PI*f*t)*Math.exp(-d*t),0)*.35)),
+ 瓶を吹く:()=>{const n=lp(mkS(1.4,()=>RN()*2-1),900);return n.map((v,i)=>{const t=i/SR,e=Math.min(1,t/.12,(1.4-t)/.2);return e*(.4*Math.sin(2*Math.PI*196*t)+.1*Math.sin(2*Math.PI*392*t)+.05*Math.sin(2*Math.PI*588*t)+.22*v);});},
+ モーター:()=>{const n=lp(mkS(1.2,()=>RN()*2-1),2500);return n.map((v,i)=>{const t=i/SR;let s=0;for(const[k,a]of[[1,.5],[2,.9],[3,.25],[4,.7],[6,.5],[8,.55],[12,.4],[16,.3],[24,.2]])s+=a*Math.sin(2*Math.PI*110*k*t+k);return Math.min(1,t/.05,(1.2-t)/.1)*(.13*s+.08*v);});},
+ ノック:()=>{const n=lp(mkS(.4,()=>RN()*2-1),1800);return n.map((v,i)=>{const t=i/SR-.04;return t<0?0:.8*Math.exp(-38*t)*(.6*Math.sin(2*Math.PI*230*t)+.4*Math.sin(2*Math.PI*610*t))+1.2*v*Math.exp(-160*t);});},
+ スプレー:()=>lp(mkS(1,()=>RN()*2-1),3200,1).map((v,i)=>{const t=i/SR;return .35*v*Math.min(1,t/.02,(1-t)/.1);}),
+ 紙袋:()=>{let e=0;return lp(mkS(1,()=>RN()*2-1),1500,1).map(v=>{if(RN()<.0035)e=.3+RN();e*=.996;return .6*v*e;});}
+};
+
+function fft(a,b,inv){const n=a.length;for(let i=1,j=0;i<n;i++){let k=n>>1;for(;j&k;k>>=1)j^=k;j^=k;if(i<j){[a[i],a[j]]=[a[j],a[i]];[b[i],b[j]]=[b[j],b[i]];}}
+ for(let l=2;l<=n;l<<=1){const w=2*Math.PI/l*(inv?1:-1),C=Math.cos(w),S=Math.sin(w);for(let i=0;i<n;i+=l){let c=1,s=0;for(let j=0;j<l/2;j++){const p=i+j,q=p+l/2,x=a[q]*c-b[q]*s,y=a[q]*s+b[q]*c;a[q]=a[p]-x;b[q]=b[p]-y;a[p]+=x;b[p]+=y;const t=c*C-s*S;s=s*C+c*S;c=t;}}}
+ if(inv)for(let i=0;i<n;i++){a[i]/=n;b[i]/=n;}}
+/* 録音をしゃべらせるための下ごしらえ：使う部分を切り出し、かたよった響きを少し平らにする */
+function talkOf({x,a}){const c=grain(x,a.start,Math.max(.09,Math.min(2,a.len)));let n=2048;while(n<c.length)n<<=1;const p=new Float64Array(n),q=new Float64Array(n);p.set(c);fft(p,q);
+ const h=n>>1,W=Math.max(2,Math.round(350/SR*n)),A=new Float64Array(h+2);for(let i=0;i<=h;i++)A[i+1]=A[i]+p[i]*p[i]+q[i]*q[i];let M=0;const E=i=>{const u=Math.max(0,i-W),v=Math.min(h,i+W);return(A[v+1]-A[u])/(v-u+1);};for(let i=0;i<=h;i+=W)M=Math.max(M,E(i));
+ for(let i=0;i<=h;i++){const f=i*SR/n,G=(f<70||f>11000?0:Math.pow(E(i)/M+3e-4,-.32));p[i]*=G;q[i]*=G;if(i&&i<h){p[n-i]*=G;q[n-i]*=G;}}
+ fft(p,q,true);const y=new Float32Array(c.length);let m=0;for(let i=0;i<y.length;i++){y[i]=p[i];m=Math.max(m,Math.abs(y[i]));}for(let i=0;i<y.length;i++)y[i]*=.8/(m||1);
+ return{x:y,f0:a.tonal&&a.len>.12?a.f0:0};}
+/* Bの設定：土台の声は音色を写したもの、その上に録音の声を重ねる */
+const talkSt=(st,src,pop,hiss,mv,mc)=>{const s=objSt(st,src,pop,hiss,.7,mc);s.g.talk=mv;s.talk=src.t||(src.t=talkOf(src));return s;};
 </script>
 <script>
 'use strict';
@@ -609,10 +821,29 @@ const TQ=[
  ['fan','キャラの二次創作',{ok:['歓迎','・していただけたらとても嬉しいです。報告していただければ見に行きます。','・他人に迷惑をかけるような行為やキャラクターの価値を著しく下げるような行為は禁止です。','・別のキャラクターとの交流をさせる場合、相手方の規約をご確認ください。'],ask:['事前に相談','・キャラクターの二次創作は、事前にご相談ください。'],ban:['禁止','・キャラクターの二次創作は禁止です。'],none:['キャラがいないので書かない']}],
  ['alt','キャラの見た目の改変',{part:['服や髪型は可、別キャラとしての公開は禁止','・服装や髪型の改変は許可しますが、改変したものを別個体として公開することは禁止します。(例えば、違う服装にしたキャラクターに新たな名前をつけて公開する等)'],free:['自由','・服装や髪型などの改変は自由です。'],ban:['禁止','・キャラクターの見た目の改変は禁止です。']}],
  ['ill','同梱イラスト',{ok:['音源に関わる動画やサイトなら自由','・同梱イラストは、本音源を使用した動画や本音源にかかわるサイト等であれば、好きに使っていただいて構いません。','　著作権は放棄していません。'],ban:['使わないでほしい','・同梱イラストの、本音源以外での使用はご遠慮ください。']}]];
+/* ===== 物の声と個性：設定と、声への反映 ===== */
+const OB0={on:0,way:'b',amt:.8,src:'グラス',srcAt:-1,cons:'now',camt:.8,pop:'ノック',popAt:-1,hiss:'スプレー',hissAt:-1,fm:'none',seed:1,fk:1,pulse:0,color:'ふつう',reg:0,bon:0,bn:'人間',up:[1,1,1],ex:{f:2000,g:0,q:6,follow:0},fill:0,xc:0,xp:0,seen:0};
+const obNew=()=>JSON.parse(JSON.stringify(OB0));
+function obAdopt(j){const n=obNew();if(!j||typeof j!=='object')return n;const N=(k,a,b)=>{if(typeof j[k]==='number'&&isFinite(j[k]))n[k]=Math.min(b,Math.max(a,j[k]));},E=(k,L)=>{if(L.includes(j[k]))n[k]=j[k];};
+ for(const k of['on','reg','bon','xc','xp','seen'])n[k]=j[k]?1:0;for(const k of['amt','camt','pulse','fill'])N(k,0,1);N('fk',0,1.5);N('seed',1,1e6);for(const k of['srcAt','popAt','hissAt'])N(k,-1,SR*6);
+ for(const k of['src','pop','hiss'])E(k,[...Object.keys(SMP),'mine']);E('way',['a','b']);E('cons',['now','soft','obj']);E('fm',['none','human','obj']);E('color',Object.keys(COLOR));
+ if(typeof j.bn==='string')n.bn=j.bn.slice(0,20);const c=bodyOk({up:j.up,ex:j.ex});if(c){n.up=c.up;n.ex=c.ex;}return n;}
+function bodyOk(b){const N=(v,a,c)=>typeof v==='number'&&v>=a&&v<=c;if(!b||!Array.isArray(b.up)||b.up.length!==3||!b.up.every(v=>N(v,.5,1.7))||!b.ex||!N(b.ex.f,500,6500)||!N(b.ex.g,0,24))return null;return{up:[...b.up],ex:{f:b.ex.f,g:b.ex.g,q:N(b.ex.q,1,20)?b.ex.q:6,follow:N(b.ex.follow,1,3)?b.ex.follow:0}};}
+const OWN={},SLOT={};let slotN=0;
+/* 使う音：見本か自分の録音。録音が見つからないときは見本に戻す */
+function slot(k){const o=S.ob;if(o[k]==='mine'&&!OWN[k])return slotOf(k,OB0[k],-1);return slotOf(k,o[k],o[k+'At']);}
+function slotOf(k,n,at){const key=n+'/'+at,c=SLOT[k];if(c&&c.key===key&&(n!=='mine'||c.x===OWN[k]))return c;const x=n==='mine'?OWN[k]:SMP[n]();return SLOT[k]={key,x,a:analyse(x,at<0?undefined:Math.max(0,Math.min(at,x.length-1500))),n:++slotN};}
+const obOn=o=>o.on||o.cons!=='now'||o.fm!=='none'||o.pulse>0||o.color!=='ふつう'||o.reg||o.bon||o.fill>0;
+const fingerNow=o=>o.fm==='none'?[]:o.fm==='obj'?bodyOf(slot('src'),o.fk):fingerOf(o.seed,o.fk);
+/* 設定から、合成に渡す声を作る。何も使っていなければ元のまま */
+function eff(st){const o=st.ob;if(!o||!obOn(o))return st;let r={...st,g:{...st.g}};if(o.fill)r.g.fill=o.fill;if(o.pulse)r.g.pulse=o.pulse;if(o.reg)r.g.reg=1;r.g=colorOf(r.g,o.color);if(o.cons==='soft')r.g.blend=1;
+ r.finger=fingerNow(o);r.body=o.bon?{up:o.up,ex:o.ex}:null;const c=o.cons==='obj',src=o.on?slot('src'):null,pop=c?slot('pop'):null,hiss=c?slot('hiss'):null;
+ if(src||c)r=(src&&o.way==='b'?talkSt:objSt)(r,src,pop,hiss,o.amt,c?o.camt:0);
+ r.g.vk=[src&&src.n,pop&&pop.n,hiss&&hiss.n,JSON.stringify([r.finger,r.body])].join('|');return r;}
 const T0=Object.fromEntries(TQ.map(q=>[q[0],Object.keys(q[2])[0]]));
-const fresh=()=>({g:{...G0},v:{},c:{},o:{},x:{...X0},t:{...T0},agree:0,ic:{...I0},hw:[...HW0],abc:'auto',mel:MEL0,lyric:LY[MEL0]});
+const fresh=()=>({g:{...G0},v:{},c:{},o:{},x:{...X0},t:{...T0},agree:0,ic:{...I0},ob:obNew(),hw:[...HW0],abc:'auto',mel:MEL0,lyric:LY[MEL0]});
 let S=fresh();
-function adopt(j){const n=fresh();if(!j||typeof j!=='object')return n;const num=(d,s)=>{for(const k in d)if(typeof(s||{})[k]==='number'&&isFinite(s[k])){const L=lim[k];d[k]=L?Math.min(L[1],Math.max(L[0],s[k])):s[k];}return d;};
+function adopt(j){const n=fresh();if(!j||typeof j!=='object')return n;n.ob=obAdopt(j.ob);const num=(d,s)=>{for(const k in d)if(typeof(s||{})[k]==='number'&&isFinite(s[k])){const L=lim[k];d[k]=L?Math.min(L[1],Math.max(L[0],s[k])):s[k];}return d;};
  num(n.g,j.g);const sub=(o,s,base,ok)=>{for(const k in s||{})if(ok[k]){o[k]=num({...base},s[k]);}};
  const lim2=lim;lim={};const cl=o=>{for(const k in o)for(const q in o[k])o[k][q]=Math.min(4,Math.max(0,o[k][q]));};
  sub(n.v,j.v,V0,VOW);sub(n.c,j.c,C0,CON);sub(n.o,j.o,O0,{...BY,...BE,...ZID});[n.v,n.c,n.o].forEach(cl);lim=lim2;
@@ -661,7 +892,7 @@ function luck(kind){const r=Math.random,u=(a,b)=>a+(b-a)*r(),n=(m,s)=>m+s*(r()+r
   g.wob=some(.5,.1,1);g.rasp=some(.25,.1,.7);g.growl=some(.2,.2,.9);g.nasal=some(.3,.1,.8);g.metal=some(.4,.2,.9);g.mhz=u(400,2200);g.detune=some(.35,4,24);g.drive=some(.25,.1,.6);g.step=some(.3,8,30);g.nhold=r()<.3?u(2,7):1;g.bits=r()<.2?u(4,8):16;g.crush=r()<.2?u(2,6):1;g.clarity=u(.9,1.25);}
  for(const k in g){const L=lim[k];if(L)g[k]=Math.min(L[1],Math.max(L[0],g[k]));}for(const k of['midi','step','nhold','bits','crush','detune','mhz'])g[k]=Math.round(g[k]);return g;}
 const hist=[];function swap(g){hist.push(JSON.stringify(S.g));if(hist.length>30)hist.shift();S.g=g;uiAll();save();$('msg').textContent='';hear();}
-function hear(){const q=parse($('lyric').value,S.abc).seq.filter(e=>e.k).slice(0,6);if(q.length)out(sing(q,S,'talk',105));else one('あ');}
+function hear(){const q=parse($('lyric').value,S.abc).seq.filter(e=>e.k).slice(0,6);if(q.length)out(sing(q,eff(S),'talk',105));else one('あ');}
 
 let cv='a',cc='k',co='か',cg='清音',zi='母音',tab='all';
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}},250);}
@@ -672,7 +903,7 @@ function halt(){pose(0);if(node){node.onended=null;try{node.stop();}catch(e){}no
 function out(r,label){job=0;halt();const a=ctx(),b=a.createBuffer(1,r.x.length,SR);b.getChannelData(0).set(r.x);const n=a.createBufferSource();n.buffer=b;n.connect(a.destination);t0=a.currentTime+.03;n.start(t0);node=n;last=r;if(label)$('now').textContent=label;if(r.ev)$('play').textContent='止める';
  n.onended=()=>{node=null;pose(0);$('play').textContent='歌わせる';cancelAnimationFrame(raf);scope(r.ev?null:.7);};loop();}
 function loop(){const t=AC.currentTime-t0;if(last.ev){let c=null;for(const e of last.ev)if(t>=e.t-.06)c=e;if(c)$('now').textContent=c.m.k;}if(ART&&S.ic.move){const i=Math.max(0,Math.round(t*SR));let e=0,q=0;for(let k=i;k<i+1400&&k<last.x.length;k+=4){e+=last.x[k]*last.x[k];q++;}pose(q?Math.min(1,Math.sqrt(e/q)*7):0);}scope(t);raf=requestAnimationFrame(loop);}
-function one(k){const m=BY[k]||BE[k]||ZID[k],p=PL(m)(m,S),r=render(m,S,{plan:p,end:p.end||p.V+.45,fade:p.end?.04:.08});out({x:r.x},m.k);}
+function one(k){const m=BY[k]||BE[k]||ZID[k],st=eff(S),p=PL(m)(m,st),r=render(m,st,{plan:p,end:p.end||p.V+.45,fade:p.end?.04:.08});out({x:r.x},m.k);}
 function tick(){if($('auto').checked)one(tab==='vow'?VK[cv]:tab==='con'?first(cc):tab==='one'?co:'あ');}
 const first=c=>MORA.find(m=>m.c===c).k;
 const fullT=()=>{const v=$('lyric').value.trim(),k=S.mel;$('full').hidden=!LY[k]||v===LY[k];$('full').textContent='この曲の歌詞を入れる';abcT();};
@@ -681,7 +912,7 @@ const setLy=v=>{$('lyric').value=S.lyric=v;$('msg').textContent='';fullT();save(
 let songT=0,job=0;
 function song(){if(job){job=0;halt();return;}if(node&&last.ev){halt();return;}const{seq,bad}=parse($('lyric').value,S.abc);$('msg').textContent=bad.length?`読めない文字を飛ばしました：${bad.slice(0,8).join(' ')}（漢字はかなかピンインで入れてください）`:'';
  if(!seq.some(q=>q.k)){$('msg').textContent='歌詞をかな・英語・ピンインで入れてください。';return;}
- ctx();halt();const id=job=++songT,g=singG(seq.slice(0,300),JSON.parse(JSON.stringify(S)),$('mel').value,+$('tempo').value);$('play').textContent='準備中';
+ ctx();halt();const id=job=++songT,g=singG(seq.slice(0,300),eff(JSON.parse(JSON.stringify(S))),$('mel').value,+$('tempo').value);$('play').textContent='準備中';
  const step=()=>{if(job!==id)return;const t=performance.now();let r;do r=g.next();while(!r.done&&performance.now()-t<40);if(r.done){job=0;out(r.value);}else{$('play').textContent='準備 '+Math.round(r.value*100)+'%';setTimeout(step);}};setTimeout(step,20);}
 function fit(c){const d=Math.min(3,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}const q=c.getContext('2d');q.setTransform(d,0,0,d,0,0);q.clearRect(0,0,w,h);return[q,w,h];}
 function scope(t){const[q,w,h]=fit($('scope'));q.fillStyle='rgba(31,31,31,.18)';q.fillRect(0,h/2,w,1);
@@ -702,9 +933,9 @@ function uiAll(){$('waves').replaceChildren(...WV.map(([k,n,p])=>{const i=el('in
  for(const k in GD)$(k).replaceChildren(...GD[k].map(d=>slider(d,()=>S.g[d[0]],v=>{S.g[d[0]]=v;},G0[d[0]])));
  $('presets').replaceChildren(...Object.entries(PG).map(([n,L])=>el('div',{className:'pg'},el('span',{},n),...L.map(k=>el('button',{type:'button',textContent:k,onclick:()=>swap({...G0,...PR[k],len:S.g.len})})))));
  cnt();$('undo').disabled=!hist.length;$('hand').value=S.g.hand;drawHand();}
-const mute=()=>WV.every(w=>S.g[w[0]]<=0)&&(S.g.hand<=0||handH(S.hw).silent);
+const mute=()=>!(S.ob.on&&S.ob.amt>0)&&WV.every(w=>S.g[w[0]]<=0)&&(S.g.hand<=0||handH(S.hw).silent);
 function warn(){$('msg').textContent=mute()?'波形が全部0なので声が出ません。どれか1つ上げてください。':'';}
-function drawHand(){const[q,w,h]=fit($('hw'));if(!w)return;q.strokeStyle='#c6c6c6';q.lineWidth=1;q.beginPath();q.moveTo(0,h/2);q.lineTo(w,h/2);q.stroke();q.strokeStyle=S.g.hand>0?'#e8463c':'#5e5e5e';q.lineWidth=3;q.lineJoin='round';q.beginPath();S.hw.forEach((v,i)=>q.lineTo(i/(HN-1)*w,h/2-v*(h/2-6)));q.stroke();}
+function drawHand(){const[q,w,h]=fit($('hw'));if(!w)return;q.strokeStyle='#c6c6c6';q.lineWidth=1;q.beginPath();q.moveTo(0,h/2);q.lineTo(w,h/2);q.stroke();q.strokeStyle=S.g.hand>0?'#1f55c4':'#5e5e5e';q.lineWidth=3;q.lineJoin='round';q.beginPath();S.hw.forEach((v,i)=>q.lineTo(i/(HN-1)*w,h/2-v*(h/2-6)));q.stroke();}
 {const K=$('hw');let l=null;const P=e=>{const r=K.getBoundingClientRect();return[Math.min(HN-1,Math.max(0,(e.clientX-r.left)/r.width*(HN-1))),Math.min(1,Math.max(-1,(r.height/2-(e.clientY-r.top))/(r.height/2-6)))];};
  const put=(a,b)=>{const x0=Math.round(a[0]),x1=Math.round(b[0]),n=Math.max(1,Math.abs(x1-x0));for(let i=0;i<=n;i++)S.hw[Math.round(x0+(x1-x0)*i/n)]=+(a[1]+(b[1]-a[1])*i/n).toFixed(3);};
  K.onpointerdown=e=>{K.setPointerCapture(e.pointerId);l=P(e);put(l,l);if(S.g.hand<=0){S.g.hand=1;$('hand').value=1;}drawHand();};
@@ -723,16 +954,16 @@ function uiO(){chips('gsel',['清音','濁音','拗音','外来音','英語','�
  G.replaceChildren(...L.map(m=>{const b=el('button',{type:'button',textContent:m.k,onclick:()=>{co=m.id||m.k;uiO();one(co);}});const p=pos(m);if(p)b.style.gridArea=p;b.dataset.k=m.id||m.k;b.setAttribute('aria-pressed',(m.id||m.k)===co);return b;}));
  $('oname').textContent=`「${co.replace('zh:','')}」だけの調整`;$('zhnote').hidden=cg!=='中国語';$('ennote').hidden=cg!=='英語';const m=BY[co]||BE[co]||ZID[co];grp('os',OD.filter(d=>m.c||!/^c/.test(d[0])),S.o,co,O0);mark();}
 function mark(){document.querySelectorAll('#grid button').forEach(b=>b.classList.toggle('ed',!!S.o[b.dataset.k]));}
-const TB=[['all','全体'],['vow','母音'],['con','子音'],['one','1音'],['chr','キャラ'],['exp','書き出し']];
+const TB=[['all','全体'],['vow','母音'],['con','子音'],['one','1音'],['obj','物の声'],['chr','キャラ'],['exp','書き出し']];
 function show(k){tab=k;$('tabs').replaceChildren(...TB.map(([i,n])=>{const b=el('button',{type:'button',textContent:n,onclick:()=>show(i)});b.setAttribute('role','tab');b.setAttribute('aria-selected',i===k);return b;}));TB.forEach(([i])=>$('p-'+i).hidden=i!==k);
- if(k==='all')drawHand();if(k==='vow')uiV();if(k==='con')uiC();if(k==='one')uiO();if(k==='chr')uiChr();if(k==='exp'){tUI();rmP();}}
+ if(k==='all')drawHand();if(k==='vow')uiV();if(k==='con')uiC();if(k==='one')uiO();if(k==='obj')obUI.ui();if(k==='chr')uiChr();if(k==='exp'){oxn();tUI();rmP();}}
 /* 母音チャート：横=F2(右が前) 縦=F1(下が開く) */
 const lg=(v,a,b)=>Math.log(v/a)/Math.log(b/a),X=(f,w)=>24+lg(f,500,3600)*(w-48),Y=(f,h)=>22+lg(f,180,1200)*(h-44);
 const iX=(x,w)=>500*Math.pow(7.2,(x-24)/(w-48)),iY=(y,h)=>180*Math.pow(1200/180,(y-22)/(h-44));
-function chart(){const c=$('chart'),[q,w,h]=fit(c),v0=k=>({...V0,...S.v[k]});q.font='11px sans-serif';q.fillStyle='#5e5e5e';q.textAlign='left';q.fillText('口を閉じる ↑',8,15);q.fillText('口を開ける ↓',8,h-8);q.textAlign='right';q.fillText('舌が前 →',w-8,h-8);
+function chart(){const c=$('chart'),[q,w,h]=fit(c),v0=k=>({...V0,...S.v[k]});q.font='11px sans-serif';q.fillStyle='#5e5e5e';q.textAlign='left';q.fillText(tr('口を閉じる ↑'),8,15);q.fillText(tr('口を開ける ↓'),8,h-8);q.textAlign='right';q.fillText(tr('舌が前 →'),w-8,h-8);
  const P=['i','e','a','o','u'];q.beginPath();P.forEach((k,i)=>{const o=v0(k),x=X(VOW[k][1]*o.f2,w),y=Y(VOW[k][0]*o.f1,h);i?q.lineTo(x,y):q.moveTo(x,y);});q.closePath();q.fillStyle='rgba(165,220,238,.4)';q.fill();q.strokeStyle='#a9a7a8';q.stroke();
  P.forEach(k=>{q.beginPath();q.arc(X(VOW[k][1],w),Y(VOW[k][0],h),6,0,7);q.fillStyle='#fff';q.fill();q.strokeStyle='#a9a7a8';q.stroke();});
- P.forEach(k=>{const o=v0(k),x=X(VOW[k][1]*o.f2,w),y=Y(VOW[k][0]*o.f1,h);q.beginPath();q.arc(x,y,17,0,7);q.fillStyle=k===cv?'#e8463c':'#1f1f1f';q.fill();q.fillStyle='#fff';q.font='bold 16px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(VK[k],x,y+1);q.textBaseline='alphabetic';});}
+ P.forEach(k=>{const o=v0(k),x=X(VOW[k][1]*o.f2,w),y=Y(VOW[k][0]*o.f1,h);q.beginPath();q.arc(x,y,17,0,7);q.fillStyle=k===cv?'#1f55c4':'#1f1f1f';q.fill();if(k===cv){q.beginPath();q.arc(x,y,21,0,7);q.strokeStyle='#1f55c4';q.lineWidth=3;q.stroke();}q.fillStyle='#fff';q.font='bold 16px sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText(VK[k],x,y+1);q.textBaseline='alphabetic';});}
 let drag=null;const C=$('chart'),pt=e=>{const r=C.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,C.clientWidth,C.clientHeight];};
 C.onpointerdown=e=>{const[x,y,w,h]=pt(e);let b=null,bd=40;for(const k of'aiueo'){const o={...V0,...S.v[k]},d=Math.hypot(X(VOW[k][1]*o.f2,w)-x,Y(VOW[k][0]*o.f1,h)-y);if(d<bd){bd=d;b=k;}}if(b){drag=b;cv=b;C.setPointerCapture(e.pointerId);uiV();}};
 C.onpointermove=e=>{if(!drag)return;const[x,y,w,h]=pt(e),c=v=>Math.min(1.6,Math.max(.6,Math.round(v*100)/100));S.v[drag]={...V0,...S.v[drag],f1:c(iY(y,h)/VOW[drag][0]),f2:c(iX(x,w)/VOW[drag][1])};grp('vs',VD,S.v,cv,V0);chart();save();};
@@ -759,7 +990,7 @@ function drawArt(){const on=!!ART;$('stage').hidden=!on||!S.ic.show;$('face').hi
 // 画像の外にはみ出した範囲を取り除いて drawImage に渡す
 function cut([x,y,s],n){const a=Math.max(0,x),b=Math.max(0,y),c=Math.min(ART.w,x+s),d=Math.min(ART.h,y+s),k=n/s;return[a,b,Math.max(1,c-a),Math.max(1,d-b),(a-x)*k,(b-y)*k,Math.max(1,c-a)*k,Math.max(1,d-b)*k];}
 let cg0=null;function cropView(){if(!ART||tab!=='chr')return;const[q,w,h]=fit($('crop')),k=Math.min((w-16)/ART.w,(h-16)/ART.h),ox=(w-ART.w*k)/2,oy=(h-ART.h*k)/2,[x,y,s]=box();cg0={k,ox,oy};
- q.drawImage(ART.im,ox,oy,ART.w*k,ART.h*k);q.fillStyle='rgba(31,31,31,.5)';q.beginPath();q.rect(0,0,w,h);q.rect(ox+x*k,oy+y*k,s*k,s*k);q.fill('evenodd');q.strokeStyle='#e8463c';q.lineWidth=3;q.strokeRect(ox+x*k,oy+y*k,s*k,s*k);}
+ q.drawImage(ART.im,ox,oy,ART.w*k,ART.h*k);q.fillStyle='rgba(31,31,31,.5)';q.beginPath();q.rect(0,0,w,h);q.rect(ox+x*k,oy+y*k,s*k,s*k);q.fill('evenodd');q.strokeStyle='#fff';q.lineWidth=7;q.strokeRect(ox+x*k,oy+y*k,s*k,s*k);q.strokeStyle='#1f55c4';q.lineWidth=3;q.strokeRect(ox+x*k,oy+y*k,s*k,s*k);}
 function uiChr(){const on=!!ART;$('cset').hidden=!on;$('cdel').hidden=!on;$('cpick').textContent=on?'別の画像にする':'画像を選ぶ';if(!on)return;$('cshow').checked=!!S.ic.show;$('cmove').checked=!!S.ic.move;
  const i=el('input',{type:'range',min:.05,max:1,step:.01,value:S.ic.s});i.setAttribute('aria-label','範囲の大きさ');i.oninput=()=>{S.ic.s=+i.value;cropView();drawArt();save();};$('csize').replaceChildren(el('label',{className:'sl'},el('span',{},'範囲の大きさ'),i));cropView();}
 {const K=$('crop');let d=null;K.onpointerdown=e=>{if(!ART)return;d=[e.clientX,e.clientY,S.ic.x,S.ic.y];K.setPointerCapture(e.pointerId);};
@@ -767,7 +998,7 @@ K.onpointermove=e=>{if(!d)return;const c=v=>Math.min(1,Math.max(0,v));S.ic.x=c(d
 $('cpick').onclick=()=>$('cfile').click();
 async function keep(b){try{const a=await b.arrayBuffer();await idb('readwrite',s=>s.put({a,t:b.type},'art'));return true;}catch(e){return false;}}
 $('cfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('cmsg').textContent='読み込み中';try{const b=await shrink(f);await setArt(b,true);save();uiChr();$('cmsg').textContent=await keep(b)?'':'表示はできましたが、このブラウザには保存できませんでした。開き直したら選び直してください。';}catch(_){$('cmsg').textContent='この画像は読み込めませんでした。PNGかJPEGで試してください。';}};
-$('cdel').onclick=()=>{if(!confirm('キャラ画像を外します。元の画像ファイルは消えません。'))return;URL.revokeObjectURL(ART.u);ART=null;$('art').removeAttribute('src');idb('readwrite',s=>s.delete('art')).catch(()=>{});drawArt();uiChr();$('cmsg').textContent='';};
+$('cdel').onclick=()=>{if(!confirm(tr('キャラ画像を外します。元の画像ファイルは消えません。')))return;URL.revokeObjectURL(ART.u);ART=null;$('art').removeAttribute('src');idb('readwrite',s=>s.delete('art')).catch(()=>{});drawArt();uiChr();$('cmsg').textContent='';};
 $('cshow').onchange=e=>{S.ic.show=+e.target.checked;drawArt();save();};$('cmove').onchange=e=>{S.ic.move=+e.target.checked;pose(0);save();};
 async function icon(f){let d;const c=el('canvas',{width:100,height:100}),q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,100,100);q.imageSmoothingQuality='high';
  if(f){const[im,u]=await toImg(f),s=Math.min(im.naturalWidth,im.naturalHeight);q.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,100,100);URL.revokeObjectURL(u);}else q.drawImage(ART.im,...cut(box(),100));
@@ -784,7 +1015,8 @@ const MAKER='UTAU無生物音源メーカー',MAKERBY='砂上電力(@sazyou_dnrk
 const CREDIT=['','■制作ツール■','この音源は「'+MAKER+'」(制作:'+MAKERBY+')で作られました。',MAKERURL,'※音源を配布する際は、この記載が必須です。消したり書き換えたりしないでください。','※音源を使った曲や動画などの作品には、制作ツールの記載は不要です。',''];
 const o1=s=>s.replace(/[\r\n]+/g,' ').trim();
 const contact=x=>{const id=xid(x.contact),L=[...(o1(x.author)?['作者:'+o1(x.author)]:[]),...(id?['twitter:'+id]:[]),...(o1(x.mail)?['mail:'+o1(x.mail)]:[]),...(o1(x.web)?['配布先:'+o1(x.web)]:[])];return L.length?['','□連絡先',...L]:[];};
-const voiceInfo=(st,B)=>['収録音階:'+NOTE(st.g.midi),...B.l.map((k,i)=>(i?'　　　　 ':'音リスト:')+`${RL[k]}(${LSET[k].length}音)`),'音源の種類:無生物音源(波形から合成した声)'];
+const variantsN=st=>[st.ob.color,...['やさしい','ふつう','強い','がなり'].filter(c=>c!==st.ob.color).map(c=>c+'('+XC[c]+')')].join('、');
+const voiceInfo=(st,B)=>['収録音階:'+NOTE(st.g.midi),...B.l.map((k,i)=>(i?'　　　　 ':'音リスト:')+`${RL[k]}(${LSET[k].length}音)`),...(st.ob.xc?['声の種類:'+variantsN(st)]:[]),...(st.ob.xp?['音域:低('+NOTE(st.g.midi-6)+')・中('+NOTE(st.g.midi)+')・高('+NOTE(st.g.midi+6)+')']:[]),st.ob.on?'音源の種類:無生物音源(物の音と波形から合成した声)':'音源の種類:無生物音源(波形から合成した声)'];
 const fullName=(x,B)=>`${o1(x.name)}${o1(x.yomi)?`(${o1(x.yomi)})`:''}${B.sf.replace('_',' ')}`;
 /* 規約の英訳・中国語訳：TQ の選択肢と同じ並び {値:[英語…],[中国語…]} */
 const TRQ={
@@ -811,13 +1043,13 @@ const TRL={en:{i:0,bar:'==================== English ====================',b:'- 
   own:'The terms of use are written in Japanese above. If anything is unclear, please contact the author.',utau:'This voicebank was made for UTAU, the free singing voice synthesizer distributed by Ameya/Ayame (飴屋/菖蒲).',ou:'This voicebank was made for OpenUtau, a singing voice synthesizer that supports UTAU voicebanks.',oth:'You may use it with other software, but we cannot guarantee that it will work properly.',ask:'If you have questions about anything not written here, please contact us at the address below.',
   h:{use:'[Terms of Use]',ng:'[Prohibited Uses and Requests]',red:'[Redistribution]',biz:'[Commercial Use]',fan:'[Fan Works]',ill:'[Illustrations]',dis:'[Disclaimer]',add:'[Other]',con:'[Contact]',info:'[About This Voicebank]',tool:'[Tool Used]'},
   own1:(m,c,a)=>`All copyrights to this voicebank${c&&a?', its character and its illustrations':c?' and its character':a?' and its illustrations':''} belong to ${m}.`,com:'When you publish works that use this voicebank, please check the rules of each community or platform.',dis:'We accept no responsibility for any damage arising from the use of this voicebank.',add:'There are additional terms in the "その他" (Other) section of the Japanese text above. Please check them as well.',
-  c:['Author: ','X (Twitter): ','Email: ','Download: '],inf:['Recorded pitch: ','Sound list: ','Type: synthesized voice (made from waveforms, with no human voice provider)'],rl:{ja:'Japanese CV',en:'English C+V',zh:'Mandarin Chinese CVV'},n:n=>` (${n} sounds)`,au:'the author',
+  c:['Author: ','X (Twitter): ','Email: ','Download: '],inf:['Recorded pitch: ','Sound list: ','Type: synthesized voice (made from waveforms, with no human voice provider)','Type: synthesized voice (made from recorded object sounds and waveforms, with no human voice provider)'],rl:{ja:'Japanese CV',en:'English C+V',zh:'Mandarin Chinese CVV'},n:n=>` (${n} sounds)`,au:'the author',
   tool:['This voicebank was made with "'+MAKER+'" (Inanimate UTAU Maker), created by '+MAKERBY+'.','* This notice is required when you distribute the voicebank. Please do not remove or alter it.','* You do not need to credit the tool in songs, videos or other works that use the voicebank.']},
  zh:{i:1,bar:'==================== 简体中文 ====================',b:'・',title:n=>n+' 使用条款',note:'本译文仅供参考。如与上方的日文内容不一致，以日文为准。',
   own:'使用条款以上方的日文为准。如有不明之处，请联系作者。',utau:'本音源是为饴屋/菖蒲发布的免费歌声合成软件UTAU制作的。',ou:'本音源是为支持UTAU音源的歌声合成软件OpenUtau制作的。',oth:'也可以在其他软件中使用，但不保证能够正常运行。',ask:'如对未写明的内容有疑问，请通过下方的联系方式与我们联系。',
   h:{use:'【使用条款】',ng:'【禁止事项与请求】',red:'【关于再分发】',biz:'【关于商业使用】',fan:'【关于二次创作】',ill:'【关于插图】',dis:'【免责声明】',add:'【其他】',con:'【联系方式】',info:'【关于音源】',tool:'【制作工具】'},
   own1:(m,c,a)=>`本音源${c?'、角色':''}${a?'、立绘':''}的著作权均归${m}所有。`,com:'公开使用本音源的作品时，请确认各社区或平台的规定。',dis:'对于因使用本音源而产生的任何损失，我们概不负责，敬请谅解。',add:'上方日文的「その他」（其他）一栏中有补充条款，请一并确认。',
-  c:['作者：','X（Twitter）：','邮箱：','发布页：'],inf:['收录音高：','音列表：','音源类型：无生物音源（由波形合成的声音，没有真人声源）'],rl:{ja:'日语 单独音',en:'英语 C+V',zh:'中文 CVV（整音扩张）'},n:n=>`（${n}音）`,au:'作者',
+  c:['作者：','X（Twitter）：','邮箱：','发布页：'],inf:['收录音高：','音列表：','音源类型：无生物音源（由波形合成的声音，没有真人声源）','音源类型：无生物音源（由物品的声音和波形合成，没有真人声源）'],rl:{ja:'日语 单独音',en:'英语 C+V',zh:'中文 CVV（整音扩张）'},n:n=>`（${n}音）`,au:'作者',
   tool:['本音源由「'+MAKER+'」（制作：'+MAKERBY+'）制作。','※分发音源时必须保留此说明，请勿删除或改写。','※在使用音源制作的歌曲、视频等作品中，无需注明制作工具。']}};
 function termsTr(st,B,lg){const L=TRL[lg],x=st.x,art=!!ART,ch=st.t.fan!=='none',id=xid(x.contact),T=k=>(TRQ[k][st.t[k]]||[[],[]])[L.i],out=['','',L.bar,'',L.title(fullName(x,B)),'',L.note],sec=(h,a)=>{if(a.length)out.push('',L.h[h],...a.map(v=>L.b+v));};
  const con=[[x.author,0],[id,1],[x.mail,2],[x.web,3]].filter(([v])=>o1(v)).map(([v,i])=>L.c[i]+o1(v));
@@ -826,7 +1058,7 @@ function termsTr(st,B,lg){const L=TRL[lg],x=st.x,art=!!ART,ch=st.t.fan!=='none',
   sec('use',[L.own1(o1(x.author)||L.au,ch,art),...T('use'),...T('cred'),L.com]);sec('ng',['pol','rel','hate','r18','ai'].flatMap(T));sec('red',['red','oto','mod','stop'].flatMap(T));sec('biz',T('biz'));
   if(ch)sec('fan',[...T('fan'),...(st.t.fan==='ban'?[]:T('alt'))]);if(art)sec('ill',T('ill'));sec('dis',[L.dis]);if(x.terms.trim())sec('add',[L.add]);}
  if(con.length)out.push('',L.h.con,...con);
- out.push('',L.h.info,L.inf[0]+NOTE(st.g.midi),L.inf[1]+B.l.map(k=>L.rl[k]+L.n(LSET[k].length)).join(lg==='zh'?'、':', '),L.inf[2],'',L.h.tool,L.tool[0],MAKERURL,L.tool[1],L.tool[2],'');return out;}
+ out.push('',L.h.info,L.inf[0]+NOTE(st.g.midi),L.inf[1]+B.l.map(k=>L.rl[k]+L.n(LSET[k].length)).join(lg==='zh'?'、':', '),L.inf[st.ob.on?3:2],'',L.h.tool,L.tool[0],MAKERURL,L.tool[1],L.tool[2],'');return out;}
 function terms(st,B){const x=st.x,T=k=>{const q=TQ.find(q=>q[0]===k);return(q[2][st.t[k]]||[]).slice(1);},art=!!ART,ch=st.t.fan!=='none',me=o1(x.author)||'作者',add=x.terms.trim(),D=new Date(),out=[`${fullName(x,B)} 利用規約`,''];
  if(x.tmode==='own')out.push(add||'利用条件は、下記の連絡先へお問い合わせください。');
  else{const sec=(t,L)=>{if(L.length)out.push('',t,...L);};
@@ -854,33 +1086,161 @@ $('exp').onclick=async()=>{if(!S.agree){$('xmsg').textContent='上の「この�
  if(mute()){$('xmsg').textContent='波形が全部0です。「全体」でどれか上げてください。';return;}
  const b=$('exp'),st=JSON.parse(JSON.stringify(S)),fs=[],one=s=>s.replace(/[\r\n]+/g,' ');halt();b.disabled=true;$('prog').hidden=false;$('xmsg').textContent='';
  try{const f=$('x-icon').files[0];let ic=null;const art=ART;if(f||art)try{ic=await icon(f);}catch(e){throw Error('アイコン画像を読み込めませんでした。別の画像を選んでください。');}
-  const all=LANG[st.x.lang],banks=banksOf(st),total=all.reduce((a,k)=>a+LSET[k].length,0);let done=0;
+  const all=LANG[st.x.lang],banks=banksOf(st),V=variants(st),total=all.reduce((a,k)=>a+LSET[k].length,0)*V.length;let done=0;
   for(const B of banks){const nm=one(st.x.name)+B.sf,dir=safe(nm)+'/',ot=[],LS=B.l.flatMap(k=>LSET[k]),only=B.l.length===1&&B.l[0];
-   for(const m of LS){const r=render(m,st),n=m.en||m.zh||st.x.names==='roma'?m.r:m.k;fs.push([dir+n+'.wav',wav(r.x)],[dir+n+'_wav.frq',frq(r)]);ot.push(oto(n+'.wav',m,r));for(const k of m.al||[])ot.push(oto(n+'.wav',{k},r));
+   for(const v of V)for(const m of LS){const r=render(m,v.st,v.p?{f0:hz(st.g.midi+v.p)}:{}),n=(m.en||m.zh||st.x.names==='roma'?m.r:m.k)+v.s;fs.push([dir+n+'.wav',wav(r.x)],[dir+n+'_wav.frq',frq(r)]);ot.push(oto(n+'.wav',v.s?{k:m.k+v.s}:m,r));for(const k of m.al||[])ot.push(oto(n+'.wav',{k:k+v.s},r));
     if(done++%3===0){$('prog').value=done/total;b.textContent=`作成中 ${done}/${total}`;await new Promise(r=>setTimeout(r));}}
    fs.push([dir+'oto.ini',sjis(ot.join('\r\n')+'\r\n')]);
    fs.push([dir+'character.txt',sjis([`name=${nm}`,...(ic?['image=icon.bmp']:[]),...(st.x.author?[`author=${one(st.x.author)}`]:[]),...(st.x.web?[`web=${one(st.x.web)}`]:[])].join('\r\n')+'\r\n')]);
    if(ic)fs.push([dir+'icon.bmp',ic]);
-   if(art||only!=='ja'){const p=art&&'portrait.'+art.ext;if(art)fs.push([dir+p,new Uint8Array(await art.b.arrayBuffer())]);fs.push([dir+'character.yaml',new TextEncoder().encode(['name: '+JSON.stringify(nm),...(ic?['image: icon.bmp']:[]),...(art?['portrait: '+p,'portrait_opacity: 0.67']:[]),...(only==='en'?['default_phonemizer: OpenUtau.Plugin.Builtin.EnglishCpVPhonemizer']:only==='zh'?['default_phonemizer: OpenUtau.Plugin.Builtin.ChineseCVVMonophonePhonemizer']:[]),...(st.x.author?['author: '+JSON.stringify(one(st.x.author))]:[]),...(st.x.web?['web: '+JSON.stringify(one(st.x.web))]:[]),'text_file_encoding: shift_jis',''].join('\n'))]);}
+   if(st.ob.xp)fs.push([dir+'prefix.map',sjis(pmap(st.g.midi))]);if(art||only!=='ja'||V.length>1){const p=art&&'portrait.'+art.ext;if(art)fs.push([dir+p,new Uint8Array(await art.b.arrayBuffer())]);fs.push([dir+'character.yaml',new TextEncoder().encode(['name: '+JSON.stringify(nm),...(ic?['image: icon.bmp']:[]),...(art?['portrait: '+p,'portrait_opacity: 0.67']:[]),...(only==='en'?['default_phonemizer: OpenUtau.Plugin.Builtin.EnglishCpVPhonemizer']:only==='zh'?['default_phonemizer: OpenUtau.Plugin.Builtin.ChineseCVVMonophonePhonemizer']:[]),...(st.x.author?['author: '+JSON.stringify(one(st.x.author))]:[]),...(st.x.web?['web: '+JSON.stringify(one(st.x.web))]:[]),'text_file_encoding: shift_jis',...subY(V,st.g.midi),''].join('\n'))]);}
    fs.push([dir+'readme.txt',sjis(readme(st,B))]);fs.push([dir+termF(st),new TextEncoder().encode('\ufeff'+terms(st,B))]);}
   dl(zip(fs),safe(st.x.name)+'.zip','application/zip');$('xmsg').textContent=`${total}音を書き出しました。展開したフォルダ${banks.length>1?'（2つ）':''}をUTAUの voice フォルダに入れてください。`;
  }catch(e){$('xmsg').textContent=e.message||'書き出しに失敗しました。';}
  b.disabled=false;b.textContent='音源ZIPを書き出す';$('prog').hidden=true;};
-$('savej').onclick=async()=>dl([JSON.stringify(ART?{...S,img:await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(ART.b);})}:S)],safe(S.x.name)+'_設定.json','application/json');
+$('savej').onclick=async()=>dl([JSON.stringify(ART?{...S,snd:obUI.pack(),img:await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(ART.b);})}:{...S,snd:obUI.pack()})],safe(S.x.name)+'_設定.json','application/json');
 $('loadj').onclick=()=>$('jf').click();
-$('jf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j.g)throw 0;if(!j.hw)j.hw=S.hw;S=adopt(j);init();save();let m='設定を読み込みました。';if(typeof j.img==='string'){try{const p=/^data:(image\/(?:png|jpeg));base64,(.+)$/.exec(j.img),b=new Blob([Uint8Array.from(atob(p[2]),c=>c.charCodeAt(0))],{type:p[1]});await setArt(b,false);await keep(b);}catch(e){m+='キャラ画像だけ読み込めませんでした。';}}$('xmsg').textContent=m;}catch(_){$('xmsg').textContent='このアプリの設定ファイルではないようです。';}};
-$('allreset').onclick=()=>{if(confirm('全体・母音・子音・1音の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？')){const x=S.x,t=S.t,ag=S.agree,l=S.lyric,ml=S.mel,ic=S.ic,hw=S.hw;S=fresh();S.x=x;S.t=t;S.agree=ag;S.ic=ic;S.hw=hw;S.lyric=l;S.mel=ml;init();save();}};
+$('jf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!j.g)throw 0;if(!j.hw)j.hw=S.hw;S=adopt(j);await obUI.unpack(j.snd).catch(()=>{});init();save();let m='設定を読み込みました。';if(typeof j.img==='string'){try{const p=/^data:(image\/(?:png|jpeg));base64,(.+)$/.exec(j.img),b=new Blob([Uint8Array.from(atob(p[2]),c=>c.charCodeAt(0))],{type:p[1]});await setArt(b,false);await keep(b);}catch(e){m+='キャラ画像だけ読み込めませんでした。';}}$('xmsg').textContent=m;}catch(_){$('xmsg').textContent='このアプリの設定ファイルではないようです。';}};
+$('allreset').onclick=()=>{if(confirm(tr('全体・母音・子音・1音・物の声の調整をすべて初期値に戻します（手描きの線とキャラ画像は残ります）。よろしいですか？'))){const x=S.x,t=S.t,ag=S.agree,l=S.lyric,ml=S.mel,ic=S.ic,hw=S.hw;S=fresh();S.x=x;S.t=t;S.agree=ag;S.ic=ic;S.hw=hw;S.lyric=l;S.mel=ml;init();save();}};
 const LANG={ja:['ja'],en:['en'],zh:['zh'],both:['ja','en'],jazh:['ja','zh'],all:['ja','en','zh']},LSET={ja:MORA,en:EN,zh:ZH};
-const lnote=()=>{const l=LANG[S.x.lang];$('lnote').textContent=`全部で${l.reduce((a,k)=>a+LSET[k].length,0)}音。`+(l.includes('en')?'英語はOpenUtauで「EN C+V」を選ぶと、英単語をそのまま歌えます。':'')+(l.includes('zh')?'中国語は「ZH CVV」を選ぶと、漢字かピンインで歌えます。音が多いので、書き出しに時間がかかり、ZIPも大きめです。':'')+(l.length>2?'英語と中国語で同じ名前の音があるため、中国語は別フォルダの音源に分けます。':'');};
+const oxn=()=>{$('oxc').checked=!!S.ob.xc;$('oxp').checked=!!S.ob.xp;const n=LANG[S.x.lang].reduce((a,k)=>a+LSET[k].length,0)*(1+(S.ob.xc?3:0)+(S.ob.xp?2:0)),mb=Math.round(n*(S.g.len+.35)*.09);$('oxn').textContent=`ZIPの大きさは約${mb}MBです。`+(mb>150?'大きいので、スマホでは途中で止まることがあります。':'');};for(const k of['xc','xp'])$('o'+k).onchange=e=>{S.ob[k]=e.target.checked?1:0;oxn();rmP();save();};
+const lnote=()=>{oxn();const l=LANG[S.x.lang];$('lnote').textContent=`全部で${l.reduce((a,k)=>a+LSET[k].length,0)}音。`+(l.includes('en')?'英語はOpenUtauで「EN C+V」を選ぶと、英単語をそのまま歌えます。':'')+(l.includes('zh')?'中国語は「ZH CVV」を選ぶと、漢字かピンインで歌えます。音が多いので、書き出しに時間がかかり、ZIPも大きめです。':'')+(l.length>2?'英語と中国語で同じ名前の音があるため、中国語は別フォルダの音源に分けます。':'');};
 for(const k in X0)$('x-'+k).oninput=e=>{S.x[k]=e.target.value;lnote();if(k==='tmode'||k==='tr')tUI();rmP();save();};
 $('mel').replaceChildren(...Object.entries(MEL).map(([k,v])=>el('option',{value:k,textContent:v[0]})));
 $('abc').onchange=()=>{S.abc=$('abc').value;save();};
 $('mel').onchange=()=>{S.mel=$('mel').value;if(LY[S.mel]&&!own(S.lyric)){S.abc='auto';setLy(LY[S.mel]);}else{fullT();save();}};
-$('full').onclick=()=>{const v=S.lyric.trim();if(own(v)&&!confirm('今の歌詞を、この曲の歌詞に置き換えます。よろしいですか？'))return;S.abc='auto';setLy(LY[S.mel]);};
+$('full').onclick=()=>{const v=S.lyric.trim();if(own(v)&&!confirm(tr('今の歌詞を、この曲の歌詞に置き換えます。よろしいですか？')))return;S.abc='auto';setLy(LY[S.mel]);};
 $('play').onclick=song;$('lyric').oninput=e=>{S.lyric=e.target.value;fullT();save();};$('lyric').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.target.blur();if(node)halt();job=0;song();}};
-function init(){if(!LANG[S.x.lang])S.x.lang='ja';if(S.x.tmode!=='own')S.x.tmode='pick';if(S.x.tr!=='off')S.x.tr='on';if(!['kana','roma'].includes(S.x.names))S.x.names='kana';for(const k in X0)$('x-'+k).value=S.x[k];$('agree').checked=!!S.agree;lnote();$('mel').value=S.mel;$('lyric').value=S.lyric;fullT();uiAll();show(tab);last={x:render(BY['あ'],S,{end:.7}).x};drawArt();}
+/* ===== 物の声と個性：画面 ===== */
+const obUI=(()=>{
+const SL={src:['声のもと','のばす音の音色になります。鳴り続ける音が向いています。'],pop:['はじける子音','「か・た・ぱ」などになります。たたく音が向いています。'],hiss:['こすれる子音','「さ・し・は」などになります。シューという音が向いています。']};
+const play1=x=>out({x});let rec=null,vow='あ',stage=[],flowT,drag=-1,myB=[];
+const wave=(c,x,s)=>{if(!c.clientWidth)return;const[q,w,h]=fit(c);let m=0;for(const v of x)m=Math.max(m,Math.abs(v));m=m||1;q.fillStyle='#1f1f1f';for(let i=0;i<w;i++){const a=Math.floor(i/w*x.length),b=Math.floor((i+1)/w*x.length);let p=0;for(let k=a;k<b;k+=3)p=Math.max(p,Math.abs(x[k]));const y=Math.max(1,p/m*(h-8));q.fillRect(i,(h-y)/2,1,y);}q.fillStyle='#1f55c4';q.fillRect(Math.min(w-3,s/x.length*w),0,3,h);};
+const tip=(k,a)=>[a.tonal?`音程あり（約${Math.round(a.f0)}Hz）。`:'音程なしの雑音。',k==='src'?(a.tonal?(a.len<.12?'短い音ですが使えます。':'声のもとに向いています。'):'息っぽい声になります。「こすれる子音」のほうが向いています。'):k==='pop'?(a.len>.6?'長い音なので、出だしだけを使います。':'はじける子音に向いています。'):a.tonal&&a.harmonic?'音程が強いので、子音には聞こえにくいかもしれません。':a.len<.12?'短いので、くり返して使います。':'こすれる子音に向いています。'].join('');
+const showS=k=>{const s=slot(k),o=$('os-'+k);wave($('ov-'+k),s.x,s.a.start);$('ot-'+k).textContent=tip(k,s.a);o.lastElementChild.hidden=!OWN[k];o.value=S.ob[k]==='mine'&&!OWN[k]?OB0[k]:S.ob[k];};
+const card=k=>`<div class="oc"><b>${SL[k][0]}</b><p class="note">${SL[k][1]}</p><div class="chips"><select id="os-${k}" aria-label="使う音">${Object.keys(SMP).map(m=>`<option value="${m}">${'見本：'+m}</option>`).join('')}<option value="mine" hidden>自分の音</option></select><button type="button" id="or-${k}">録音する</button><label class="ofile"><span>ファイル</span><input type="file" id="of-${k}" accept="audio/*,video/*" aria-label="音声か動画のファイル"></label><button type="button" id="op-${k}">この音を聞く</button></div><canvas id="ov-${k}" role="img" aria-label="録音の波形。押した場所から使います"></canvas><p class="note">青い線の場所から使います。波形を押すと変えられます。</p><p class="note" id="ot-${k}" role="status"></p></div>`;
+const chg=(sound=1)=>{save();state();later();if(sound&&$('auto').checked)hearS();};
+function hearS(st){const q=parse($('lyric').value,S.abc).seq.filter(e=>e.k).slice(0,8);if(!q.length){one('あ');return;}out(sing(q,st||eff(S),'talk',115));}
+async function mine(k,x,sayT=1){let m=0;for(const v of x)m=Math.max(m,Math.abs(v));if(x.length<800||m<.003){$('ot-'+k).textContent='音が小さすぎるか、短すぎます。もう一度お願いします。';return;}OWN[k]=Float32Array.from(x.slice(0,SR*6),v=>v*.8/m);S.ob[k]='mine';S.ob[k+'At']=-1;showS(k);chg(sayT);try{await idb('readwrite',s=>s.put(OWN[k],'snd-'+k));}catch(e){$('omsg').textContent='この録音は、ブラウザに保存できませんでした。ページを閉じると消えます。';}}
+const decode=async b=>{const a=await b.arrayBuffer(),o=new(window.OfflineAudioContext||webkitOfflineAudioContext)(1,SR,SR),d=await new Promise((y,n)=>{const p=o.decodeAudioData(a,y,n);if(p)p.catch(()=>{});});const n=Math.min(d.length,SR*60),x=new Float32Array(n);for(let c=0;c<d.numberOfChannels;c++){const v=d.getChannelData(c);for(let i=0;i<n;i++)x[i]+=v[i]/d.numberOfChannels;}return x;};
+const stopRec=()=>{if(rec&&rec.m&&rec.m.state!=='inactive')rec.m.stop();},sess=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t;}catch(e){}};
+const NOMIC='ここではマイクが使えません。スマホのボイスメモや動画で録って「ファイル」から選んでください。';
+async function record(k){if(rec){stopRec();return;}halt();const b=$('or-'+k),t=$('ot-'+k);if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){t.textContent=NOMIC;return;}
+ rec={k};b.textContent='準備中';let s;sess('play-and-record');const end=()=>{s?.getTracks().forEach(q=>q.stop());rec=null;b.textContent='録音する';b.classList.remove('orec');sess('auto');};
+ try{s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const m=new MediaRecorder(s),L=[];rec.m=m;m.ondataavailable=e=>e.data.size&&L.push(e.data);
+  m.onstop=async()=>{clearTimeout(rec&&rec.t);end();try{await mine(k,await decode(new Blob(L,{type:m.mimeType})));}catch(e){t.textContent='録音を読み取れませんでした。もう一度お願いします。';}};
+  m.start();b.textContent='録音中…押すと終わり';b.classList.add('orec');t.textContent='物の音を鳴らしてください。4秒で自動的に止まります。';rec.t=setTimeout(stopRec,4000);
+ }catch(e){end();t.textContent=e.name==='NotFoundError'?'マイクが見つかりません。':NOMIC;}}
+for(const k in SL){$('oc-'+k).innerHTML=card(k);$('os-'+k).onchange=e=>{S.ob[k]=e.target.value;S.ob[k+'At']=-1;showS(k);chg();};$('op-'+k).onclick=()=>play1(slot(k).x);$('or-'+k).onclick=()=>record(k);
+ $('of-'+k).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('ot-'+k).textContent='読み込み中';try{await mine(k,await decode(f));}catch(x){$('ot-'+k).textContent='このファイルは音として読めませんでした。別の形式で試してください。';}};
+ $('ov-'+k).onclick=e=>{const b=e.target.getBoundingClientRect(),x=slot(k).x;S.ob[k+'At']=Math.max(0,Math.min(x.length-1500,Math.round((e.clientX-b.left)/b.width*x.length)));showS(k);chg();};}
+/* 図 */
+const AX=6500,fx=(f,w)=>f/AX*w,grid=(q,w,h)=>{q.font='12px sans-serif';q.textAlign='center';for(let f=1000;f<AX;f+=1000){q.fillStyle='rgba(0,0,0,.08)';q.fillRect(fx(f,w),0,1,h);q.fillStyle='#5e5e5e';if(f%2000===0)q.fillText(f+'Hz',fx(f,w),h-5);}};
+function drawF(){const c=$('ofc');if(!c.clientWidth)return;const[q,w,h]=fit(c),P=fingerNow(S.ob);grid(q,w,h);const Y=v=>h*.45-v/20*h*.4;q.fillStyle='rgba(0,0,0,.18)';q.fillRect(0,Y(0),w,1);q.beginPath();q.moveTo(0,Y(0));for(let x=0;x<=w;x++){let g=1;for(const p of P)g*=peakG(Math.max(20,x/w*AX),p[0],p[1],p[2]);q.lineTo(x,Y(20*Math.log10(g)));}q.lineTo(w,Y(0));q.fillStyle='rgba(92,192,224,.45)';q.fill();q.strokeStyle='#2f707e';q.lineWidth=2;q.stroke();}
+const FOOT=()=>{const f=VOW[BY[vow].v],s=S.g.formant,u=S.ob.up,r=[f[0]*s,f[1]*s,f[2]*s*u[0],3600*s*u[1],4600*s*u[2]];r[2]=Math.max(r[2],r[1]+160);r[3]=Math.max(r[3],r[2]+160);r[4]=Math.max(r[4],r[3]+160);return r;},exF=()=>S.ob.ex.follow?FOOT()[1]*S.ob.ex.follow:S.ob.ex.f;
+function drawB(){const c=$('obc');if(!c.clientWidth)return;const[q,w,h]=fit(c),F=FOOT(),ex=S.ob.ex,Bw=[80,100,140,220,300];grid(q,w,h);const L=f=>20*Math.log10(env(f,F,Bw,S.g,0)*(ex.g?peakG(f,exF(),ex.q||6,ex.g):1)*Math.pow(300/Math.max(f,300),.35)+1e-6),Y=v=>Math.min(h-14,Math.max(14,h*.5-v/70*h*.6));
+ q.beginPath();q.moveTo(0,h);for(let x=0;x<=w;x++)q.lineTo(x,Y(L(Math.max(60,x/w*AX))));q.lineTo(w,h);q.fillStyle='rgba(92,192,224,.4)';q.fill();q.strokeStyle='#2f707e';q.lineWidth=2;q.stroke();
+ const pt=(f,t,c,y)=>{const x=fx(Math.min(f,AX-160),w);y=y??Y(L(f));q.beginPath();q.arc(x,y,12,0,7);q.fillStyle=c;q.fill();q.fillStyle='#fff';q.font='bold 13px sans-serif';q.textAlign='center';q.fillText(t,x,y+5);return[x,y];};
+ pt(F[0],'1','#706c6e');pt(F[1],'2','#706c6e');for(let k=2;k<5;k++)pt(F[k],String(k+1),'#1f1f1f');const[x,y]=pt(exF(),'+','#1f55c4',ex.g?undefined:h-32);q.beginPath();q.arc(x,y,15,0,7);q.strokeStyle='#1f55c4';q.lineWidth=2;q.stroke();
+ $('obt').textContent=`「${vow}」の響きです。灰色の1・2は母音を決める山なので動きません。黒い3・4・5と、青い＋（足した山）を動かせます。`+(ex.follow?'いまの＋は、2番目の山を追いかけて動きます。':'');}
+const zoom=(id,x,s)=>{const[q,w,h]=fit($(id)),n=SR*.015;let m=1e-6;for(let i=0;i<n;i++)m=Math.max(m,Math.abs(x[s+i|0]||0));q.strokeStyle='rgba(0,0,0,.15)';q.beginPath();q.moveTo(0,h/2);q.lineTo(w,h/2);q.stroke();q.strokeStyle='#1f1f1f';q.lineWidth=1.8;q.lineJoin='round';q.beginPath();for(let i=0;i<=w*2;i++){const p=s+i/(w*2)*n,k=Math.floor(p),a=x[k]||0;q.lineTo(i/2,h/2-(a+((x[k+1]||0)-a)*(p-k))/m*h*.42);}q.stroke();};
+const spec=(id,x,s,F)=>{const[q,w,h]=fit($(id)),n=4096,a=new Float64Array(n),b=new Float64Array(n);for(let i=0;i<n;i++)a[i]=(x[s+i|0]||0)*(.5-.5*Math.cos(2*Math.PI*i/n));fft(a,b);const N=Math.floor(5000/SR*n),d=Array.from({length:N},(_,i)=>10*Math.log10(a[i]*a[i]+b[i]*b[i]+1e-12)),M=Math.max(...d);
+ if(F)F.forEach(f=>{q.fillStyle='rgba(92,192,224,.45)';q.fillRect(f/5000*w-w*.035,0,w*.07,h);});q.fillStyle='#2f707e';q.beginPath();q.moveTo(0,h);for(let i=0;i<w;i++){let v=-99;for(let k=Math.floor(i/w*N);k<=Math.min(N-1,Math.floor((i+1)/w*N));k++)v=Math.max(v,d[k]-M);q.lineTo(i,h-Math.max(0,(v+55)/55)*(h-6));}q.lineTo(w,h);q.fill();};
+function flow(){drawF();drawB();if(tab!=='obj'||!S.ob.on||!$('oflow').open)return;const st=eff(S),m=BY[vow],tap={},r=render(m,st,{tap,end:1.1}),f0=hz(st.g.midi),src=slot('src');let s1=tap.src;
+ if(!s1){const q=handH(st.hw),N=Math.round(.9*SR);s1=new Float32Array(N);for(let k=1;k<=q.M&&k*f0<16000;k++){const w=2*Math.PI*k*f0/SR,A=st.g.saw/k+q.s[k]*st.g.hand,B=q.c[k]*st.g.hand;for(let i=0;i<N;i++)s1[i]+=A*Math.sin(w*i)+B*Math.cos(w*i);}}
+ let p=0;for(const v of s1)p=Math.max(p,Math.abs(v));s1=s1.map((v,i)=>v/(p||1)*.6*Math.min(1,i/400,(s1.length-i)/800));stage=[src.x,s1,r.x];
+ const k=Math.ceil(.3*f0)/f0*SR,F=VOW[m.v].map(f=>f*st.g.formant);zoom('ow0',src.x,src.a.start+300);spec('oq0',src.x,src.a.start);zoom('ow1',s1,k);spec('oq1',s1,k);zoom('ow2',r.x,k);spec('oq2',r.x,k,F);
+ $('ox1').textContent=S.ob.way==='b'?`録音を1秒に${Math.round(f0)}回の速さで刻むので、声の高さが生まれます。`:`取り出した1周期分の波を、1秒に${Math.round(f0)}回くり返します。`;$('ox2').textContent=`水色の帯の高さだけを強めると「${vow}」になります。帯の場所が変わると、別の母音になります。`;}
+const later=()=>{clearTimeout(flowT);flowT=setTimeout(flow,120);};
+/* 今の状態を見出しと部品に反映 */
+const SLD=(id,k,n,h,a,b)=>$(id).replaceChildren(slider([k,n,h,a,b,.01,pc],()=>S.ob[k],v=>{S.ob[k]=v;state();later();},OB0[k]));
+function state(){const o=S.ob;$('oset').hidden=!o.on;$('obw').hidden=!o.bon;$('oc2').hidden=o.cons!=='obj';$('oe1').textContent={none:'',human:'人ののど',obj:'物の体'}[o.fm];$('oe2').textContent=o.pulse?pc(o.pulse):'';$('oe3').textContent=o.color!=='ふつう'?o.color:o.reg?'高さで変わる':'';$('oe4').textContent=o.bon?(o.bn||'自分で調整'):'';$('oe5').textContent={now:'',soft:'なじませる',obj:'物の音にする'}[o.cons];$('oe6').textContent=o.fill?pc(o.fill):'';}
+const setB=(b,n)=>{S.ob.up=[...b.up];S.ob.ex={f:b.ex.f,g:b.ex.g,q:b.ex.q||6,follow:b.ex.follow||0};S.ob.bn=n;};
+function uiB(){chips('obp',Object.keys(BODY).map(k=>[k,k]),S.ob.bn,k=>{setB(BODY[k],k);uiB();chg();});
+ const u=(i,n)=>slider(['u'+i,n,'',.5,1.7,.01,pc],()=>S.ob.up[i],v=>{S.ob.up[i]=v;S.ob.bn='';mk();},1),mk=()=>{state();drawB();document.querySelectorAll('#obp button,#obmy [aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',false));};
+ $('obs').replaceChildren(u(0,'3番目の山'),u(1,'4番目の山'),u(2,'5番目の山'),slider(['xf','足した山の高さ','',500,6500,10,v=>Math.round(v)+'Hz'],exF,v=>{S.ob.ex.f=v;S.ob.ex.follow=0;S.ob.bn='';mk();},2000),slider(['xg','足した山の強さ','',0,24,.5,v=>Math.round(v)+'dB'],()=>S.ob.ex.g,v=>{S.ob.ex.g=v;S.ob.bn='';mk();},0));
+ $('obmy').replaceChildren(...myB.flatMap((m,i)=>{const n='自分の形'+m.n,a=el('button',{type:'button',textContent:n,onclick:()=>{setB(m.b,n);uiB();chg();}}),x=el('button',{type:'button',textContent:'×',onclick:()=>{myB.splice(i,1);keepB();uiB();$('obmsg').textContent=n+'を消しました。';}});a.setAttribute('aria-pressed',S.ob.bn===n);x.setAttribute('aria-label',n+'を消す');return[el('span',{className:'chips',style:'gap:0'},a,x)];}));state();drawB();}
+const BK='utau-body-v1',keepB=()=>{try{localStorage.setItem(BK,JSON.stringify(myB));return true;}catch(e){return false;}};
+try{const j=JSON.parse(localStorage.getItem(BK)||'[]');if(Array.isArray(j))myB=j.map(m=>({n:m&&m.n,b:bodyOk(m&&m.b)})).filter(m=>Number.isInteger(m.n)&&m.b).slice(0,8);}catch(e){}
+$('obsave').onclick=()=>{if(myB.length>=8){$('obmsg').textContent='保存できるのは8つまでです。どれかを消してください。';return;}const n=Math.max(0,...myB.map(m=>m.n))+1;myB.push({n,b:bodyOk(S.ob)});S.ob.bn='自分の形'+n;const ok=keepB();save();uiB();$('obmsg').textContent=S.ob.bn+(ok?'として保存しました。':'として残しました。ここでは、ページを閉じると消えます。');};
+$('obrnd').onclick=()=>{const u=(a,b)=>a+(b-a)*Math.random(),k=u(.7,1.4);setB({up:[0,0,0].map(()=>Math.min(1.7,Math.max(.5,k*u(.85,1.18)))),ex:Math.random()<.35?{f:3300,g:Math.round(u(10,20)),q:7,follow:u(1.4,1.9)}:{f:Math.round(u(1700,6000)),g:Math.random()<.25?0:Math.round(u(8,20)),q:u(4,9)}},'');uiB();chg();};
+{const c=$('obc'),pos=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)/b.width*AX,(e.clientY-b.top)/b.height,b.width];};
+ c.onpointerdown=e=>{const[f,y,w]=pos(e),F=FOOT(),d=[F[2],F[3],F[4],exF()].map(v=>Math.abs(Math.min(v,AX-160)-f)/AX*w);if(S.ob.ex.g===0&&y<.7)d[3]+=30;const k=d.indexOf(Math.min(...d));if(d[k]>40)return;drag=k;c.setPointerCapture(e.pointerId);e.preventDefault();};
+ c.onpointermove=e=>{if(drag<0)return;const[f,y]=pos(e),s=S.g.formant,b=[VOW[BY[vow].v][2]*s,3600*s,4600*s],x=S.ob.ex;if(drag<3)S.ob.up[drag]=Math.min(1.7,Math.max(.5,f/b[drag]));else{x.f=Math.min(6500,Math.max(500,f));x.follow=0;x.g=Math.round(Math.min(24,Math.max(0,(.92-y)*30)));}S.ob.bn='';uiB();};
+ c.onpointerup=c.onpointercancel=()=>{if(drag>=0){drag=-1;chg();}};}
+const WT={a:'録音から音色だけを取り出し、きれいな声にします。言葉が聞き取りやすい作り方です。',b:'録音そのものを声の高さに合わせて刻み、口の響きを通します。物がしゃべっている感じが強くなります。'};
+$('oon').onchange=e=>{const o=S.ob;o.on=e.target.checked?1:0;if(o.on&&!o.seen){o.seen=1;if(o.cons==='now')o.cons='soft';if(!o.fill)o.fill=.3;$('omsg').textContent='';}ui();chg();};
+$('oreg').onchange=e=>{S.ob.reg=e.target.checked?1:0;chg();};$('obon').onchange=e=>{S.ob.bon=e.target.checked?1:0;uiB();chg();};$('ocmp').onclick=()=>hearS({...S,ob:null});
+$('oall').onclick=()=>{const p=parse($('lyric').value,S.abc).seq.slice(0,30);if(!p.some(q=>q.k)){$('omsg').textContent='歌詞をかな・英語・ピンインで入れてください。';return;}$('omsg').textContent='やさしい・ふつう・強い・がなりの順に鳴ります。';ctx();setTimeout(()=>{const L=['やさしい','ふつう','強い','がなり'].map(n=>sing(p,eff({...S,ob:{...S.ob,color:n}}),'talk',120).x),o=new Float32Array(L.reduce((a,x)=>a+x.length,0));let k=0;for(const x of L){o.set(x,k);k+=x.length;}play1(o);},30);};
+document.querySelectorAll('#oflow [data-h]').forEach(b=>b.onclick=()=>{if(stage.length)play1(stage[+b.dataset.h]);});
+document.querySelectorAll('#p-obj details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){if(d.id==='od5'&&S.ob.cons==='obj'){showS('pop');showS('hiss');}flow();}}));
+const FT={none:'指紋はありません。もとの声と同じ響きです。',obj:'「声のもと」の音で特に強く響く高さを、のどの代わりに使っています。',human:'上にふくらむ所が山、下にへこむ所が谷です。気に入るまで作り直せます。'};
+function ui(){const o=S.ob;$('oon').checked=!!o.on;$('oreg').checked=!!o.reg;$('obon').checked=!!o.bon;state();
+ if(o.on)showS('src');chips('oway',[['b','録音をしゃべらせる'],['a','音色を写す']],o.way,k=>{o.way=k;ui();chg();});$('owt').textContent=WT[o.way];SLD('osl','amt','物らしさ','',0,1);
+ chips('ovw',[...'あいうえお'].map(v=>[v,v]),vow,k=>{vow=k;ui();flow();if(stage.length)play1(stage[2]);});
+ chips('ofm',[['none','なし'],['human','人ののど'],['obj','物の体'],['new','指紋を作り直す']],o.fm,k=>{if(k==='new'){o.fm='human';o.seed=1+Math.floor(Math.random()*999999);}else o.fm=k;ui();chg();});SLD('ofk','fk','指紋の濃さ','',0,1.5);$('oft').textContent=FT[o.fm];
+ SLD('opu','pulse','息の脈','',0,1);chips('ocl',Object.keys(COLOR).map(k=>[k,k]),o.color,k=>{o.color=k;ui();chg();});
+ chips('ocm',[['now','はっきり'],['soft','なじませる'],['obj','物の音にする']],o.cons,k=>{o.cons=k;ui();chg();});if(o.cons==='obj'){showS('pop');showS('hiss');}SLD('ocs','camt','子音の物らしさ','',0,1);SLD('ofl','fill','補う量','',0,1);uiB();later();}
+/* 録音の保存と読み込み。設定ファイルには16bitで入れる */
+const load=()=>Promise.all(Object.keys(SL).map(k=>idb('readonly',s=>s.get('snd-'+k)).then(x=>{if(x instanceof Float32Array&&x.length>=800)OWN[k]=x;}).catch(()=>{})));
+const pack=()=>{const o={};for(const k in OWN)if(S.ob[k]==='mine'){const b=new Uint8Array(Int16Array.from(OWN[k],v=>Math.max(-1,Math.min(1,v))*32767).buffer);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));o[k]=btoa(s);}return o;};
+const unpack=async j=>{for(const k in SL)if(j&&typeof j[k]==='string'){const b=Uint8Array.from(atob(j[k]),c=>c.charCodeAt(0));if(b.length<1600||b.length%2)continue;OWN[k]=Float32Array.from(new Int16Array(b.buffer),v=>v/32767).slice(0,SR*6);await idb('readwrite',s=>s.put(OWN[k],'snd-'+k)).catch(()=>{});}};
+return{ui,flow,load,pack,unpack};})();
+/* 強さ別・高さ別の書き出し。別名の後ろに記号を付け、OpenUtauの声色と音域として登録する */
+const XC={やさしい:'_soft',ふつう:'_normal',強い:'_power',がなり:'_growl'};
+function variants(st){const o=st.ob,L=[{s:'',c:'',st:eff(st)}];if(o.xc)for(const c of['やさしい','ふつう','強い','がなり'])if(c!==o.color)L.push({s:XC[c],c,st:eff({...st,ob:{...o,color:c}})});
+ if(o.xp){const h={...st,ob:{...o,reg:1}};L.push({s:'_L',c:'',p:-6,st:eff(h)},{s:'_H',c:'',p:6,st:eff(h)});}return L;}
+const tone=(v,m)=>v.c||!v.p&&!S.ob.xp?'C1-B7':v.p<0?`C1-${NOTE(m-4)}`:v.p>0?`${NOTE(m+4)}-B7`:`${NOTE(m-3)}-${NOTE(m+3)}`;
+const subY=(V,m)=>V.length<2?[]:['subbanks:',...V.flatMap(v=>[`- color: "${v.c}"`,'  prefix: ""',`  suffix: "${v.s}"`,'  tone_ranges:','  - '+tone(v,m)])];
+const pmap=m=>Array.from({length:84},(_,i)=>107-i).map(n=>`${NOTE(n)}\t\t${n<=m-4?'_L':n>=m+4?'_H':''}`).join('\r\n')+'\r\n';
+/* ===== 声の仕組み（スライド） ===== */
+{
+const INK='#1f1f1f',T='#2f707e',R='#1f55c4',G='#8b8688',AX=6500,BW=[80,100,140,220,300];
+const base=(o={})=>({g:{...G0,midi:57,blend:1,fill:.2,...o},v:{},c:{},o:{},hw:[...HW0],abc:'auto'});
+const FM=(v,b)=>{const u=b?b.up:[1,1,1],s=1.12,f=VOW[v];return[f[0]*s,f[1]*s,f[2]*s*u[0],3600*s*u[1],4600*s*u[2]];};
+const dB=(f,F,P=[])=>20*Math.log10(env(f,F,BW,G0,0)*Math.pow(300/Math.max(f,300),.35)*P.reduce((a,p)=>a*peakG(f,p[0],p[1],p[2]),1)+1e-6);
+const grid=(q,w,h)=>{q.font='12px sans-serif';q.textAlign='center';for(let f=1000;f<AX;f+=1000){q.fillStyle='rgba(0,0,0,.09)';q.fillRect(f/AX*w,0,1,h);if(f%2000===0){q.fillStyle='#5e5e5e';q.fillText(f+'Hz',f/AX*w,h-5);}}};
+const curve=(q,w,h,Y,F,P,col,lw,dash,fill)=>{q.beginPath();for(let x=0;x<=w;x++){const y=Math.min(h,Y(dB(Math.max(70,x/w*AX),F,P)));x?q.lineTo(x,y):q.moveTo(x,y);}q.setLineDash(dash||[]);q.strokeStyle=col;q.lineWidth=lw;q.stroke();q.setLineDash([]);if(fill){q.lineTo(w,h);q.lineTo(0,h);q.fillStyle=fill;q.fill();}};
+const dot=(q,x,y,t,c)=>{q.beginPath();q.arc(x,y,12,0,7);q.fillStyle=c;q.fill();q.fillStyle='#fff';q.font='bold 14px sans-serif';q.textAlign='center';q.fillText(t,x,y+5);};
+const say=(q,t,x,y,c=INK,b)=>{q.fillStyle=c;q.font=(b?'bold ':'')+'14px sans-serif';q.textAlign='left';q.fillText(typeof t==='string'?tr(t):t,x,y);};
+const FA=fingerOf(1,1);let _g;const gl=()=>_g||(_g=(x=>({x,a:analyse(x)}))(SMP['グラス']()));
+const Yc=h=>v=>h*.55-v/45*h*.5;
+const bars=(q,x0,W,h,g)=>{for(let k=1;k*220<5600;k++){const f=k*220,v=g(f,k);q.fillStyle=T;const H=Math.max(1,v*(h-34));q.fillRect(x0+f/5600*W-2,h-10-H,4,H);}};
+const one=(k,st,d=1.1)=>render(BY[k],st,{end:d}).x,sg=(st,t='あいうえお こえが かわる')=>sing(parse(t,'auto').seq,st,'talk',120).x,low=p=>base({midi:50,breath:.22,pulse:p}),co=n=>{const s=base();s.g=colorOf({...s.g,pulse:.8},n);return s;};
+const SD=[
+ {t:'声は2段階でできる',p:['まず、声帯が「ブー」という音を出します。低い音から高い音まで、たくさんの成分が入っています。','それがのどと口を通ると、一部の高さだけが強く響いて「あ」になります。'],
+  f:(q,w,h)=>{const W=w/2-14,F=FM('a');bars(q,4,W,h,(f,k)=>.95/Math.pow(k,.32));bars(q,w/2+10,W,h,f=>Math.max(.02,(dB(f,F)+38)/62));say(q,'声帯の音',8,18,INK,1);say(q,'のどと口を通した音',w/2+8,18,INK,1);q.fillStyle=G;q.beginPath();q.moveTo(w/2-7,h/2-9);q.lineTo(w/2+6,h/2);q.lineTo(w/2-7,h/2+9);q.fill();},b:[['声帯の音',()=>one('あ',base({clarity:0,breath:0,fill:0}))],['「あ」',()=>one('あ',base())]]},
+ {t:'響きの山がフォルマント',p:['強く響く場所を「フォルマント」と呼びます。このソフトでは5つ使っています。','1番目と2番目の場所で「あ」「い」などの母音が決まります。3番目から上は、声の感じに関わります。'],
+  f:(q,w,h)=>{const Y=Yc(h);grid(q,w,h);curve(q,w,h,Y,FM('i'),[],R,2,[5,4]);curve(q,w,h,Y,FM('a'),[],INK,2.5);FM('a').forEach((f,i)=>dot(q,f/AX*w,Math.min(h-28,Y(dB(f,FM('a')))),i+1,i<2?T:INK));say(q,'実線：あ',w-150,20);say(q,'点線：い',w-78,20,R);},b:[['「あ」',()=>one('あ',base())],['「い」',()=>one('い',base())]]},
+ {t:'物の音を声のもとにする',p:['声帯の「ブー」を、物の音に取りかえます。グラスの音は成分が少ないので、声の高さと同じ速さで細かく刻んで、成分を増やします。','「録音をしゃべらせる」は録音そのものを刻みます。「音色を写す」は、成分の割合だけを写し取ります。'],
+  f:(q,w,h)=>{const W=w/2-14;for(const[f,a]of[[1180,1],[2790,.75],[4930,.55]]){q.fillStyle=T;q.fillRect(4+f/5600*W-2,h-10-a*(h-40),4,a*(h-40));}bars(q,w/2+10,W,h,f=>.3+.62*Math.max(...[1180,2790,4930].map(c=>Math.exp(-Math.pow((f-c)/420,2)))));say(q,'グラスの音',8,18,INK,1);say(q,'刻んだ後',w/2+8,18,INK,1);q.fillStyle=G;q.beginPath();q.moveTo(w/2-7,h/2-9);q.lineTo(w/2+6,h/2);q.lineTo(w/2-7,h/2+9);q.fill();},b:[['グラスの音',()=>gl().x],['しゃべらせる',()=>sg(talkSt(base({midi:60}),gl(),null,null,.85,0))],['音色を写す',()=>sg(objSt(base({midi:60}),gl(),null,null,.8,0))]]},
+ {t:'のどの指紋は、動かない',p:['のどの奥の形は、何を言っていてもほとんど変わらず、人によって違います。だから「その子らしさ」になります。','水色の所が指紋です。「あ」でも「い」でも、同じ場所が持ち上がったり、へこんだりします。'],
+  f:(q,w,h)=>{grid(q,w,h);for(const p of[FA[3],FA[4]]){q.fillStyle='rgba(92,192,224,.35)';q.fillRect((p[0]-350)/AX*w,0,700/AX*w,h-20);}['a','i'].forEach((v,i)=>{const Y=d=>h*(.32+i*.44)-d/45*h*.24;curve(q,w,h,Y,FM(v),[],G,1.5,[4,4]);curve(q,w,h,Y,FM(v),FA,INK,2.5);say(q,i?'い':'あ',8,h*(.12+i*.44),INK,1);});},b:[['指紋なし',()=>sg(base())],['指紋あり',()=>sg({...base(),finger:fingerOf(4,1.3)})]]},
+ {t:'息は、声と一緒に脈打つ',p:['声には「サー」という息も混ざっています。人の息は一定ではなく、声帯が開くと増え、閉じると減ります。','息の強弱を声帯に合わせると、別々に鳴っている感じが減り、声の一部になります。'],
+  f:(q,w,h)=>{const rn=rng(3);for(let r=0;r<2;r++){const y0=h*(.32+r*.47);q.strokeStyle=T;q.lineWidth=1;q.beginPath();for(let x=0;x<w;x++){const m=(r?breathP(x/w*5,1)/2.6:.38)*h*.15*(.55+.45*rn());q.moveTo(x,y0-m);q.lineTo(x,y0+m);}q.stroke();q.strokeStyle=G;q.lineWidth=2;q.beginPath();for(let x=0;x<=w;x++){const c=x/w*5%1,g=c>.25&&c<.95?Math.sin((c-.25)/.7*Math.PI)**1.3:0,y=y0-h*.02-g*h*.15;x?q.lineTo(x,y):q.moveTo(x,y);}q.stroke();say(q,r?'脈打つ息':'一定の息',6,y0-h*.2,INK,1);}},b:[['一定の息',()=>one('あ',low(0),1.6)],['脈打つ息',()=>one('あ',low(1),1.6)]]},
+ {t:'強い声は、音量だけが違うのではない',p:['強く歌うと、高い成分の割合が増えます。やさしい声は高い成分が減ります。だから、音量だけ変えても表情は変わりません。','高い音を歌うときは、1番目の山も声の高さを追いかけます。'],
+  f:(q,w,h)=>{const W=w/2-14;bars(q,4,W,h,(f,k)=>.95/Math.pow(k,.85));bars(q,w/2+10,W,h,(f,k)=>.95/Math.pow(k,.28));say(q,'やさしい声のもと',8,18,INK,1);say(q,'強い声のもと',w/2+8,18,INK,1);},b:['やさしい','ふつう','強い','がなり'].map(n=>[n,()=>sg(co(n))])},
+ {t:'人にはない体を作る',p:['人の体なら、大きいほど山は全部まとめて低くなります。ここでは3〜5番目だけを動かせます。','母音を決める1・2番目は動かないので、言葉は聞き取れるまま、ありえない体の声になります。'],
+  f:(q,w,h)=>{const N=['人間','巨人','小人','鋭い'],X0=54,W=w-X0-16,H=(h-22)/4;for(let f=2000;f<=8000;f+=2000){const x=X0+f/8200*W;q.fillStyle='rgba(0,0,0,.09)';q.fillRect(x,0,1,h-18);q.fillStyle='#5e5e5e';q.font='12px sans-serif';q.textAlign='center';q.fillText(f,x,h-4);}N.forEach((n,i)=>{const y=H*(i+.5);say(q,n,6,y+5);FM('a',BODY[n]).forEach((f,k)=>dot(q,X0+f/8200*W,y,k+1,k<2?G:INK));});},b:['人間','巨人','小人','鋭い'].map(n=>[n,()=>sg({...base(),body:BODY[n]})])},
+ {t:'足した山と「2つの口」',p:['「＋」は、人にはない6つ目の山です。ふつうは、どの母音でも同じ場所に置かれます。','「2つの口」では、2番目の山の1.6倍の高さを追いかけます。図は「お・い・あ」と言ったときの動きです。もう1つの口が、一緒にしゃべっているように動きます。'],
+  f:(q,w,h)=>{const V=['o','i','a'],f2=V.map(v=>FM(v)[1]),L=40,Y=f=>h-26-f/4600*(h-44),X=u=>L+u*(w-L-14),at=u=>{const z=u*3,k=Math.min(2,Math.floor(z)),r=z-k,n=Math.min(2,k+1),m=r<.7?0:(r-.7)/.3,e=m*m*(3-2*m);return f2[k]+(f2[n]-f2[k])*(k===2?0:e);};for(let f=1000;f<=4000;f+=1000){q.fillStyle='rgba(0,0,0,.09)';q.fillRect(L,Y(f),w-L-14,1);say(q,f,3,Y(f)+4,'#5e5e5e');}for(const[m,c]of[[1,INK],[1.6,R]]){q.strokeStyle=c;q.lineWidth=4;q.beginPath();for(let i=0;i<=200;i++){const x=X(i/200),y=Y(at(i/200)*m);i?q.lineTo(x,y):q.moveTo(x,y);}q.stroke();}['お','い','あ'].forEach((t,i)=>say(q,t,X((i+.32)/3),h-6,INK,1));say(q,'2番目',X(.72),Y(at(.95))+20,INK,1);say(q,'足した山',X(.72),Y(at(.95)*1.6)-10,R,1);},b:[['足さない',()=>sg(base(),'おいあ おいあ')],['2つの口',()=>sg({...base(),body:BODY['2つの口']},'おいあ おいあ')],['動かない＋',()=>sg({...base(),body:{up:[1,1,1],ex:{f:2200,g:18,q:7}}},'おいあ おいあ')]]},
+ {t:'まとめ：動くものと、動かないもの',p:['計算の順番は、声のもと → 5つの山 → 息と子音 → 指紋と足した山、です。最後の2つは子音にもかかるので、全部の音が同じ体から出たように聞こえるはずです。'],
+  h:'<table><tr><th>何</th><th>母音で</th><th>伝わるもの</th></tr><tr><td>1〜3番目の山</td><td>動く</td><td>何を言っているか</td></tr><tr><td>4・5番目の山</td><td>動かない</td><td>声の感じ、体の大きさ</td></tr><tr><td>のどの指紋</td><td>動かない</td><td>誰の声か</td></tr><tr><td>足した山</td><td>動かない</td><td>人ではない響き</td></tr><tr><td>2つの口</td><td>動く</td><td>人ではない動き</td></tr></table>',b:[['全部のせて聞く',()=>sg({...talkSt({...base({midi:60,reg:1,pulse:.8,breath:.08})},gl(),null,null,.8,0),finger:bodyOf(gl(),1),body:BODY['2つの口']})]]}];
+const tk=$('htr');let cur=0,lock=0;
+tk.innerHTML=SD.map((s,i)=>`<section class="sd" aria-label="${i+1}枚目"><div><h3>${s.t}</h3>${s.f?`<canvas id="hc${i}" role="img" aria-label="${s.t}の図"></canvas>`:s.h}<div class="chips" style="margin:0 0 14px">${s.b.map((b,j)=>`<button data-s="${i}-${j}">${b[0]}</button>`).join('')}</div>${s.p.map(p=>`<p>${p}</p>`).join('')}</div></section>`).join('');
+tk.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.s.split('-');out({x:SD[i].b[j][1]()});});
+const mark=()=>{$('hpg').textContent=`${cur+1} / ${SD.length}`;$('hpv').style.visibility=cur?'visible':'hidden';$('hnx').textContent=cur===SD.length-1?'おわり':'次へ';},draw=()=>SD.forEach((s,i)=>{if(s.f)s.f(...fit($('hc'+i)));});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,to=(i,now)=>{cur=Math.max(0,Math.min(SD.length-1,i));lock=Date.now()+650;tk.scrollTo({left:cur*tk.clientWidth,behavior:now||calm?'instant':'smooth'});mark();};
+const open=i=>{$('hp').showModal();draw();to(i,1);tk.focus({preventScroll:true});},shut=()=>{halt();$('hp').close();};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>open(+b.dataset.q));$('hx').onclick=shut;$('hp').oncancel=()=>halt();$('hpv').onclick=()=>to(cur-1);$('hnx').onclick=()=>cur===SD.length-1?shut():to(cur+1);
+let st;tk.onscroll=()=>{clearTimeout(st);const f=()=>{if(Date.now()<lock){st=setTimeout(f,120);return;}cur=Math.round(tk.scrollLeft/tk.clientWidth);mark();};st=setTimeout(f,90);};
+$('hp').onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();to(cur+1);}if(e.key==='ArrowLeft'){e.preventDefault();to(cur-1);}};
+window.drawHelp=()=>{if($('hp').open)draw();};addEventListener('resize',()=>{if($('hp').open){draw();to(cur,1);}});
+}
+function init(){if(!LANG[S.x.lang])S.x.lang='ja';if(S.x.tmode!=='own')S.x.tmode='pick';if(S.x.tr!=='off')S.x.tr='on';if(!['kana','roma'].includes(S.x.names))S.x.names='kana';for(const k in X0)$('x-'+k).value=S.x[k];$('agree').checked=!!S.agree;lnote();$('mel').value=S.mel;$('lyric').value=S.lyric;fullT();uiAll();show(tab);last={x:render(BY['あ'],eff(S),{end:.7}).x};drawArt();}
 try{const j=localStorage.getItem(KEY);if(j)S=adopt(JSON.parse(j));}catch(e){}
-init();idb('readonly',s=>s.get('art')).then(r=>r&&setArt(new Blob([r.a],{type:r.t}),false)).then(()=>{if(tab==='chr')uiChr();}).catch(()=>{});addEventListener('resize',()=>{drawHand();scope(.3);cropView();if(tab==='vow')chart();});
+init();obUI.load().then(()=>{if(S.ob.on||S.ob.cons==='obj'||S.ob.fm==='obj'){last={x:render(BY['あ'],eff(S),{end:.7}).x};if(!node)scope(.3);if(tab==='obj')obUI.ui();}});idb('readonly',s=>s.get('art')).then(r=>r&&setArt(new Blob([r.a],{type:r.t}),false)).then(()=>{if(tab==='chr')uiChr();}).catch(()=>{});addEventListener('resize',()=>{drawHand();scope(.3);cropView();if(tab==='vow')chart();if(tab==='obj')obUI.ui();});
+startLang();
 </script>
 </body>
 </html>
